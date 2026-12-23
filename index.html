@@ -73,13 +73,16 @@
     .quote { border-left: 3px solid var(--bright); padding-left: 12px; margin: 12px 0; font-size: 14px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 12px 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 9px; margin: 12px 0; }
     .stat { background: rgba(5, 8, 15, 0.65); border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: center; }
-    .stat strong { display: block; font-size: 20px; color: var(--bright); }
+    .stat strong { display: block; font-size: 18px; color: var(--bright); }
     .stat span { font-size: 11px; color: var(--muted); }
+    .stat.done-box { border-color: var(--bright); background: rgba(37, 99, 235, 0.16); }
     .bar { height: 9px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; margin: 10px 0; }
     .bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--electric), var(--bright)); transition: width 0.25s ease; }
     button, input, select, textarea { font: inherit; }
     .btn { background: var(--electric); color: #fff; border: 0; border-radius: 12px; padding: 12px 16px; font-weight: 800; font-size: 13px; cursor: pointer; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn.bright { background: var(--bright); color: #05080f; }
     .btn.ghost { background: rgba(255,255,255,0.06); color: var(--white); border: 1px solid var(--line); }
     .btn.ok { background: rgba(56, 189, 248, 0.18); color: var(--bright); border: 1px solid var(--bright); }
@@ -93,6 +96,8 @@
     }
     .cap-item input { width: 18px; height: 18px; accent-color: var(--bright); margin: 0; }
     .notice { background: rgba(37, 99, 235, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 14px; padding: 13px 15px; margin-top: 12px; font-size: 13px; }
+    .alert-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(5,8,15,0.52); margin-top: 8px; font-size: 13px; }
+    .complete-banner { background: rgba(56, 189, 248, 0.16); border: 1px solid var(--bright); border-radius: 16px; padding: 16px; margin-top: 12px; }
     .hist-item { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(5,8,15,0.45); margin-top: 8px; font-size: 13px; }
     nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; backdrop-filter: blur(14px); background: rgba(5,8,15,0.94); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding-bottom: env(safe-area-inset-bottom); }
     nav button { background: none; border: 0; color: var(--muted); padding: 11px 3px; font-size: 10px; font-weight: 800; cursor: pointer; }
@@ -102,7 +107,7 @@
 <body>
   <div id="app"></div>
   <script>
-    const KEY = "projeto_365_geracao_v2";
+    const KEY = "projeto_365_geracao_v3";
     const TOTAL = 1189;
     const BOOKS = [
       ["Gênesis",50],["Êxodo",40],["Levítico",27],["Números",36],["Deuteronômio",34],["Josué",24],["Juízes",21],["Rute",4],["1 Samuel",31],["2 Samuel",24],["1 Reis",22],["2 Reis",25],["1 Crônicas",29],["2 Crônicas",36],["Esdras",10],["Neemias",13],["Ester",10],["Jó",42],["Salmos",150],["Provérbios",31],["Eclesiastes",12],["Cantares",8],["Isaías",66],["Jeremias",52],["Lamentações",5],["Ezequiel",48],["Daniel",12],["Oséias",14],["Joel",3],["Amós",9],["Obadias",1],["Jonas",4],["Miquéias",7],["Naum",3],["Habacuque",3],["Sofonias",3],["Ageu",2],["Zacarias",14],["Malaquias",4],["Mateus",28],["Marcos",16],["Lucas",24],["João",21],["Atos",28],["Romanos",16],["1 Coríntios",16],["2 Coríntios",13],["Gálatas",6],["Efésios",6],["Filipenses",4],["Colossenses",4],["1 Tessalonicenses",5],["2 Tessalonicenses",3],["1 Timóteo",6],["2 Timóteo",4],["Tito",3],["Filemom",1],["Hebreus",13],["Tiago",5],["1 Pedro",5],["2 Pedro",3],["1 João",5],["2 João",1],["3 João",1],["Judas",1],["Apocalipse",22]
@@ -115,12 +120,20 @@
       { where:"NA ESCOLA OU FACULDADE", title:"NINGUÉM PRECISA ALMOÇAR SOZINHO.", task:"Observe se existe alguém que costuma ficar sozinho no intervalo ou na hora do almoço. Se aproxime, converse e convide essa pessoa para ficar com você.", why:"Jesus enxergava quem era deixado de lado e criava espaço de acolhimento.", ref:"João 4:7-9" },
       { where:"NO TRABALHO", title:"SEJA REFERÊNCIA ONDE VOCÊ TRABALHA.", task:"Hoje, cumpra suas responsabilidades com dedicação, honestidade e pontualidade, mesmo sem supervisão.", why:"Integridade no dia a dia mostra que sua fé não depende de plateia.", ref:"Colossenses 3:23" },
       { where:"NA IGREJA", title:"NÃO SEJA APENAS MAIS UM NO AMBIENTE.", task:"Observe alguém que chegou sozinho ou visite pela primeira vez e acolha com simplicidade.", why:"A igreja é família quando cada um assume responsabilidade pelo outro.", ref:"Romanos 15:7" },
-      { where:"NAS AMIZADES E NO DIA A DIA", title:"FAÇA O BEM SEM PRECISAR POSTAR.", task:"Procure alguém distante, peça perdão se necessário ou cumpra uma promessa sem transformar isso em conteúdo.", why:"O que é feito em amor e verdade não precisa de holofote.", ref:"Mateus 6:3-4" },
-      { where:"EM CASA", title:"NÃO ESPERE PEDIREM!", task:"Hoje, antes que seus pais peçam, arrume sua cama, organize seu quarto e deixe tudo em ordem.", why:"Honrar em casa é o primeiro teste de uma fé madura.", ref:"Efésios 6:1-2" },
-      { where:"NA ESCOLA OU FACULDADE", title:"SUA FÉ TAMBÉM APARECE NAS SUAS ATITUDES.", task:"Seja honesto nas provas, trabalhos e compromissos. Não trapaceie para conseguir vantagens.", why:"Quem segue Jesus não troca a verdade por atalho.", ref:"Provérbios 11:3" }
+      { where:"NAS AMIZADES E NO DIA A DIA", title:"FAÇA O BEM SEM PRECISAR POSTAR.", task:"Procure alguém distante, peça perdão se necessário ou cumpra uma promessa sem transformar isso em conteúdo.", why:"O que é feito em amor e verdade não precisa de holofote.", ref:"Mateus 6:3-4" }
     ];
 
     const RELS = ["Vizinho","Amigo","Amiga","Familiar","Pai","Mãe","Professor","Colega de escola","Colega de trabalho","Outro"];
+
+    function getWeekKey(date = new Date()) {
+      const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      const diffToMonday = (d.getDay() + 6) % 7;
+      d.setDate(d.getDate() - diffToMonday);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
 
     const DEF = {
       gate: "hero",
@@ -128,7 +141,12 @@
       tab: "INÍCIO",
       day: 1,
       checkedCaps: [],
-      completedDays: [],
+      readingDoneDays: {},
+      prayerDoneDays: {},
+      missionDoneDays: {},
+      fastWeeks: {},
+      missionAccepted: {},
+      missionHistory: [],
       readDays: 0,
       prayerLogs: 0,
       fastLogs: 0,
@@ -136,10 +154,6 @@
       points: 0,
       font: 16,
       light: false,
-      today: { bible: false, prayer: false, fast: false },
-      missionAccepted: {},
-      missionCompleted: {},
-      missionHistory: [],
       goal: 5,
       people: [{ name: "Pedro", rel: "Colega de escola", prayer: "Paz em casa", note: "Conversamos no lanche.", chat: "Convidado para tomar um café." }],
       prayerTime: "20:00",
@@ -151,9 +165,9 @@
     };
 
     const s = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || "{}"));
-    s.today = Object.assign({}, DEF.today, s.today || {});
-    s.missionAccepted = Object.assign({}, DEF.missionAccepted, s.missionAccepted || {});
-    s.missionCompleted = Object.assign({}, DEF.missionCompleted, s.missionCompleted || {});
+    ["readingDoneDays","prayerDoneDays","missionDoneDays","fastWeeks","missionAccepted"].forEach(k => {
+      s[k] = Object.assign({}, DEF[k], s[k] || {});
+    });
     function save() { localStorage.setItem(KEY, JSON.stringify(s)); render(); }
 
     function sliceForDay(day, plan) {
@@ -172,41 +186,57 @@
         s.checkedCaps.push(ref);
         s.points += 10;
       }
-      const dayCaps = sliceForDay(s.day, s.plan);
-      s.today.bible = dayCaps.every(c => s.checkedCaps.includes(c));
       save();
     }
 
-    function finishDayReading() {
+    function confirmReading() {
       const dayCaps = sliceForDay(s.day, s.plan);
       if (!dayCaps.every(c => s.checkedCaps.includes(c))) return;
-      if (!s.completedDays.includes(s.day)) {
-        s.completedDays.push(s.day);
-        s.readDays += 1;
-        s.points += 20;
-      }
-      s.today.bible = true;
+      if (s.readingDoneDays[s.day]) return;
+      if (!confirm("Confirmar a conclusão da leitura bíblica de hoje?")) return;
+      s.readingDoneDays[s.day] = true;
+      s.readDays += 1;
+      s.points += 20;
       s.tab = "MISSÕES";
       save();
     }
 
-    function saveMissionExperience(day, mission, text) {
+    function confirmPrayer() {
+      if (s.prayerDoneDays[s.day]) return;
+      if (!confirm("Confirmar a conclusão do seu momento de oração de hoje?")) return;
+      s.prayerDoneDays[s.day] = true;
+      s.prayerLogs += 1;
+      s.points += 15;
+      save();
+    }
+
+    function saveMissionExp(day, mission, text) {
       const clean = (text || "").trim();
       const idx = s.missionHistory.findIndex(item => item.day === day);
-      const record = { day, where: mission.where, title: mission.title, text: clean };
-      if (idx >= 0) s.missionHistory[idx] = record;
-      else s.missionHistory.unshift(record);
+      const rec = { day, where: mission.where, title: mission.title, text: clean };
+      if (idx >= 0) s.missionHistory[idx] = rec;
+      else s.missionHistory.unshift(rec);
       localStorage.setItem(KEY, JSON.stringify(s));
     }
 
-    function completeMission(day, mission) {
-      if (!s.missionCompleted[day]) {
-        s.missionCompleted[day] = true;
-        s.missionsDone += 1;
-        s.points += 25;
-      }
-      const input = document.getElementById("expInput");
-      if (input) saveMissionExperience(day, mission, input.value);
+    function confirmMission(day, mission) {
+      if (s.missionDoneDays[day]) return;
+      if (!confirm("Confirmar que você cumpriu a missão diária de hoje?")) return;
+      s.missionDoneDays[day] = true;
+      s.missionsDone += 1;
+      s.points += 25;
+      const el = document.getElementById("expInput");
+      if (el) saveMissionExp(day, mission, el.value);
+      save();
+    }
+
+    function confirmFast() {
+      const wk = getWeekKey();
+      if (s.fastWeeks[wk]) return;
+      if (!confirm("Confirmar a conclusão do seu jejum semanal para esta semana?")) return;
+      s.fastWeeks[wk] = { option: s.fastOption, day: s.day };
+      s.fastLogs += 1;
+      s.points += 30;
       save();
     }
 
@@ -221,7 +251,6 @@
               <div class="tag">PROJETO 365 · MOVIMENTO NEW FAMILY</div>
               <h1>VOCÊ NÃO FOI CHAMADO PARA VIVER UMA FÉ DE VEZ EM QUANDO.</h1>
               <p class="quote">“Deus deseja muito mais do que visitas ocasionais. Ele deseja relacionamento, intimidade e uma vida que permaneça nEle.”</p>
-              <p class="muted">Uma geração que conhece a Palavra, vive a presença e transforma o mundo ao seu redor.</p>
               <button class="btn bright" onclick="s.gate='pick';save()">EU QUERO VIVER ESSA JORNADA.</button>
             </div>
           </section>`;
@@ -250,14 +279,28 @@
         return;
       }
 
+      const weekKey = getWeekKey();
       const dayCaps = sliceForDay(s.day, s.plan);
       const doneInDay = dayCaps.filter(c => s.checkedCaps.includes(c)).length;
+      const allCapsChecked = doneInDay === dayCaps.length;
       const dayPct = dayCaps.length ? Math.round((doneInDay / dayCaps.length) * 100) : 0;
-      const allDayDone = doneInDay === dayCaps.length;
       const totalPct = ((s.checkedCaps.length / TOTAL) * 100).toFixed(1);
+
+      const wordDone = !!s.readingDoneDays[s.day];
+      const prayerDone = !!s.prayerDoneDays[s.day];
+      const missionDone = !!s.missionDoneDays[s.day];
+      const fastDone = !!s.fastWeeks[weekKey];
+      const completedCount = [wordDone, prayerDone, missionDone, fastDone].filter(Boolean).length;
+
+      const pendingItems = [
+        !wordDone && { label: "Falta concluir sua leitura bíblica de hoje.", tab: "BÍBLIA", cta: "Ir para Bíblia" },
+        !prayerDone && { label: "Falta concluir sua oração de hoje.", tab: "CONSAGRAÇÃO", cta: "Ir para Oração" },
+        !missionDone && { label: "Sua missão diária ainda está esperando por você.", tab: "MISSÕES", cta: "Ir para Missão" },
+        !fastDone && { label: "Seu jejum semanal ainda está pendente nesta semana (seg–dom).", tab: "CONSAGRAÇÃO", cta: "Ir para Jejum" }
+      ].filter(Boolean);
+
       const mission = MISSIONS[(s.day - 1) % MISSIONS.length];
       const accepted = !!s.missionAccepted[s.day];
-      const mDone = !!s.missionCompleted[s.day];
       const savedExp = (s.missionHistory.find(h => h.day === s.day) || {}).text || "";
       const tabs = ["INÍCIO", "BÍBLIA", "MISSÕES", "PESSOAS", "CONSAGRAÇÃO"];
 
@@ -265,41 +308,42 @@
       if (s.tab === "INÍCIO") {
         view = `
           <div class="card">
-            <div class="tag">DIA ${String(s.day).padStart(3,"0")} | JORNADA ${s.plan}</div>
-            <h2>SUA PALAVRA DE HOJE</h2>
-            <p class="quote">“Permaneçam em mim, e eu permanecerei em vocês.” — <strong>João 15:4</strong></p>
-            <p class="muted">Não adianta querer viver os frutos de uma vida com Deus sem cultivar relacionamento com Ele. Antes de querer fazer grandes coisas, aprenda a permanecer.</p>
-            <button class="btn bright" onclick="s.tab='BÍBLIA';save()">QUERO MERGULHAR NESSA PALAVRA.</button>
+            <div class="tag">DIA ${String(s.day).padStart(3,"0")} | JORNADA ${s.plan} · SEMANA ${weekKey}</div>
+            <h2>MINHA JORNADA DE HOJE (${completedCount}/4)</h2>
+            <p class="muted">Acompanhe o que já foi concluído e o que ainda pede sua constância.</p>
+            <div class="bar"><i style="width:${(completedCount/4)*100}%"></i></div>
+            <div class="grid-4">
+              <div class="stat ${wordDone?"done-box":""}"><strong>${wordDone?"Concluída ✓":"Pendente"}</strong><span>Palavra</span></div>
+              <div class="stat ${prayerDone?"done-box":""}"><strong>${prayerDone?"Concluída ✓":"Pendente"}</strong><span>Oração</span></div>
+              <div class="stat ${missionDone?"done-box":""}"><strong>${missionDone?"Concluída ✓":"Pendente"}</strong><span>Missão diária</span></div>
+              <div class="stat ${fastDone?"done-box":""}"><strong>${fastDone?"Concluído ✓":"Pendente"}</strong><span>Jejum (semana)</span></div>
+            </div>
+            ${completedCount === 4 ? `
+              <div class="complete-banner">
+                <strong>VOCÊ CONCLUIU SUA JORNADA DE HOJE!</strong>
+                <p class="muted" style="margin:4px 0 0">Um dia de cada vez. Uma decisão de cada vez. Continue permanecendo!</p>
+              </div>` : `
+              <div class="notice">
+                <strong>Você ainda tem ${pendingItems.length} ${pendingItems.length === 1 ? "atividade" : "atividades"} para concluir hoje. Continue firme!</strong>
+                ${pendingItems.map(item => `
+                  <div class="alert-row">
+                    <span>${item.label}</span>
+                    <button class="btn ghost" style="padding:7px 11px;white-space:nowrap" onclick="s.tab='${item.tab}';save()">${item.cta}</button>
+                  </div>`).join("")}
+              </div>`}
           </div>
           <div class="card">
-            <div class="tag">SEU DESAFIO DE HOJE</div>
-            <div class="grid-3">
-              <div class="stat"><strong>${allDayDone?"FEITO":"HOJE"}</strong><span>PALAVRA — ${doneInDay}/${dayCaps.length} cap.</span></div>
-              <div class="stat"><strong>${s.today.prayer?"FEITO":"HOJE"}</strong><span>ORAÇÃO — Tempo com Deus</span></div>
-              <div class="stat"><strong>${s.today.fast?"FEITO":"SEMANA"}</strong><span>JEJUM — Consagração</span></div>
-            </div>
-            <div class="tag" style="margin-top:12px">SUA CONSTÂNCIA</div>
-            <p class="quote">“Você não precisa fazer tudo de uma vez. Precisa aprender a não desistir.”</p>
-            <div class="bar"><i style="width:${Math.min(100,Number(totalPct))}%"></i></div>
+            <div class="tag">SUA PALAVRA DE HOJE</div>
+            <p class="quote">“Permaneçam em mim, e eu permanecerei em vocês.” — <strong>João 15:4</strong></p>
             <div class="row" style="justify-content:space-between">
-              <span class="muted">${s.points} pts · ${s.checkedCaps.length} caps marcados</span>
+              <span class="muted">${s.points} pts · Bíblia ${totalPct}%</span>
               <button class="btn ghost" onclick="s.showConstancy=!s.showConstancy;save()">${s.showConstancy?"Fechar painel":"Minha constância"}</button>
             </div>
             ${s.showConstancy ? `
               <div class="notice">
                 <strong>NÃO É UMA CORRIDA. É UMA CONSTRUÇÃO.</strong>
-                <p class="muted" style="margin:6px 0">7d: Você começou. Agora permaneça. · 30d: Um mês de decisões. Continue construindo raízes. · 90d: Sua constância está se tornando parte da sua rotina.</p>
-                <div class="grid-3">
-                  <div class="stat"><strong>${s.day}</strong><span>Dias jornada</span></div>
-                  <div class="stat"><strong>${s.checkedCaps.length}</strong><span>Caps. lidos</span></div>
-                  <div class="stat"><strong>${s.missionsDone}</strong><span>Missões</span></div>
-                </div>
-                <p class="muted" style="margin:0">Você não precisa voltar ao primeiro dia. Precisa decidir continuar de onde está.</p>
+                <p class="muted" style="margin:6px 0 0">Dias lidos: ${s.readDays} · Orações: ${s.prayerLogs} · Missões: ${s.missionsDone} · Ciclos de jejum: ${s.fastLogs}</p>
               </div>` : ""}
-          </div>
-          <div class="notice">
-            <strong>A VELOCIDADE NÃO É TÃO IMPORTANTE QUANTO A CONSTÂNCIA.</strong>
-            <p class="muted" style="margin:4px 0 0">1. O que preciso ler hoje? 2. O que Jesus faria no meu lugar hoje? 3. Como posso demonstrar o caráter de Cristo onde estou?</p>
           </div>`;
       } else if (s.tab === "BÍBLIA") {
         view = `
@@ -308,7 +352,7 @@
             <h2>SUA LEITURA DE HOJE</h2>
             <p class="muted">Para completar sua jornada dentro do prazo escolhido, hoje você precisa ler os seguintes capítulos:</p>
             <div class="bar"><i style="width:${dayPct}%"></i></div>
-            <p class="muted"><strong>${doneInDay} de ${dayCaps.length} capítulos concluídos.</strong> ${dayPct}% concluído. · Geral: ${totalPct}%</p>
+            <p class="muted"><strong>${doneInDay} de ${dayCaps.length} capítulos concluídos.</strong> ${dayPct}% concluído.</p>
             <div style="font-size:${s.font}px">
               ${dayCaps.map(ref => `
                 <label class="cap-item">
@@ -316,16 +360,10 @@
                   <span>${ref}</span>
                 </label>`).join("")}
             </div>
-            ${allDayDone ? `
-              <div class="notice">
-                <strong>LEITURA DO DIA CONCLUÍDA!</strong>
-                <p class="muted" style="margin:4px 0 10px">Você cumpriu sua meta de leitura de hoje. Continue construindo sua constância na Palavra.</p>
-                <button class="btn bright" onclick="finishDayReading()">CONCLUIR LEITURA DO DIA</button>
-              </div>` : `
-              <div class="notice">
-                <p class="muted" style="margin:0">Seus capítulos pendentes ficam salvos aqui. Marque cada um conforme for lendo — sem pressa, com constância.</p>
-              </div>`}
             <div class="row">
+              <button class="btn ${wordDone?"ok":"bright"}" ${(!allCapsChecked || wordDone)?"disabled":""} onclick="confirmReading()">
+                ${wordDone?"CONCLUÍDO ✓":"CONCLUIR LEITURA"}
+              </button>
               <button class="btn ghost" onclick="s.day=Math.max(1,s.day-1);save()">← Dia anterior</button>
               <button class="btn ghost" onclick="s.day=Math.min(s.plan,s.day+1);save()">Próximo dia →</button>
               <button class="btn ghost" onclick="s.font=Math.max(14,s.font-1);save()">A-</button>
@@ -336,37 +374,26 @@
       } else if (s.tab === "MISSÕES") {
         view = `
           <div class="card">
-            <div class="tag">DIA ${String(s.day).padStart(2,"0")} — MISSÃO DO DIA</div>
+            <div class="tag">DIA ${String(s.day).padStart(2,"0")} — ${mission.where}</div>
             <h2>O QUE JESUS FARIA NO MEU LUGAR?</h2>
-            <p class="muted">Não adianta conhecer a Palavra dentro da igreja e esquecer de vivê-la quando sair de lá.</p>
-            <p class="quote">“Jesus não quer transformar apenas a maneira como você canta, ora ou frequenta a igreja. Ele também quer transformar a maneira como você trata seus pais, seus amigos, seus colegas e todas as pessoas ao seu redor.”</p>
-            <div class="card" style="margin-top:12px">
-              <div class="tag">ONDE: ${mission.where}</div>
-              <h3>${mission.title}</h3>
-              <p class="quote"><strong>SEU DESAFIO:</strong> “${mission.task}”</p>
-              <p class="muted"><strong>POR QUE ISSO IMPORTA?</strong> “${mission.why}”</p>
-              <p class="muted"><strong>REFERÊNCIA BÍBLICA:</strong> ${mission.ref}</p>
-              <div class="row">
-                <button class="btn ${accepted?"ok":"bright"}" onclick="s.missionAccepted[s.day]=true;save()">${accepted?"✓ ASSUMIDO PARA HOJE":"EU VOU FAZER ISSO HOJE!"}</button>
-                <button class="btn ${mDone?"ok":"btn"}" onclick="completeMission(s.day, mission)">${mDone?"✓ MISSÃO CUMPRIDA!":"MISSÃO CUMPRIDA!"}</button>
-              </div>
-              ${mDone ? `<div class="notice"><strong>É assim que o caráter de Cristo começa a aparecer nas pequenas atitudes. Continue vivendo aquilo que você acredita.</strong></div>` : ""}
-              <label class="muted" style="display:block;margin-top:12px;font-size:12px">COMO FOI VIVER ESSA MISSÃO? (opcional — sem foto ou postagem)</label>
-              <textarea id="expInput" rows="2" placeholder="Ex.: Minha mãe ficou feliz porque ajudei sem ela precisar pedir." onchange="saveMissionExperience(s.day, mission, this.value)">${savedExp}</textarea>
+            <h3>${mission.title}</h3>
+            <p class="quote">“${mission.task}”</p>
+            <p class="muted"><strong>POR QUE ISSO IMPORTA?</strong> ${mission.why} (${mission.ref})</p>
+            <div class="row">
+              <button class="btn ghost" onclick="s.missionAccepted[s.day]=true;save()">${accepted?"Compromisso assumido":"EU VOU FAZER ISSO HOJE!"}</button>
+              <button class="btn ${missionDone?"ok":"bright"}" ${missionDone?"disabled":""} onclick="confirmMission(s.day, mission)">
+                ${missionDone?"CONCLUÍDO ✓":"CONCLUIR MISSÃO"}
+              </button>
             </div>
-            <p class="muted" style="font-size:12px">Você não pode ser uma pessoa na igreja e outra dentro de casa. A fé precisa aparecer nas atitudes.</p>
-          </div>
-          ${s.missionHistory.length ? `
-            <div class="card">
-              <h3>Histórico pessoal de missões</h3>
-              ${s.missionHistory.map(h => `<div class="hist-item"><strong>Dia ${h.day} · ${h.where}</strong> — ${h.title}${h.text ? `<div class="muted" style="margin-top:4px">“${h.text}”</div>` : ""}</div>`).join("")}
-            </div>` : ""}`;
+            <label class="muted" style="display:block;margin-top:12px;font-size:12px">COMO FOI VIVER ESSA MISSÃO? (opcional)</label>
+            <textarea id="expInput" rows="2" onchange="saveMissionExp(s.day, mission, this.value)">${savedExp}</textarea>
+            ${s.missionHistory.length ? s.missionHistory.map(h => `<div class="hist-item"><strong>Dia ${h.day} · ${h.where}</strong> — ${h.title}${h.text?`<div class="muted">“${h.text}”</div>`:""}</div>`).join("") : ""}
+          </div>`;
       } else if (s.tab === "PESSOAS") {
         view = `
           <div class="card">
             <div class="tag">MISSÃO ANUAL</div>
             <h2>NÃO GUARDE PARA VOCÊ AQUILO QUE TRANSFORMOU SUA VIDA.</h2>
-            <p class="muted">Quantas pessoas você deseja alcançar, amar, acompanhar e apresentar a Jesus durante esta jornada?</p>
             <div class="row">
               <select style="max-width:190px" onchange="s.goal=+this.value;save()">${[3,5,10,20].map(g=>`<option value="${g}" ${s.goal===g?"selected":""}>Meta: ${g}</option>`).join("")}</select>
               <span class="muted">Lista: ${s.people.length} / ${s.goal}</span>
@@ -382,32 +409,36 @@
               <div class="card" style="margin-top:12px">
                 <strong>${p.name}</strong> <span class="tag">${p.rel}</span>
                 <p class="muted">Oração: ${p.prayer || "—"} · Obs: ${p.note || "—"}</p>
-                <p class="quote">“Não enxergue apenas alguém que precisa ouvir sobre Jesus. Enxergue alguém que precisa experimentar o amor dEle.”</p>
                 <input placeholder="Registro de conversas e acompanhamento..." value="${p.chat}" onchange="s.people[${i}].chat=this.value;save()">
               </div>`).join("")}
           </div>`;
       } else {
         view = `
           <div class="card">
-            <div class="tag">MEU MOMENTO COM DEUS</div>
-            <h2>SE VOCÊ TEM TEMPO PARA TUDO, SEPARE TEMPO PARA DEUS.</h2>
-            <p class="muted">Orar não é cumprir uma obrigação. É desenvolver relacionamento com o Pai. Sem tempo mínimo obrigatório.</p>
+            <div class="tag">ORAÇÃO DIÁRIA</div>
+            <h2>MEU MOMENTO COM DEUS</h2>
             <div class="row">
               <input type="time" style="max-width:170px" value="${s.prayerTime}" onchange="s.prayerTime=this.value;save()">
               <select onchange="s.prayerFocus=this.value;save()">${["Comece agradecendo.","Adore a Deus.","Converse sobre o que está vivendo.","Peça perdão.","Ore pela sua família.","Interceda pelos seus amigos.","Apresente seus planos a Deus."].map(f=>`<option ${s.prayerFocus===f?"selected":""}>${f}</option>`).join("")}</select>
             </div>
             <textarea rows="3" style="margin-top:10px" placeholder="Reflexão e pedidos pessoais..." onchange="s.prayerNote=this.value;save()">${s.prayerNote}</textarea>
-            <button class="btn" style="margin-top:10px" onclick="s.today.prayer=true;s.prayerLogs+=1;s.points+=15;save()">Registrar que orei</button>
+            <div class="row">
+              <button class="btn ${prayerDone?"ok":"bright"}" ${prayerDone?"disabled":""} onclick="confirmPrayer()">
+                ${prayerDone?"CONCLUÍDO ✓":"CONCLUIR ORAÇÃO"}
+              </button>
+            </div>
           </div>
           <div class="card">
-            <div class="tag">JEJUM SEMANAL</div>
-            <h2>VOCÊ CONSEGUE DIZER NÃO AO QUE TE DISTRAI PARA DIZER SIM A DEUS?</h2>
+            <div class="tag">JEJUM SEMANAL · CICLO ${weekKey}</div>
+            <h2>CONSAGRAÇÃO DA SEMANA (SEG–DOM)</h2>
             <select onchange="s.fastOption=this.value;save()">${["Redes sociais","Jogos","Entretenimento","Outras distrações","Jejum alimentar"].map(f=>`<option ${s.fastOption===f?"selected":""}>${f}</option>`).join("")}</select>
             <textarea rows="2" style="margin-top:10px" placeholder="Como foi sua consagração semanal..." onchange="s.fastNote=this.value;save()">${s.fastNote}</textarea>
             <div class="row">
-              <button class="btn bright" onclick="s.today.fast=true;s.fastLogs+=1;s.points+=30;save()">Registrar jejum semanal</button>
+              <button class="btn ${fastDone?"ok":"bright"}" ${fastDone?"disabled":""} onclick="confirmFast()">
+                ${fastDone?"CONCLUÍDO ✓":"CONCLUIR JEJUM"}
+              </button>
             </div>
-            <div class="notice"><strong>Aviso para menores de 18 anos:</strong> Se você tem menos de 18 anos, converse com seus pais ou responsáveis antes de realizar qualquer jejum alimentar. Seu corpo está em desenvolvimento e precisa de cuidados. Não faça restrições alimentares sem orientação adequada. Você pode escolher renunciar às redes sociais, jogos ou entretenimento como uma forma de consagração.</div>
+            <div class="notice"><strong>Aviso para menores de 18 anos:</strong> Se você tem menos de 18 anos, converse com seus pais ou responsáveis antes de realizar qualquer jejum alimentar. Seu corpo está em desenvolvimento e precisa de cuidados.</div>
           </div>`;
       }
 
