@@ -171,7 +171,6 @@
       light: false,
       goal: 5,
       people: [{ name: "Pedro", rel: "Colega de escola", prayer: "Paz em casa", note: "Conversamos no lanche.", chat: "Convidado para tomar um café." }],
-      prayerTime: "20:00",
       prayerMinutes: 30,
       prayerStepIndex: 0,
       prayerNote: "",
@@ -458,7 +457,7 @@
             <p class="muted"><strong>POR QUE ISSO IMPORTA?</strong> ${mission.why} (${mission.ref})</p>
             <div class="row">
               <button class="btn ghost" onclick="s.missionAccepted[s.day]=true;save()">${accepted?"Compromisso assumido":"EU VOU FAZER ISSO HOJE!"}</button>
-              <button class="btn ${missionDone?"ok":"bright"}" ${missionDone?"disabled":""} onclick="confirmMission(s.day, mission)">
+              <button class="btn ${missionDone?"ok":"bright"}" onclick="confirmMission(s.day, mission)">
                 ${missionDone?"CONCLUÍDO ✓":"CONCLUIR MISSÃO"}
               </button>
             </div>
@@ -495,7 +494,6 @@
             <div class="tag">ORAÇÃO DIÁRIA · DIREÇÃO DO TEMPO</div>
             <h2>MEU MOMENTO COM DEUS</h2>
             <div class="row">
-              <input type="time" style="max-width:170px" value="${s.prayerTime}" onchange="s.prayerTime=this.value;save()">
               <button class="btn ghost" onclick="setPrayerMinutes(30)">30 min</button>
               <button class="btn ghost" onclick="setPrayerMinutes(60)">1 hora</button>
               <input type="number" min="10" max="240" step="5" style="max-width:130px" value="${s.prayerMinutes}" onchange="setPrayerMinutes(this.value)" title="Duração em minutos (mínimo 10)">
