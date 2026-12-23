@@ -104,7 +104,9 @@
     .steps-strip { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
     .step-chip { font-size: 11px; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
     .step-chip.active { border-color: var(--bright); color: var(--bright); background: rgba(56, 189, 248, 0.14); }
-    .chip-btn { font-size: 11px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); background: rgba(37, 99, 235, 0.16); color: var(--white); cursor: pointer; }
+    .disc-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .disc-btn { border-radius: 12px; padding: 10px 8px; font-size: 12px; font-weight: 800; border: 1px solid var(--line); background: rgba(5,8,15,0.65); color: var(--muted); cursor: pointer; }
+    .disc-btn.active { border-color: var(--bright); color: var(--bright); background: rgba(37, 99, 235, 0.24); }
     nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; backdrop-filter: blur(14px); background: rgba(5,8,15,0.94); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding-bottom: env(safe-area-inset-bottom); }
     nav button { background: none; border: 0; color: var(--muted); padding: 11px 3px; font-size: 10px; font-weight: 800; cursor: pointer; }
     nav button.active { color: var(--bright); box-shadow: inset 0 3px 0 var(--electric); }
@@ -140,12 +142,8 @@
     ];
 
     const RELS = ["Familiar","Pai","Mãe","Irmão","Vizinho","Amigo","Amiga","Professor","Colega de escola","Colega de trabalho","Conhecido","Outro"];
-    const CARE_METHODS = [
-      "Tomando um café",
-      "Visitando",
-      "Mandando mensagem",
-      "Ligação"
-    ];
+    const CARE_METHODS = ["Tomando um café","Visitando","Mandando mensagem","Ligação"];
+    const DISCIPLESHIP_STAGES = ["Estou ganhando","Estou consolidando","Estou enviando"];
 
     function getWeekKey(date = new Date()) {
       const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
@@ -179,7 +177,7 @@
       font: 16,
       light: false,
       goal: 5,
-      people: [{ name: "Pedro", rel: "Colega de escola", reason: "Salvação e paz em casa", care: "Mandando mensagem", careDone: false }],
+      people: [],
       prayerMinutes: 30,
       prayerStepIndex: 0,
       prayerNote: "",
@@ -199,14 +197,17 @@
     ["readingDoneDays","prayerDoneDays","missionDoneDays","fastWeeks","missionAccepted"].forEach(k => {
       s[k] = Object.assign({}, DEF[k], (parsed && parsed[k]) || {});
     });
-    if (!Array.isArray(s.people) || !s.people.length) s.people = DEF.people.slice();
-    s.people = s.people.map(p => ({
-      name: p.name || "",
-      rel: p.rel || "Amigo",
-      reason: p.reason || p.prayer || "",
-      care: p.care || "Mandando mensagem",
-      careDone: !!p.careDone
-    }));
+    if (!Array.isArray(s.people)) s.people = [];
+    s.people = s.people
+      .filter(p => p && (p.name || "").trim().toLowerCase() !== "pedro" || p.reason || p.careDone)
+      .map(p => ({
+        name: p.name || "",
+        rel: p.rel || "Amigo",
+        reason: p.reason || p.prayer || "",
+        care: p.care || "Mandando mensagem",
+        stage: DISCIPLESHIP_STAGES.includes(p.stage) ? p.stage : "Estou ganhando",
+        careDone: !!p.careDone
+      }));
     if (!["hero", "pick", "app"].includes(s.gate)) s.gate = "hero";
     s.prayerMinutes = Math.max(10, Number(s.prayerMinutes) || 30);
     s.prayerStepIndex = Math.min(PRAYER_DIRECTIONS.length - 1, Math.max(0, Number(s.prayerStepIndex) || 0));
@@ -286,12 +287,14 @@
 
     function getCarePrompt(person) {
       const who = s.userName ? `${s.userName}, como` : "Como";
+      const stage = (person.stage || "Estou ganhando").toLowerCase();
       const method = (person.care || "acompanhar").toLowerCase();
-      if (method.includes("café")) return `${who} está ${person.name}? Você já chamou para tomar um café?`;
-      if (method.includes("visit")) return `${who} está ${person.name}? Você já fez a visita que planejou?`;
-      if (method.includes("mensagem")) return `${who} está ${person.name}? Você já mandou uma mensagem?`;
-      if (method.includes("liga")) return `${who} está ${person.name}? Você já ligou para essa pessoa?`;
-      return `${who} está ${person.name}? Você já fez o acompanhamento (${person.care})?`;
+      let action = `você já cumpriu o acompanhamento (${person.care})?`;
+      if (method.includes("café")) action = "você já chamou para tomar um café?";
+      else if (method.includes("visit")) action = "você já fez a visita que planejou?";
+      else if (method.includes("mensagem")) action = "você já mandou uma mensagem?";
+      else if (method.includes("liga")) action = "você já ligou para essa pessoa?";
+      return `${who} está ${person.name} (${stage})? ${action[0].toUpperCase()}${action.slice(1)}`;
     }
 
     function sliceForDay(day, plan) {
@@ -461,7 +464,7 @@
             ${firstPerson ? `
               <div class="alert-row">
                 <span>${getCarePrompt(firstPerson)}</span>
-                <button type="button" class="btn ghost" style="padding:7px 11px;white-space:nowrap" onclick="s.tab='PESSOAS';save()">Ver pessoa</button>
+                <button type="button" class="btn ghost" style="padding:7px 11px;white-space:nowrap" onclick="s.tab='PESSOAS';save()">Ver discipulado</button>
               </div>` : ""}
             ${completedCount === 4 ? `
               <div class="complete-banner">
@@ -545,7 +548,7 @@
       } else if (s.tab === "PESSOAS") {
         view = `
           <div class="card">
-            <div class="tag">MISSÃO ANUAL</div>
+            <div class="tag">DISCIPULADO · MISSÃO ANUAL</div>
             <h2>NÃO GUARDE PARA VOCÊ AQUILO QUE TRANSFORMOU SUA VIDA.</h2>
             <div class="row">
               <select style="max-width:190px" onchange="s.goal=+this.value;save()">${[3,5,10,20].map(g=>`<option value="${g}" ${s.goal===g?"selected":""}>Meta: ${g}</option>`).join("")}</select>
@@ -554,18 +557,24 @@
             ${s.people.length ? `
               <div class="notice">
                 <strong>${getCarePrompt(s.people[0])}</strong>
-              </div>` : ""}
+              </div>` : `
+              <div class="notice">
+                <strong>Modelo de discipulado:</strong> adicione abaixo o primeiro nome que vai gerar sua responsabilidade — escolha quem ela é, o motivo da oração, como acompanhar e o estágio de discipulado.
+              </div>`}
             <div class="row" style="margin-top:10px">
               <input id="nn" placeholder="Nome da pessoa">
               <select id="nr">${RELS.map(r=>`<option>${r}</option>`).join("")}</select>
               <input id="pr" placeholder="Por qual motivo você está orando por ela? (ex.: salvação, cura)">
               <select id="pc">${CARE_METHODS.map(c=>`<option>${c}</option>`).join("")}</select>
-              <button type="button" class="btn" onclick="const n=document.getElementById('nn').value.trim();if(n){s.people.unshift({name:n,rel:document.getElementById('nr').value,reason:document.getElementById('pr').value.trim(),care:document.getElementById('pc').value,careDone:false});save()}">Adicionar</button>
+              <button type="button" class="btn" onclick="const n=document.getElementById('nn').value.trim();if(n){s.people.unshift({name:n,rel:document.getElementById('nr').value,reason:document.getElementById('pr').value.trim(),care:document.getElementById('pc').value,stage:'Estou ganhando',careDone:false});save()}">Adicionar</button>
             </div>
             ${s.people.map((p,i)=>`
               <div class="card" style="margin-top:12px">
-                <strong>${p.name}</strong> <span class="tag">${p.rel}</span>
+                <strong>${p.name}</strong> <span class="tag">${p.rel}</span> <span class="tag">${p.stage}</span>
                 <p class="muted">Motivo da oração: ${p.reason || "—"}</p>
+                <div class="disc-row">
+                  ${DISCIPLESHIP_STAGES.map(st => `<button type="button" class="disc-btn ${p.stage===st?"active":""}" onclick="s.people[${i}].stage='${st}';save()">${st}</button>`).join("")}
+                </div>
                 <div class="alert-row">
                   <span>${getCarePrompt(p)}</span>
                   <button type="button" class="btn ${p.careDone?"ok":"ghost"}" style="padding:7px 11px;white-space:nowrap" onclick="s.people[${i}].careDone=!s.people[${i}].careDone;save()">${p.careDone?"Acompanhado ✓":"Marcar feito"}</button>
