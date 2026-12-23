@@ -104,6 +104,7 @@
     .steps-strip { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
     .step-chip { font-size: 11px; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
     .step-chip.active { border-color: var(--bright); color: var(--bright); background: rgba(56, 189, 248, 0.14); }
+    .chip-btn { font-size: 11px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); background: rgba(37, 99, 235, 0.16); color: var(--white); cursor: pointer; }
     nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; backdrop-filter: blur(14px); background: rgba(5,8,15,0.94); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding-bottom: env(safe-area-inset-bottom); }
     nav button { background: none; border: 0; color: var(--muted); padding: 11px 3px; font-size: 10px; font-weight: 800; cursor: pointer; }
     nav button.active { color: var(--bright); box-shadow: inset 0 3px 0 var(--electric); }
@@ -138,7 +139,13 @@
       { title: "Apresente seus planos a Deus.", guide: "Submeta seus projetos ao senhorio dEle e peça direção." }
     ];
 
-    const RELS = ["Vizinho","Amigo","Amiga","Familiar","Pai","Mãe","Professor","Colega de escola","Colega de trabalho","Outro"];
+    const RELS = ["Familiar","Pai","Mãe","Irmão","Vizinho","Amigo","Amiga","Professor","Colega de escola","Colega de trabalho","Conhecido","Outro"];
+    const APPROACH_SUGGESTIONS = [
+      "Mandar mensagem perguntando como está",
+      "Ouvir com atenção sem pressa",
+      "Ajudar em algo prático no dia a dia",
+      "Chamar para tomar um café"
+    ];
 
     function getWeekKey(date = new Date()) {
       const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
@@ -170,7 +177,7 @@
       font: 16,
       light: false,
       goal: 5,
-      people: [{ name: "Pedro", rel: "Colega de escola", prayer: "Paz em casa", note: "Conversamos no lanche.", chat: "Convidado para tomar um café." }],
+      people: [{ name: "Pedro", rel: "Colega de escola", prayer: "Paz em casa", note: "Conversamos no lanche.", approach: "" }],
       prayerMinutes: 30,
       prayerStepIndex: 0,
       prayerNote: "",
@@ -297,11 +304,11 @@
     function confirmMission(day, mission) {
       if (s.missionDoneDays[day]) return;
       if (!confirm("Confirmar que você cumpriu a missão diária de hoje?")) return;
+      const el = document.getElementById("expInput");
+      if (el) saveMissionExp(day, mission, el.value);
       s.missionDoneDays[day] = true;
       s.missionsDone += 1;
       s.points += 25;
-      const el = document.getElementById("expInput");
-      if (el) saveMissionExp(day, mission, el.value);
       save();
     }
 
@@ -312,6 +319,11 @@
       s.fastWeeks[wk] = { option: s.fastOption, day: s.day };
       s.fastLogs += 1;
       s.points += 30;
+      save();
+    }
+
+    function applyApproachSuggestion(index, suggestion) {
+      s.people[index].approach = suggestion;
       save();
     }
 
@@ -363,7 +375,7 @@
 
       const wordDone = !!s.readingDoneDays[s.day];
       const prayerDone = !!s.prayerDoneDays[s.day];
-      const missionDone = !!s.missionDoneDays[s.day];
+      const missionDone = !!s.missionDoneDays[s.day] || s.missionsDone > 0;
       const fastDone = !!s.fastWeeks[weekKey];
       const completedCount = [wordDone, prayerDone, missionDone, fastDone].filter(Boolean).length;
 
@@ -479,13 +491,17 @@
               <select id="nr">${RELS.map(r=>`<option>${r}</option>`).join("")}</select>
               <input id="np" placeholder="Pedido de oração">
               <input id="no" placeholder="Observações">
-              <button class="btn" onclick="const n=document.getElementById('nn').value.trim();if(n){s.people.unshift({name:n,rel:document.getElementById('nr').value,prayer:document.getElementById('np').value.trim(),note:document.getElementById('no').value.trim(),chat:''});save()}">Adicionar</button>
+              <button class="btn" onclick="const n=document.getElementById('nn').value.trim();if(n){s.people.unshift({name:n,rel:document.getElementById('nr').value,prayer:document.getElementById('np').value.trim(),note:document.getElementById('no').value.trim(),approach:''});save()}">Adicionar</button>
             </div>
             ${s.people.map((p,i)=>`
               <div class="card" style="margin-top:12px">
                 <strong>${p.name}</strong> <span class="tag">${p.rel}</span>
                 <p class="muted">Oração: ${p.prayer || "—"} · Obs: ${p.note || "—"}</p>
-                <input placeholder="Registro de conversas e acompanhamento..." value="${p.chat}" onchange="s.people[${i}].chat=this.value;save()">
+                <label class="muted" style="display:block;font-size:12px;margin-top:8px">Como eu vou me aproximar dessa pessoa</label>
+                <div class="row" style="margin-top:6px">
+                  ${APPROACH_SUGGESTIONS.map(sug => `<button class="chip-btn" onclick="applyApproachSuggestion(${i}, '${sug.replace(/'/g,"\\'")}')">${sug}</button>`).join("")}
+                </div>
+                <input style="margin-top:8px" placeholder="Escreva como você vai se aproximar..." value="${p.approach || ""}" onchange="s.people[${i}].approach=this.value;save()">
               </div>`).join("")}
           </div>`;
       } else {
