@@ -140,11 +140,11 @@
     ];
 
     const RELS = ["Familiar","Pai","Mãe","Irmão","Vizinho","Amigo","Amiga","Professor","Colega de escola","Colega de trabalho","Conhecido","Outro"];
-    const APPROACH_SUGGESTIONS = [
-      "Mandar mensagem perguntando como está",
-      "Ouvir com atenção sem pressa",
-      "Ajudar em algo prático no dia a dia",
-      "Chamar para tomar um café"
+    const CARE_METHODS = [
+      "Tomando um café",
+      "Visitando",
+      "Mandando mensagem",
+      "Ligação"
     ];
 
     function getWeekKey(date = new Date()) {
@@ -158,6 +158,8 @@
     }
 
     const DEF = {
+      userName: "",
+      onboarded: false,
       gate: "hero",
       plan: 365,
       tab: "INÍCIO",
@@ -177,7 +179,7 @@
       font: 16,
       light: false,
       goal: 5,
-      people: [{ name: "Pedro", rel: "Colega de escola", prayer: "Paz em casa", note: "Conversamos no lanche.", approach: "" }],
+      people: [{ name: "Pedro", rel: "Colega de escola", reason: "Salvação e paz em casa", care: "Mandando mensagem", careDone: false }],
       prayerMinutes: 30,
       prayerStepIndex: 0,
       prayerNote: "",
@@ -197,6 +199,14 @@
     ["readingDoneDays","prayerDoneDays","missionDoneDays","fastWeeks","missionAccepted"].forEach(k => {
       s[k] = Object.assign({}, DEF[k], (parsed && parsed[k]) || {});
     });
+    if (!Array.isArray(s.people) || !s.people.length) s.people = DEF.people.slice();
+    s.people = s.people.map(p => ({
+      name: p.name || "",
+      rel: p.rel || "Amigo",
+      reason: p.reason || p.prayer || "",
+      care: p.care || "Mandando mensagem",
+      careDone: !!p.careDone
+    }));
     if (!["hero", "pick", "app"].includes(s.gate)) s.gate = "hero";
     s.prayerMinutes = Math.max(10, Number(s.prayerMinutes) || 30);
     s.prayerStepIndex = Math.min(PRAYER_DIRECTIONS.length - 1, Math.max(0, Number(s.prayerStepIndex) || 0));
@@ -262,6 +272,26 @@
         localStorage.setItem(KEY, JSON.stringify(s));
       } catch (e) {}
       render();
+    }
+
+    function choosePlan(planDays) {
+      const input = document.getElementById("userNameInput");
+      const typed = input ? input.value.trim() : "";
+      if (typed) s.userName = typed;
+      s.plan = planDays;
+      s.onboarded = true;
+      s.gate = "app";
+      save();
+    }
+
+    function getCarePrompt(person) {
+      const who = s.userName ? `${s.userName}, como` : "Como";
+      const method = (person.care || "acompanhar").toLowerCase();
+      if (method.includes("café")) return `${who} está ${person.name}? Você já chamou para tomar um café?`;
+      if (method.includes("visit")) return `${who} está ${person.name}? Você já fez a visita que planejou?`;
+      if (method.includes("mensagem")) return `${who} está ${person.name}? Você já mandou uma mensagem?`;
+      if (method.includes("liga")) return `${who} está ${person.name}? Você já ligou para essa pessoa?`;
+      return `${who} está ${person.name}? Você já fez o acompanhamento (${person.care})?`;
     }
 
     function sliceForDay(day, plan) {
@@ -341,11 +371,6 @@
       save();
     }
 
-    function applyApproachSuggestion(index, suggestion) {
-      s.people[index].approach = suggestion;
-      save();
-    }
-
     function render() {
       document.body.classList.toggle("light-mode", !!s.light);
       const root = document.getElementById("app");
@@ -358,7 +383,7 @@
               <div class="tag">PROJETO 365 · MOVIMENTO NEW FAMILY</div>
               <h1>VOCÊ NÃO FOI CHAMADO PARA VIVER UMA FÉ DE VEZ EM QUANDO.</h1>
               <p class="quote">“Deus deseja muito mais do que visitas ocasionais. Ele deseja relacionamento, intimidade e uma vida que permaneça nEle.”</p>
-              <button type="button" class="btn bright" onclick="s.gate='pick';save()">EU QUERO VIVER ESSA JORNADA.</button>
+              <button type="button" class="btn bright" onclick="s.gate=s.onboarded?'app':'pick';save()">EU QUERO VIVER ESSA JORNADA.</button>
             </div>
           </section>`;
         return;
@@ -367,19 +392,25 @@
       if (s.gate === "pick") {
         root.innerHTML = `
           <main>
+            <div class="tag">PRIMEIRO ACESSO · SUA JORNADA</div>
+            <div class="card">
+              <h2>Como você se chama?</h2>
+              <p class="muted">Seu nome fica salvo neste aparelho para acompanhar sua caminhada e seus lembretes.</p>
+              <input id="userNameInput" placeholder="Digite seu nome..." value="${s.userName.replace(/"/g,"&quot;")}">
+            </div>
             <div class="tag">QUAL SERÁ A SUA JORNADA?</div>
             <div class="grid-2">
               <div class="card">
                 <div class="tag">365 DIAS</div>
                 <h2>Jornada 365 dias</h2>
                 <p class="muted">365 dias para construir raízes, conhecer a Palavra e desenvolver uma vida de constância.</p>
-                <button type="button" class="btn" onclick="s.plan=365;s.gate='app';save()">Escolher 365 dias</button>
+                <button type="button" class="btn" onclick="choosePlan(365)">Escolher 365 dias</button>
               </div>
               <div class="card">
                 <div class="tag">180 DIAS</div>
                 <h2>Jornada 180 dias</h2>
                 <p class="muted">180 dias de dedicação intensa para mergulhar nas Escrituras e desenvolver disciplina espiritual.</p>
-                <button type="button" class="btn bright" onclick="s.plan=180;s.gate='app';save()">Escolher 180 dias</button>
+                <button type="button" class="btn bright" onclick="choosePlan(180)">Escolher 180 dias</button>
               </div>
             </div>
           </main>`;
@@ -410,6 +441,7 @@
       const accepted = !!s.missionAccepted[s.day];
       const savedExp = (s.missionHistory.find(h => h.day === s.day) || {}).text || "";
       const currentDir = PRAYER_DIRECTIONS[s.prayerStepIndex];
+      const firstPerson = s.people[0];
       const tabs = ["INÍCIO", "BÍBLIA", "MISSÕES", "PESSOAS", "CONSAGRAÇÃO"];
 
       let view = "";
@@ -417,7 +449,7 @@
         view = `
           <div class="card">
             <div class="tag">DIA ${String(s.day).padStart(3,"0")} | JORNADA ${s.plan} · SEMANA ${weekKey}</div>
-            <h2>MINHA JORNADA DE HOJE (${completedCount}/4)</h2>
+            <h2>${s.userName ? `OLÁ, ${s.userName.toUpperCase()} · ` : ""}MINHA JORNADA DE HOJE (${completedCount}/4)</h2>
             <p class="muted">Acompanhe o que já foi concluído e o que ainda pede sua constância.</p>
             <div class="bar"><i style="width:${(completedCount/4)*100}%"></i></div>
             <div class="grid-4">
@@ -426,6 +458,11 @@
               <div class="stat ${missionDone?"done-box":""}"><strong>${missionDone?"Concluída ✓":"Pendente"}</strong><span>Missão diária</span></div>
               <div class="stat ${fastDone?"done-box":""}"><strong>${fastDone?"Concluído ✓":"Pendente"}</strong><span>Jejum (semana)</span></div>
             </div>
+            ${firstPerson ? `
+              <div class="alert-row">
+                <span>${getCarePrompt(firstPerson)}</span>
+                <button type="button" class="btn ghost" style="padding:7px 11px;white-space:nowrap" onclick="s.tab='PESSOAS';save()">Ver pessoa</button>
+              </div>` : ""}
             ${completedCount === 4 ? `
               <div class="complete-banner">
                 <strong>VOCÊ CONCLUIU SUA JORNADA DE HOJE!</strong>
@@ -512,24 +549,31 @@
             <h2>NÃO GUARDE PARA VOCÊ AQUILO QUE TRANSFORMOU SUA VIDA.</h2>
             <div class="row">
               <select style="max-width:190px" onchange="s.goal=+this.value;save()">${[3,5,10,20].map(g=>`<option value="${g}" ${s.goal===g?"selected":""}>Meta: ${g}</option>`).join("")}</select>
-              <span class="muted">Lista: ${s.people.length} / ${s.goal}</span>
+              <span class="muted">Quantidade: ${s.people.length} / ${s.goal}</span>
             </div>
+            ${s.people.length ? `
+              <div class="notice">
+                <strong>${getCarePrompt(s.people[0])}</strong>
+              </div>` : ""}
             <div class="row" style="margin-top:10px">
-              <input id="nn" placeholder="Nome">
+              <input id="nn" placeholder="Nome da pessoa">
               <select id="nr">${RELS.map(r=>`<option>${r}</option>`).join("")}</select>
-              <input id="np" placeholder="Pedido de oração">
-              <input id="no" placeholder="Observações">
-              <button type="button" class="btn" onclick="const n=document.getElementById('nn').value.trim();if(n){s.people.unshift({name:n,rel:document.getElementById('nr').value,prayer:document.getElementById('np').value.trim(),note:document.getElementById('no').value.trim(),approach:''});save()}">Adicionar</button>
+              <input id="pr" placeholder="Por qual motivo você está orando por ela? (ex.: salvação, cura)">
+              <select id="pc">${CARE_METHODS.map(c=>`<option>${c}</option>`).join("")}</select>
+              <button type="button" class="btn" onclick="const n=document.getElementById('nn').value.trim();if(n){s.people.unshift({name:n,rel:document.getElementById('nr').value,reason:document.getElementById('pr').value.trim(),care:document.getElementById('pc').value,careDone:false});save()}">Adicionar</button>
             </div>
             ${s.people.map((p,i)=>`
               <div class="card" style="margin-top:12px">
                 <strong>${p.name}</strong> <span class="tag">${p.rel}</span>
-                <p class="muted">Oração: ${p.prayer || "—"} · Obs: ${p.note || "—"}</p>
-                <label class="muted" style="display:block;font-size:12px;margin-top:8px">Como eu vou me aproximar dessa pessoa</label>
-                <div class="row" style="margin-top:6px">
-                  ${APPROACH_SUGGESTIONS.map(sug => `<button type="button" class="chip-btn" onclick="applyApproachSuggestion(${i}, '${sug.replace(/'/g,"\\'")}')">${sug}</button>`).join("")}
+                <p class="muted">Motivo da oração: ${p.reason || "—"}</p>
+                <div class="alert-row">
+                  <span>${getCarePrompt(p)}</span>
+                  <button type="button" class="btn ${p.careDone?"ok":"ghost"}" style="padding:7px 11px;white-space:nowrap" onclick="s.people[${i}].careDone=!s.people[${i}].careDone;save()">${p.careDone?"Acompanhado ✓":"Marcar feito"}</button>
                 </div>
-                <input style="margin-top:8px" placeholder="Escreva como você vai se aproximar..." value="${p.approach || ""}" onchange="s.people[${i}].approach=this.value;save()">
+                <label class="muted" style="display:block;font-size:12px;margin-top:8px">Por qual motivo você está orando por essa pessoa?</label>
+                <input value="${(p.reason || "").replace(/"/g,"&quot;")}" onchange="s.people[${i}].reason=this.value;save()">
+                <label class="muted" style="display:block;font-size:12px;margin-top:8px">Como você vai acompanhar?</label>
+                <select onchange="s.people[${i}].care=this.value;save()">${CARE_METHODS.map(c=>`<option ${p.care===c?"selected":""}>${c}</option>`).join("")}</select>
               </div>`).join("")}
           </div>`;
       } else {
@@ -581,7 +625,7 @@
 
       root.innerHTML = `
         <header>
-          <div><strong>PROJETO 365</strong><span>Não tenha pressa para terminar. Tenha compromisso para permanecer.</span></div>
+          <div><strong>PROJETO 365</strong><span>${s.userName ? `${s.userName} · ` : ""}Não tenha pressa para terminar. Tenha compromisso para permanecer.</span></div>
           <button type="button" class="btn ghost" style="padding:7px 12px" onclick="s.gate='pick';save()">${s.plan}d</button>
         </header>
         <main>${view}</main>
