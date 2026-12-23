@@ -67,23 +67,33 @@
     .tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: var(--bright); background: rgba(37, 99, 235, 0.22); border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 6px; padding: 4px 9px; margin-bottom: 10px; }
     h1 { font-size: clamp(28px, 6vw, 44px); line-height: 1.04; letter-spacing: -0.03em; margin: 0 0 12px; font-weight: 900; text-transform: uppercase; }
     h2 { font-size: clamp(20px, 4vw, 26px); line-height: 1.12; margin: 0 0 8px; font-weight: 800; }
+    h3 { font-size: 18px; margin: 0 0 8px; font-weight: 800; }
     p { margin: 0 0 10px; line-height: 1.58; font-size: 14px; }
     .muted { color: var(--muted); }
-    .quote { border-left: 3px solid var(--bright); padding-left: 12px; margin: 12px 0; font-size: 15px; }
+    .quote { border-left: 3px solid var(--bright); padding-left: 12px; margin: 12px 0; font-size: 14px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 12px 0; }
     .stat { background: rgba(5, 8, 15, 0.65); border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: center; }
     .stat strong { display: block; font-size: 20px; color: var(--bright); }
     .stat span { font-size: 11px; color: var(--muted); }
-    .bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; margin: 10px 0; }
-    .bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--electric), var(--bright)); }
+    .bar { height: 9px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; margin: 10px 0; }
+    .bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--electric), var(--bright)); transition: width 0.25s ease; }
     button, input, select, textarea { font: inherit; }
     .btn { background: var(--electric); color: #fff; border: 0; border-radius: 12px; padding: 12px 16px; font-weight: 800; font-size: 13px; cursor: pointer; }
     .btn.bright { background: var(--bright); color: #05080f; }
     .btn.ghost { background: rgba(255,255,255,0.06); color: var(--white); border: 1px solid var(--line); }
+    .btn.ok { background: rgba(56, 189, 248, 0.18); color: var(--bright); border: 1px solid var(--bright); }
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
     input, select, textarea { width: 100%; background: rgba(5,8,15,0.72); color: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+    .cap-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--line); background: rgba(5,8,15,0.58);
+      margin-top: 8px; cursor: pointer;
+    }
+    .cap-item input { width: 18px; height: 18px; accent-color: var(--bright); margin: 0; }
     .notice { background: rgba(37, 99, 235, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 14px; padding: 13px 15px; margin-top: 12px; font-size: 13px; }
+    .hist-item { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(5,8,15,0.45); margin-top: 8px; font-size: 13px; }
     nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; backdrop-filter: blur(14px); background: rgba(5,8,15,0.94); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding-bottom: env(safe-area-inset-bottom); }
     nav button { background: none; border: 0; color: var(--muted); padding: 11px 3px; font-size: 10px; font-weight: 800; cursor: pointer; }
     nav button.active { color: var(--bright); box-shadow: inset 0 3px 0 var(--electric); }
@@ -92,7 +102,7 @@
 <body>
   <div id="app"></div>
   <script>
-    const KEY = "projeto_365_geracao_v1";
+    const KEY = "projeto_365_geracao_v2";
     const TOTAL = 1189;
     const BOOKS = [
       ["Gênesis",50],["Êxodo",40],["Levítico",27],["Números",36],["Deuteronômio",34],["Josué",24],["Juízes",21],["Rute",4],["1 Samuel",31],["2 Samuel",24],["1 Reis",22],["2 Reis",25],["1 Crônicas",29],["2 Crônicas",36],["Esdras",10],["Neemias",13],["Ester",10],["Jó",42],["Salmos",150],["Provérbios",31],["Eclesiastes",12],["Cantares",8],["Isaías",66],["Jeremias",52],["Lamentações",5],["Ezequiel",48],["Daniel",12],["Oséias",14],["Joel",3],["Amós",9],["Obadias",1],["Jonas",4],["Miquéias",7],["Naum",3],["Habacuque",3],["Sofonias",3],["Ageu",2],["Zacarias",14],["Malaquias",4],["Mateus",28],["Marcos",16],["Lucas",24],["João",21],["Atos",28],["Romanos",16],["1 Coríntios",16],["2 Coríntios",13],["Gálatas",6],["Efésios",6],["Filipenses",4],["Colossenses",4],["1 Tessalonicenses",5],["2 Tessalonicenses",3],["1 Timóteo",6],["2 Timóteo",4],["Tito",3],["Filemom",1],["Hebreus",13],["Tiago",5],["1 Pedro",5],["2 Pedro",3],["1 João",5],["2 João",1],["3 João",1],["Judas",1],["Apocalipse",22]
@@ -101,32 +111,35 @@
     BOOKS.forEach(([b,n]) => { for(let i=1;i<=n;i++) CAPS.push(`${b} ${i}`); });
 
     const MISSIONS = [
-      { where:"EM CASA", title:"HOJE VOCÊ VAI SERVIR SEM SER PEDIDO!", task:"Hoje, antes que seus pais peçam, vá até a cozinha e lave a louça. Se sua cama estiver bagunçada, arrume também. Faça isso sem reclamar e sem precisar postar para ninguém ver.", why:"Jesus não veio para ser servido, mas para servir. Quem deseja ser parecido com Ele precisa aprender a servir também.", ref:"Marcos 10:45" },
-      { where:"NA ESCOLA OU FACULDADE", title:"SENTE COM QUEM ESTÁ SOZINHO.", task:"Procure alguém que costuma ficar isolado no intervalo ou na sala e puxa conversa com respeito.", why:"Jesus enxergava quem a turma ignorava.", ref:"João 4:7-9" },
-      { where:"NO TRABALHO", title:"HONRE A ENTREGA SEM COBRANÇA.", task:"Ajude um colega sem esperar reconhecimento e cumpra suas tarefas com honestidade.", why:"Fidelidade no detalhe constrói autoridade real.", ref:"Colossenses 3:23" },
-      { where:"NA IGREJA", title:"RECEBA QUEM CHEGOU AGORA.", task:"Cumprimente um visitante ou ajude a organizar algo antes que chamem.", why:"Comunidade viva acolhe sem panelas.", ref:"Romanos 15:7" },
-      { where:"NA VIDA COM AS PESSOAS", title:"MENSAGEM QUE RESTAURA.", task:"Mande mensagem para alguém distante, peça perdão ou escute sem interromper.", why:"Graça prática cura relações.", ref:"Efésios 4:32" }
+      { where:"EM CASA", title:"HOJE VOCÊ VAI LAVAR A LOUÇA SEM NINGUÉM PEDIR.", task:"Terminou de comer? Não deixe seu prato na pia esperando alguém lavar. Levante, lave sua louça e, se puder, ajude com o restante. Faça isso com alegria, sem reclamar.", why:"Jesus nos ensinou que grandeza também é servir. O caráter que você demonstra na igreja precisa aparecer dentro da sua casa.", ref:"Marcos 10:45" },
+      { where:"NA ESCOLA OU FACULDADE", title:"NINGUÉM PRECISA ALMOÇAR SOZINHO.", task:"Observe se existe alguém que costuma ficar sozinho no intervalo ou na hora do almoço. Se aproxime, converse e convide essa pessoa para ficar com você.", why:"Jesus enxergava quem era deixado de lado e criava espaço de acolhimento.", ref:"João 4:7-9" },
+      { where:"NO TRABALHO", title:"SEJA REFERÊNCIA ONDE VOCÊ TRABALHA.", task:"Hoje, cumpra suas responsabilidades com dedicação, honestidade e pontualidade, mesmo sem supervisão.", why:"Integridade no dia a dia mostra que sua fé não depende de plateia.", ref:"Colossenses 3:23" },
+      { where:"NA IGREJA", title:"NÃO SEJA APENAS MAIS UM NO AMBIENTE.", task:"Observe alguém que chegou sozinho ou visite pela primeira vez e acolha com simplicidade.", why:"A igreja é família quando cada um assume responsabilidade pelo outro.", ref:"Romanos 15:7" },
+      { where:"NAS AMIZADES E NO DIA A DIA", title:"FAÇA O BEM SEM PRECISAR POSTAR.", task:"Procure alguém distante, peça perdão se necessário ou cumpra uma promessa sem transformar isso em conteúdo.", why:"O que é feito em amor e verdade não precisa de holofote.", ref:"Mateus 6:3-4" },
+      { where:"EM CASA", title:"NÃO ESPERE PEDIREM!", task:"Hoje, antes que seus pais peçam, arrume sua cama, organize seu quarto e deixe tudo em ordem.", why:"Honrar em casa é o primeiro teste de uma fé madura.", ref:"Efésios 6:1-2" },
+      { where:"NA ESCOLA OU FACULDADE", title:"SUA FÉ TAMBÉM APARECE NAS SUAS ATITUDES.", task:"Seja honesto nas provas, trabalhos e compromissos. Não trapaceie para conseguir vantagens.", why:"Quem segue Jesus não troca a verdade por atalho.", ref:"Provérbios 11:3" }
     ];
 
     const RELS = ["Vizinho","Amigo","Amiga","Familiar","Pai","Mãe","Professor","Colega de escola","Colega de trabalho","Outro"];
 
     const DEF = {
-      gate: "hero", // hero | pick | app
+      gate: "hero",
       plan: 365,
       tab: "INÍCIO",
-      day: 24,
-      readCount: 0, // capítulos realmente lidos no total
-      readDays: 14,
-      prayerLogs: 12,
-      fastLogs: 3,
-      missionsDone: 9,
-      points: 190,
+      day: 1,
+      checkedCaps: [],
+      completedDays: [],
+      readDays: 0,
+      prayerLogs: 0,
+      fastLogs: 0,
+      missionsDone: 0,
+      points: 0,
       font: 16,
       light: false,
-      markedVerses: ["João 15:4"],
       today: { bible: false, prayer: false, fast: false },
-      lastReadQty: 0,
-      missionExp: "",
+      missionAccepted: {},
+      missionCompleted: {},
+      missionHistory: [],
       goal: 5,
       people: [{ name: "Pedro", rel: "Colega de escola", prayer: "Paz em casa", note: "Conversamos no lanche.", chat: "Convidado para tomar um café." }],
       prayerTime: "20:00",
@@ -139,22 +152,62 @@
 
     const s = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || "{}"));
     s.today = Object.assign({}, DEF.today, s.today || {});
+    s.missionAccepted = Object.assign({}, DEF.missionAccepted, s.missionAccepted || {});
+    s.missionCompleted = Object.assign({}, DEF.missionCompleted, s.missionCompleted || {});
     function save() { localStorage.setItem(KEY, JSON.stringify(s)); render(); }
 
-    function metaToday() { return Math.ceil(TOTAL / s.plan); }
-    function recordRead(qty) {
-      const n = Math.max(1, Number(qty) || 1);
-      s.readCount = Math.min(TOTAL, s.readCount + n);
-      s.lastReadQty = n;
-      s.today.bible = true;
-      s.readDays += 1;
-      s.points += n * 10;
+    function sliceForDay(day, plan) {
+      const base = Math.floor(TOTAL / plan);
+      const rem = TOTAL % plan;
+      const start = (day - 1) * base + Math.min(day - 1, rem);
+      const len = base + (day <= rem ? 1 : 0);
+      return CAPS.slice(start, start + len);
+    }
+
+    function toggleChapter(ref) {
+      if (s.checkedCaps.includes(ref)) {
+        s.checkedCaps = s.checkedCaps.filter(c => c !== ref);
+        s.points = Math.max(0, s.points - 10);
+      } else {
+        s.checkedCaps.push(ref);
+        s.points += 10;
+      }
+      const dayCaps = sliceForDay(s.day, s.plan);
+      s.today.bible = dayCaps.every(c => s.checkedCaps.includes(c));
       save();
     }
-    function reorganizePlan() {
-      const remCaps = TOTAL - s.readCount;
-      const remDays = Math.max(1, s.plan - s.day + 1);
-      alert(`Ritmo reorganizado: restam ${remCaps} capítulos em ${remDays} dias (~${Math.max(1, Math.ceil(remCaps / remDays))} cap./dia no seu ritmo).`);
+
+    function finishDayReading() {
+      const dayCaps = sliceForDay(s.day, s.plan);
+      if (!dayCaps.every(c => s.checkedCaps.includes(c))) return;
+      if (!s.completedDays.includes(s.day)) {
+        s.completedDays.push(s.day);
+        s.readDays += 1;
+        s.points += 20;
+      }
+      s.today.bible = true;
+      s.tab = "MISSÕES";
+      save();
+    }
+
+    function saveMissionExperience(day, mission, text) {
+      const clean = (text || "").trim();
+      const idx = s.missionHistory.findIndex(item => item.day === day);
+      const record = { day, where: mission.where, title: mission.title, text: clean };
+      if (idx >= 0) s.missionHistory[idx] = record;
+      else s.missionHistory.unshift(record);
+      localStorage.setItem(KEY, JSON.stringify(s));
+    }
+
+    function completeMission(day, mission) {
+      if (!s.missionCompleted[day]) {
+        s.missionCompleted[day] = true;
+        s.missionsDone += 1;
+        s.points += 25;
+      }
+      const input = document.getElementById("expInput");
+      if (input) saveMissionExperience(day, mission, input.value);
+      save();
     }
 
     function render() {
@@ -197,15 +250,16 @@
         return;
       }
 
-      const meta = metaToday();
-      const pct = ((s.readCount / TOTAL) * 100).toFixed(1);
+      const dayCaps = sliceForDay(s.day, s.plan);
+      const doneInDay = dayCaps.filter(c => s.checkedCaps.includes(c)).length;
+      const dayPct = dayCaps.length ? Math.round((doneInDay / dayCaps.length) * 100) : 0;
+      const allDayDone = doneInDay === dayCaps.length;
+      const totalPct = ((s.checkedCaps.length / TOTAL) * 100).toFixed(1);
       const mission = MISSIONS[(s.day - 1) % MISSIONS.length];
+      const accepted = !!s.missionAccepted[s.day];
+      const mDone = !!s.missionCompleted[s.day];
+      const savedExp = (s.missionHistory.find(h => h.day === s.day) || {}).text || "";
       const tabs = ["INÍCIO", "BÍBLIA", "MISSÕES", "PESSOAS", "CONSAGRAÇÃO"];
-      const readMsg = s.lastReadQty > 0
-        ? (s.lastReadQty >= meta
-            ? "VOCÊ MANDOU BEM! Sua leitura recomendada de hoje foi concluída. Continue avançando!"
-            : `Você leu ${s.lastReadQty} capítulo(s) hoje! Isso é um passo na direção certa. Amanhã continuamos. Lembre-se: constância é melhor do que velocidade.`)
-        : "Registre apenas o que você realmente leu hoje.";
 
       let view = "";
       if (s.tab === "INÍCIO") {
@@ -220,15 +274,15 @@
           <div class="card">
             <div class="tag">SEU DESAFIO DE HOJE</div>
             <div class="grid-3">
-              <div class="stat"><strong>${s.today.bible?"FEITO":"HOJE"}</strong><span>PALAVRA — Já leu a Bíblia hoje?</span></div>
-              <div class="stat"><strong>${s.today.prayer?"FEITO":"HOJE"}</strong><span>ORAÇÃO — Separou tempo com Deus?</span></div>
-              <div class="stat"><strong>${s.today.fast?"FEITO":"SEMANA"}</strong><span>JEJUM — Compromisso semanal</span></div>
+              <div class="stat"><strong>${allDayDone?"FEITO":"HOJE"}</strong><span>PALAVRA — ${doneInDay}/${dayCaps.length} cap.</span></div>
+              <div class="stat"><strong>${s.today.prayer?"FEITO":"HOJE"}</strong><span>ORAÇÃO — Tempo com Deus</span></div>
+              <div class="stat"><strong>${s.today.fast?"FEITO":"SEMANA"}</strong><span>JEJUM — Consagração</span></div>
             </div>
             <div class="tag" style="margin-top:12px">SUA CONSTÂNCIA</div>
             <p class="quote">“Você não precisa fazer tudo de uma vez. Precisa aprender a não desistir.”</p>
-            <div class="bar"><i style="width:${Math.min(100,Number(pct))}%"></i></div>
+            <div class="bar"><i style="width:${Math.min(100,Number(totalPct))}%"></i></div>
             <div class="row" style="justify-content:space-between">
-              <span class="muted">${s.points} pts · ${s.readDays} dias registrados</span>
+              <span class="muted">${s.points} pts · ${s.checkedCaps.length} caps marcados</span>
               <button class="btn ghost" onclick="s.showConstancy=!s.showConstancy;save()">${s.showConstancy?"Fechar painel":"Minha constância"}</button>
             </div>
             ${s.showConstancy ? `
@@ -237,57 +291,76 @@
                 <p class="muted" style="margin:6px 0">7d: Você começou. Agora permaneça. · 30d: Um mês de decisões. Continue construindo raízes. · 90d: Sua constância está se tornando parte da sua rotina.</p>
                 <div class="grid-3">
                   <div class="stat"><strong>${s.day}</strong><span>Dias jornada</span></div>
-                  <div class="stat"><strong>${s.readCount}</strong><span>Caps. lidos</span></div>
+                  <div class="stat"><strong>${s.checkedCaps.length}</strong><span>Caps. lidos</span></div>
                   <div class="stat"><strong>${s.missionsDone}</strong><span>Missões</span></div>
                 </div>
                 <p class="muted" style="margin:0">Você não precisa voltar ao primeiro dia. Precisa decidir continuar de onde está.</p>
               </div>` : ""}
+          </div>
+          <div class="notice">
+            <strong>A VELOCIDADE NÃO É TÃO IMPORTANTE QUANTO A CONSTÂNCIA.</strong>
+            <p class="muted" style="margin:4px 0 0">1. O que preciso ler hoje? 2. O que Jesus faria no meu lugar hoje? 3. Como posso demonstrar o caráter de Cristo onde estou?</p>
           </div>`;
       } else if (s.tab === "BÍBLIA") {
-        const start = Math.min(CAPS.length - 1, s.readCount);
-        const preview = CAPS.slice(start, start + meta);
         view = `
           <div class="card">
-            <div class="tag">PLANO ${s.plan} DIAS · SEM CULPA</div>
-            <h2>NÃO VIVA DE MIGALHAS. MERGULHE NA PALAVRA.</h2>
-            <p class="muted">Conhecer a Bíblia é conhecer mais profundamente a história, o caráter e os ensinamentos de Deus.</p>
-            <div class="grid-3">
-              <div class="stat"><strong>${s.readCount}</strong><span>Capítulos lidos</span></div>
-              <div class="stat"><strong>${meta}</strong><span>Meta diária</span></div>
-              <div class="stat"><strong>${pct}%</strong><span>Progresso geral</span></div>
+            <div class="tag">DIA ${String(s.day).padStart(2,"0")} — SUA META · PLANO ${s.plan}</div>
+            <h2>SUA LEITURA DE HOJE</h2>
+            <p class="muted">Para completar sua jornada dentro do prazo escolhido, hoje você precisa ler os seguintes capítulos:</p>
+            <div class="bar"><i style="width:${dayPct}%"></i></div>
+            <p class="muted"><strong>${doneInDay} de ${dayCaps.length} capítulos concluídos.</strong> ${dayPct}% concluído. · Geral: ${totalPct}%</p>
+            <div style="font-size:${s.font}px">
+              ${dayCaps.map(ref => `
+                <label class="cap-item">
+                  <input type="checkbox" ${s.checkedCaps.includes(ref)?"checked":""} onchange="toggleChapter('${ref.replace(/'/g,"\\'")}')">
+                  <span>${ref}</span>
+                </label>`).join("")}
             </div>
-            <p><strong>SUA META RECOMENDADA HOJE:</strong> ${meta} capítulos (${preview.join(", ")}).</p>
-            <p class="muted">Separe um tempo, encontre seu lugar e mergulhe na Palavra.</p>
+            ${allDayDone ? `
+              <div class="notice">
+                <strong>LEITURA DO DIA CONCLUÍDA!</strong>
+                <p class="muted" style="margin:4px 0 10px">Você cumpriu sua meta de leitura de hoje. Continue construindo sua constância na Palavra.</p>
+                <button class="btn bright" onclick="finishDayReading()">CONCLUIR LEITURA DO DIA</button>
+              </div>` : `
+              <div class="notice">
+                <p class="muted" style="margin:0">Seus capítulos pendentes ficam salvos aqui. Marque cada um conforme for lendo — sem pressa, com constância.</p>
+              </div>`}
             <div class="row">
-              <button class="btn ghost" onclick="recordRead(1)">LI 1 CAPÍTULO.</button>
-              <button class="btn ghost" onclick="recordRead(2)">LI 2 CAPÍTULOS.</button>
-              <button class="btn ghost" onclick="recordRead(3)">LI 3 CAPÍTULOS.</button>
-              <button class="btn" onclick="recordRead(meta)">LI ${meta} CAPÍTULOS.</button>
-              <button class="btn bright" onclick="recordRead(meta+2)">QUERO LER MAIS.</button>
-            </div>
-            <div class="notice">${readMsg}</div>
-            <div class="row">
-              <button class="btn ghost" onclick="reorganizePlan()">Reorganizar leitura</button>
-              <button class="btn ghost" onclick="s.font=Math.max(13,s.font-1);save()">A-</button>
+              <button class="btn ghost" onclick="s.day=Math.max(1,s.day-1);save()">← Dia anterior</button>
+              <button class="btn ghost" onclick="s.day=Math.min(s.plan,s.day+1);save()">Próximo dia →</button>
+              <button class="btn ghost" onclick="s.font=Math.max(14,s.font-1);save()">A-</button>
               <button class="btn ghost" onclick="s.font=Math.min(22,s.font+1);save()">A+</button>
               <button class="btn ghost" onclick="s.light=!s.light;save()">${s.light?"Escuro":"Claro"}</button>
             </div>
-            <p class="muted" style="font-size:${s.font}px;margin-top:12px">Leitor pronto para fonte bíblica autorizada · Versículos marcados: ${s.markedVerses.join(", ")}</p>
           </div>`;
       } else if (s.tab === "MISSÕES") {
         view = `
           <div class="card">
-            <div class="tag">${mission.where} · MISSÃO ${String(s.day).padStart(3,"0")}</div>
-            <h2>NÃO BASTA LER SOBRE JESUS. VIVA COMO JESUS.</h2>
-            <p class="muted">Agora que você leu sobre Ele, chegou a hora de demonstrar isso na sua vida. Acesso livre mesmo sem fechar todos os capítulos.</p>
+            <div class="tag">DIA ${String(s.day).padStart(2,"0")} — MISSÃO DO DIA</div>
+            <h2>O QUE JESUS FARIA NO MEU LUGAR?</h2>
+            <p class="muted">Não adianta conhecer a Palavra dentro da igreja e esquecer de vivê-la quando sair de lá.</p>
+            <p class="quote">“Jesus não quer transformar apenas a maneira como você canta, ora ou frequenta a igreja. Ele também quer transformar a maneira como você trata seus pais, seus amigos, seus colegas e todas as pessoas ao seu redor.”</p>
             <div class="card" style="margin-top:12px">
+              <div class="tag">ONDE: ${mission.where}</div>
               <h3>${mission.title}</h3>
-              <p>${mission.task}</p>
-              <p class="quote"><strong>POR QUE?</strong> “${mission.why}” — ${mission.ref}</p>
-              <button class="btn bright" onclick="s.missionsDone+=1;s.points+=25;save()">MISSÃO CUMPRIDA!</button>
-              <textarea rows="2" style="margin-top:10px" placeholder="Conte rapidinho como foi cumprir o desafio..." onchange="s.missionExp=this.value;save()">${s.missionExp}</textarea>
+              <p class="quote"><strong>SEU DESAFIO:</strong> “${mission.task}”</p>
+              <p class="muted"><strong>POR QUE ISSO IMPORTA?</strong> “${mission.why}”</p>
+              <p class="muted"><strong>REFERÊNCIA BÍBLICA:</strong> ${mission.ref}</p>
+              <div class="row">
+                <button class="btn ${accepted?"ok":"bright"}" onclick="s.missionAccepted[s.day]=true;save()">${accepted?"✓ ASSUMIDO PARA HOJE":"EU VOU FAZER ISSO HOJE!"}</button>
+                <button class="btn ${mDone?"ok":"btn"}" onclick="completeMission(s.day, mission)">${mDone?"✓ MISSÃO CUMPRIDA!":"MISSÃO CUMPRIDA!"}</button>
+              </div>
+              ${mDone ? `<div class="notice"><strong>É assim que o caráter de Cristo começa a aparecer nas pequenas atitudes. Continue vivendo aquilo que você acredita.</strong></div>` : ""}
+              <label class="muted" style="display:block;margin-top:12px;font-size:12px">COMO FOI VIVER ESSA MISSÃO? (opcional — sem foto ou postagem)</label>
+              <textarea id="expInput" rows="2" placeholder="Ex.: Minha mãe ficou feliz porque ajudei sem ela precisar pedir." onchange="saveMissionExperience(s.day, mission, this.value)">${savedExp}</textarea>
             </div>
-          </div>`;
+            <p class="muted" style="font-size:12px">Você não pode ser uma pessoa na igreja e outra dentro de casa. A fé precisa aparecer nas atitudes.</p>
+          </div>
+          ${s.missionHistory.length ? `
+            <div class="card">
+              <h3>Histórico pessoal de missões</h3>
+              ${s.missionHistory.map(h => `<div class="hist-item"><strong>Dia ${h.day} · ${h.where}</strong> — ${h.title}${h.text ? `<div class="muted" style="margin-top:4px">“${h.text}”</div>` : ""}</div>`).join("")}
+            </div>` : ""}`;
       } else if (s.tab === "PESSOAS") {
         view = `
           <div class="card">
@@ -340,7 +413,7 @@
 
       root.innerHTML = `
         <header>
-          <div><strong>PROJETO 365</strong><span>Não é sobre correr. É sobre permanecer. · Dados locais (sem sincronização automática)</span></div>
+          <div><strong>PROJETO 365</strong><span>Não tenha pressa para terminar. Tenha compromisso para permanecer.</span></div>
           <button class="btn ghost" style="padding:7px 12px" onclick="s.gate='pick';save()">${s.plan}d</button>
         </header>
         <main>${view}</main>
