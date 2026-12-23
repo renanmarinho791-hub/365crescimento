@@ -1,1 +1,44 @@
-
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>365 — CRESCIMENTO | New Family</title>
+    <style>
+      body { margin: 0; font-family: system-ui, sans-serif; background: #0A0A0A; color: #fff; }
+      header { padding: 16px; border-bottom: 1px solid #222; display: flex; justify-content: space-between; align-items: center; }
+      .badge { background: #E1FF32; color: #0A0A0A; font-weight: 700; padding: 4px 10px; border-radius: 6px; font-size: 12px; }
+      main { padding: 16px; padding-bottom: 84px; }
+      .card { background: #141417; border: 1px solid #26262c; border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+      nav { position: fixed; bottom: 0; left: 0; right: 0; background: #111114; border-top: 1px solid #242429; display: grid; grid-template-columns: repeat(5, 1fr); }
+      nav button { background: transparent; color: #a1a1aa; border: 0; padding: 12px 4px; font-size: 11px; font-weight: 700; cursor: pointer; }
+      nav button.active { color: #E1FF32; border-top: 2px solid #E1FF32; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>365 — CRESCIMENTO</strong>
+      <span class="badge">NEW FAMILY</span>
+    </header>
+    <main id="app"></main>
+    <nav id="tabs"></nav>
+    <script>
+      const TABS = ["INÍCIO", "BÍBLIA", "DESAFIOS", "ORAÇÃO", "MISSÃO"];
+      let current = "INÍCIO";
+      const content = {
+        "INÍCIO": "<h2>Você não foi chamado apenas para conhecer Jesus.</h2><p>Foi chamado para viver como Ele. Explore as abas abaixo.</p>",
+        "BÍBLIA": "<h3>Plano de Leitura</h3><p>Gênesis 1–3 · João 1 · Romanos 8</p>",
+        "DESAFIOS": "<h3>Desafio do Dia</h3><p>Demonstre amor prático na escola, família ou trabalho hoje.</p>",
+        "ORAÇÃO": "<h3>Lugar Secreto</h3><p>Separe alguns minutos em silêncio para agradecer e interceder.</p>",
+        "MISSÃO": "<h3>Campo Missionário</h3><p>Compartilhe este link com quem precisa de encorajamento.</p>"
+      };
+      function render() {
+        document.getElementById("app").innerHTML = `<div class="card">${content[current]}</div>`;
+        document.getElementById("tabs").innerHTML = TABS.map(t =>
+          `<button class="${t === current ? "active" : ""}" onclick="current='${t}';render()">${t}</button>`
+        ).join("");
+      }
+      render();
+    </script>
+  </body>
+</html>
