@@ -5,33 +5,236 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>365 — CRESCIMENTO 🔥 | New Family</title>
   <style>
-    :root{--bg:#0a0a0a;--card:#141418;--card2:#1b1b22;--line:#2a2a34;--lime:#e1ff32;--txt:#f5f5f7;--mut:#a1a1aa}
-    *{box-sizing:border-box}
-    body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(circle at top,#1a1a22 0%,var(--bg) 58%);color:var(--txt);min-height:100vh}
-    header{position:sticky;top:0;z-index:10;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-    header small{display:block;color:var(--mut);font-size:11px}
-    .hdr-right{display:flex;align-items:center;gap:8px}
-    .badge{background:var(--lime);color:#0a0a0a;font-weight:800;font-size:11px;padding:4px 10px;border-radius:999px}
-    .icon-btn{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer}
-    main{max-width:680px;margin:0 auto;padding:16px 14px 92px}
-    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
-    .tag{display:inline-block;background:rgba(225,255,50,.14);color:var(--lime);border:1px solid rgba(225,255,50,.35);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;margin-bottom:8px}
-    h1,h2,h3{margin:0 0 8px;line-height:1.2}
-    p{margin:0 0 10px;color:#d4d4d8;font-size:14px;line-height:1.5}
-    .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
-    .box{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
-    .box strong{display:block;color:var(--lime);font-size:18px}
-    .box span{font-size:11px;color:var(--mut)}
-    .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-    button,input,select,textarea{font:inherit}
-    .btn{background:var(--lime);color:#0a0a0a;border:0;border-radius:10px;padding:10px 14px;font-weight:800;font-size:13px;cursor:pointer}
-    .btn.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
-    input,select,textarea{background:#0e0e12;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 12px;flex:1}
-    .check{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px}
-    .person{background:#0e0e12;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}
-    nav{position:fixed;bottom:0;left:0;right:0;background:rgba(16,16,20,.96);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
-    nav button{background:none;border:0;color:var(--mut);padding:12px 4px;font-size:11px;font-weight:800;cursor:pointer}
-    nav button.active{color:var(--lime);box-shadow:inset 0 2px 0 var(--lime)}
+    :root {
+      --bg: #08080a;
+      --surface: #121216;
+      --surface-2: #191920;
+      --line: #292935;
+      --lime: #e1ff32;
+      --cyan: #38bdf8;
+      --amber: #fbbf24;
+      --txt: #f5f5f7;
+      --mut: #a1a1aa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(225, 255, 50, 0.12), transparent 36%),
+        radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.10), transparent 34%),
+        var(--bg);
+      color: var(--txt);
+      min-height: 100vh;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(8, 8, 10, 0.9);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    header small { display: block; color: var(--mut); font-size: 11px; margin-top: 2px; }
+    .hdr-actions { display: flex; align-items: center; gap: 8px; }
+    .badge {
+      background: var(--lime);
+      color: #08080a;
+      font-weight: 900;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .icon-btn {
+      background: var(--surface-2);
+      color: var(--txt);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    main { max-width: 720px; margin: 0 auto; padding: 16px 14px 104px; }
+    .hero {
+      background: linear-gradient(155deg, #1b1b24 0%, #101015 65%, #0c1210 100%);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "✦";
+      position: absolute;
+      right: 16px;
+      top: 12px;
+      font-size: 28px;
+      color: rgba(225, 255, 50, 0.22);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .notice {
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .notice strong { color: var(--amber); display: block; margin-bottom: 4px; font-size: 13px; }
+    .tag {
+      display: inline-block;
+      background: rgba(225, 255, 50, 0.14);
+      color: var(--lime);
+      border: 1px solid rgba(225, 255, 50, 0.35);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+    h1, h2, h3 { margin: 0 0 8px; line-height: 1.2; }
+    h1 { font-size: 22px; }
+    p { margin: 0 0 10px; color: #dcdce2; font-size: 14px; line-height: 1.55; }
+    .quote {
+      border-left: 3px solid var(--lime);
+      padding: 8px 12px;
+      margin: 10px 0;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 0 10px 10px 0;
+      font-style: italic;
+      color: #f4f4f6;
+      font-size: 13px;
+    }
+    .pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    .pillar {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-size: 12px;
+    }
+    .pillar strong { display: block; color: var(--lime); margin-bottom: 2px; font-size: 12px; }
+    .kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+    .box {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+    .box strong { display: block; color: var(--lime); font-size: 18px; }
+    .box span { font-size: 11px; color: var(--mut); }
+    .bar-wrap { height: 8px; background: #0b0b0e; border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--lime), var(--cyan)); transition: width 0.25s ease; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    button, input, select, textarea { font: inherit; }
+    .btn {
+      background: var(--lime);
+      color: #08080a;
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 15px;
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn.ghost {
+      background: var(--surface-2);
+      color: var(--txt);
+      border: 1px solid var(--line);
+    }
+    .btn.done {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+    input, select, textarea {
+      background: #0c0c10;
+      color: var(--txt);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      flex: 1;
+      min-width: 130px;
+    }
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-top: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .person {
+      background: #0c0c10;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      margin: 4px 4px 0 0;
+    }
+    .plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+    .plan-opt {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      color: var(--txt);
+      cursor: pointer;
+    }
+    .plan-opt.active { border-color: var(--lime); box-shadow: 0 0 0 1px var(--lime); }
+    .plan-opt strong { display: block; color: var(--lime); font-size: 17px; margin-bottom: 4px; }
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      background: rgba(12, 12, 16, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    nav button {
+      background: none;
+      border: 0;
+      color: var(--mut);
+      padding: 12px 4px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    nav button.active { color: var(--lime); box-shadow: inset 0 2px 0 var(--lime); }
   </style>
 </head>
 <body>
@@ -40,17 +243,20 @@
       <strong>365 — CRESCIMENTO 🔥</strong>
       <small>Você não foi chamado apenas para conhecer Jesus.</small>
     </div>
-    <div class="hdr-right">
+    <div class="hdr-actions">
       <span class="badge">NEW FAMILY</span>
       <button class="icon-btn" onclick="go('PERFIL')">👤 Perfil</button>
     </div>
   </header>
+
   <main id="app"></main>
   <nav id="nav"></nav>
+
   <script>
     const TOTAL_CAPS = 1189;
-    const KEY = "nf_365_open_v1";
-    const TABS = ["INÍCIO","BÍBLIA","ROTINA","MISSÃO"];
+    const KEY = "nf_365_full_v2";
+    const TABS = ["INÍCIO", "BÍBLIA", "ROTINA", "MISSÃO"];
+
     const BOOKS = [
       ["Gênesis",50],["Êxodo",40],["Levítico",27],["Números",36],["Deuteronômio",34],
       ["Josué",24],["Juízes",21],["Rute",4],["1 Samuel",31],["2 Samuel",24],
@@ -67,172 +273,171 @@
       ["1 Pedro",5],["2 Pedro",3],["1 João",5],["2 João",1],["3 João",1],["Judas",1],["Apocalipse",22]
     ];
     const FLAT = [];
-    BOOKS.forEach(([b,n]) => { for(let c=1;c<=n;c++) FLAT.push(`${b} ${c}`); });
+    BOOKS.forEach(([b, n]) => { for (let c = 1; c <= n; c++) FLAT.push(`${b}${c}`); });
+
+    const DAILY_MESSAGES = [
+      "Não é a velocidade que faz você chegar longe — é a constância.",
+      "Você não precisa sentir vontade todos os dias. Precisa aprender a permanecer.",
+      "Um dia de cada vez, um capítulo de cada vez, uma vida cada vez mais parecida com Jesus.",
+      "Constância constrói aquilo que a empolgação sozinha não consegue sustentar."
+    ];
+
+    const DAILY_MISSIONS = [
+      { area: "CASA", title: "Dobrar o lençol da sua cama sem que seus pais precisem pedir", detail: "Deixe o quarto em ordem por iniciativa própria e mostre respeito onde você mora." },
+      { area: "FAMÍLIA", title: "Dar um abraço sincero e perguntar como foi o dia da sua família", detail: "Presença real vale mais que pressa. Escute sem distrações." },
+      { area: "ESCOLA / TRABALHO", title: "Ajudar alguém em uma tarefa sem esperar elogio ou retorno", detail: "Seja o tipo de pessoa que alivia o ambiente." },
+      { area: "CARÁTER", title: "Pedir perdão ou resolver uma pendência com honestidade", detail: "Não deixe mágoa criar raiz no seu coração." }
+    ];
 
     const def = {
-      planChosen:false, plan:365, tab:"INÍCIO", day:1, xp:0,
-      doneCaps:[], prayerTime:"21:00",
-      routines:{palavra:false,oracao:false,jejum:false,pratica:false},
-      fastDay:"Quarta-feira", fastNote:"", prayerNote:"",
-      reflect:{q1:"",q2:"",q3:""},
-      pledge:false, goal:10,
-      people:[{name:"Lucas",rel:"Amigo",stage:"Comecei a orar por ela",done:false}],
-      newName:"", newRel:""
+      onboardingDone: false,
+      draftPlan: 365,
+      plan: 365,
+      commitmentAccepted: false,
+      tab: "INÍCIO",
+      day: 1,
+      xp: 0,
+      doneCaps: [],
+      prayerTime: "21:00",
+      fastDay: "Quarta-feira",
+      fastNote: "",
+      prayerNote: "",
+      reflect: { q1: "", q2: "", q3: "" },
+      routines: { palavra: false, oracao: false, jejum: false, pratica: false },
+      goal: 10,
+      newName: "",
+      newRel: "Amigo",
+      people: [
+        { name: "Lucas", rel: "Amigo", stage: "Comecei a orar por ela", done: false }
+      ],
+      reached: [],
+      pledge: false
     };
+
     const s = Object.assign({}, def, JSON.parse(localStorage.getItem(KEY) || "{}"));
     s.routines = Object.assign({}, def.routines, s.routines || {});
     s.reflect = Object.assign({}, def.reflect, s.reflect || {});
 
-    function save(){ localStorage.setItem(KEY, JSON.stringify(s)); render(); }
-    function go(t){ s.tab = t; save(); window.scrollTo({top:0,behavior:"smooth"}); }
-    function targetCaps(){ return Math.ceil(TOTAL_CAPS / s.plan); }
-    function level(){ return Math.floor(s.xp / 100) + 1; }
-    function pct(){ return ((s.doneCaps.length / TOTAL_CAPS) * 100).toFixed(1); }
-    function daySlice(){
+    function save() {
+      localStorage.setItem(KEY, JSON.stringify(s));
+      render();
+    }
+    function go(tab) {
+      s.tab = tab;
+      save();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function targetCaps() { return Math.ceil(TOTAL_CAPS / s.plan); }
+    function pct() { return ((s.doneCaps.length / TOTAL_CAPS) * 100).toFixed(1); }
+    function level() { return Math.floor(s.xp / 100) + 1; }
+    function daySlice() {
       const start = ((s.day - 1) * targetCaps()) % FLAT.length;
       return FLAT.slice(start, start + targetCaps());
     }
-    function addXP(pts, flagKey){
-      if(flagKey && s.routines[flagKey]) return;
-      if(flagKey) s.routines[flagKey] = true;
-      s.xp += pts;
-      if(Object.values(s.routines).every(Boolean)) s.xp += 15;
+    function currentMission() {
+      return DAILY_MISSIONS[(s.day - 1) % DAILY_MISSIONS.length];
+    }
+    function confirmOnboarding() {
+      s.plan = s.draftPlan;
+      s.commitmentAccepted = true;
+      s.onboardingDone = true;
+      s.xp += 25;
       save();
     }
-    function toggleCap(ref){
-      if(s.doneCaps.includes(ref)) s.doneCaps = s.doneCaps.filter(x => x !== ref);
-      else { s.doneCaps.push(ref); s.xp += 20; }
+    function toggleCap(ref) {
+      if (s.doneCaps.includes(ref)) {
+        s.doneCaps = s.doneCaps.filter(x => x !== ref);
+      } else {
+        s.doneCaps.push(ref);
+        s.xp += 20;
+      }
       save();
+    }
+    function completeRoutine(key, pts) {
+      if (s.routines[key]) return;
+      s.routines[key] = true;
+      s.xp += pts;
+      if (key === "pratica") s.routines.pratica = true;
+      if (Object.values(s.routines).every(Boolean)) s.xp += 15;
+      save();
+    }
+    function addPerson() {
+      const name = (s.newName || "").trim();
+      if (!name) return;
+      s.people.push({
+        name,
+        rel: s.newRel || "Amigo",
+        stage: "Comecei a orar por ela",
+        done: false
+      });
+      s.newName = "";
+      save();
+    }
+    function finishPerson(i) {
+      const [p] = s.people.splice(i, 1);
+      if (p) {
+        s.reached.push(`${p.name} (${p.rel})`);
+        s.xp += 50;
+        save();
+      }
     }
 
-    function render(){
+    function render() {
       const app = document.getElementById("app");
-      if(!s.planChosen){
+      const nav = document.getElementById("nav");
+
+      if (!s.onboardingDone) {
         app.innerHTML = `
-          <div class="card">
-            <span class="tag">ACESSO IMEDIATO · SEM LOGIN</span>
-            <h1>Escolha seu plano de leitura</h1>
-            <p>Foi chamado para viver como Ele. Defina o ritmo para começar agora mesmo.</p>
-            <div class="row">
-              <button class="btn" style="flex:1" onclick="s.plan=365;s.planChosen=true;save()">365 dias (~4 cap./dia)</button>
-              <button class="btn ghost" style="flex:1" onclick="s.plan=180;s.planChosen=true;save()">180 dias (~7 cap./dia)</button>
+          <section class="hero">
+            <span class="tag">PRIMEIRO ACESSO · 365 — CRESCIMENTO</span>
+            <h1>Escolha seu plano e assuma a constância</h1>
+            <div class="quote">“Não é a velocidade que faz você chegar longe — é a constância.”</div>
+            <p>Antes de entrar, escolha entre <strong>365 dias</strong> (ritmo constante) ou <strong>180 dias</strong> (ritmo intenso). O sistema calcula automaticamente os capítulos da Bíblia.</p>
+            <div class="plan-grid">
+              <button class="plan-opt ${s.draftPlan === 365 ? "active" : ""}" onclick="s.draftPlan=365;render()">
+                <strong>365 dias</strong>
+                <span>${Math.ceil(TOTAL_CAPS / 365)} cap./dia · Base mais leve</span>
+              </button>
+              <button class="plan-opt ${s.draftPlan === 180 ? "active" : ""}" onclick="s.draftPlan=180;render()">
+                <strong>180 dias</strong>
+                <span>${Math.ceil(TOTAL_CAPS / 180)} cap./dia · Ritmo acelerado</span>
+              </button>
             </div>
-          </div>`;
-        document.getElementById("nav").innerHTML = "";
+            <label class="check">
+              <input type="checkbox" ${s.commitmentAccepted ? "checked" : ""} onchange="s.commitmentAccepted=this.checked;render()">
+              <strong>Eu assumo o meu compromisso de ser constante em Deus.</strong>
+            </label>
+            <div class="row">
+              <button class="btn" style="width:100%;opacity:${s.commitmentAccepted ? 1 : 0.45}" ${s.commitmentAccepted ? "" : "disabled"} onclick="confirmOnboarding()">
+                Entrar no plano de ${s.draftPlan} dias →
+              </button>
+            </div>
+          </section>
+          <div class="notice">
+            <strong>⚠️ Jejum semanal inegociável + menores de 18 anos</strong>
+            O jejum é semanal e inegociável — seja de redes sociais, jogos/telas ou orientação responsável. Se você for menor de 18 anos, peça a liberação dos seus pais antes de iniciar.
+          </div>
+        `;
+        nav.innerHTML = "";
         return;
       }
 
       const slice = daySlice();
-      const allSliceDone = slice.every(c => s.doneCaps.includes(c));
+      const mission = currentMission();
+      const msg = DAILY_MESSAGES[(s.day - 1) % DAILY_MESSAGES.length];
 
-      if(s.tab === "INÍCIO"){
+      if (s.tab === "INÍCIO") {
         app.innerHTML = `
-          <div class="card">
-            <span class="tag">DIA ${s.day} · PLANO ${s.plan} DIAS</span>
-            <h2>Constância não depende de empolgação.</h2>
-            <p>Leia a Palavra. Ore todos os dias. Jejue semanalmente. Viva como Jesus. Alcance pessoas.</p>
+          <section class="hero">
+            <span class="tag">DIA ${String(s.day).padStart(2, "0")} · PLANO ${s.plan} DIAS</span>
+            <h1>Mensagem do dia</h1>
+            <div class="quote">“${msg}”</div>
+            <p>Não é a velocidade que faz você chegar longe — é a constância.</p>
+            <div class="bar-wrap"><div class="bar-fill" style="width:${Math.min(100, Number(pct()))}%"></div></div>
             <div class="kpi">
               <div class="box"><strong>${pct()}%</strong><span>Bíblia</span></div>
               <div class="box"><strong>${s.xp} XP</strong><span>Nível ${level()}</span></div>
-              <div class="box"><strong>${targetCaps()}</strong><span>Cap./dia</span></div>
+              <div class="box"><strong>${slice.length}</strong><span>Cap./dia</span></div>
             </div>
-            <div class="row">
-              <button class="btn" onclick="go('BÍBLIA')">CONTINUAR MINHA JORNADA</button>
-              <button class="btn ghost" onclick="go('ROTINA')">Rotina (${s.prayerTime})</button>
-            </div>
-          </div>
-          <div class="card">
-            <h3>🔥 Jejum semanal (inegociável)</h3>
-            <p>Dia escolhido: <strong>${s.fastDay}</strong>. Para menores de 18 anos: pausa de redes sociais, jogos ou telas acompanhada de oração.</p>
-          </div>`;
-      } else if(s.tab === "BÍBLIA"){
-        app.innerHTML = `
-          <div class="card">
-            <span class="tag">DIA ${String(s.day).padStart(2,"0")} · PLANO ${s.plan} DIAS</span>
-            <h2>Você precisa concluir ${slice.length} capítulos hoje</h2>
-            <p>Progresso geral: <strong>${s.doneCaps.length}/${TOTAL_CAPS}</strong> (${pct()}%) · Restam ${TOTAL_CAPS - s.doneCaps.length}.</p>
-            ${slice.map(c => `<label class="check"><input type="checkbox" ${s.doneCaps.includes(c)?"checked":""} onchange="toggleCap('${c}')"> ${c}</label>`).join("")}
-            <div class="row">
-              <button class="btn ghost" onclick="s.day=Math.max(1,s.day-1);save()">← Dia anterior</button>
-              <button class="btn" onclick="s.day=Math.min(s.plan,s.day+1);s.routines={palavra:false,oracao:false,jejum:s.routines.jejum,pratica:false};save()">Próximo dia →</button>
-            </div>
-            ${allSliceDone ? `<p style="color:var(--lime);margin-top:10px"><strong>MISSÃO CONCLUÍDA!</strong> Você terminou sua leitura de hoje.</p>` : ""}
-          </div>
-          <div class="card">
-            <h3>Perguntas de reflexão</h3>
-            <textarea rows="2" placeholder="1. O que esse texto me ensina sobre Jesus?" oninput="s.reflect.q1=this.value;localStorage.setItem(KEY,JSON.stringify(s))">${s.reflect.q1}</textarea>
-            <textarea rows="2" placeholder="2. O que preciso mudar ou aprender?" oninput="s.reflect.q2=this.value;localStorage.setItem(KEY,JSON.stringify(s))">${s.reflect.q2}</textarea>
-            <textarea rows="2" placeholder="3. Como posso viver isso hoje?" oninput="s.reflect.q3=this.value;localStorage.setItem(KEY,JSON.stringify(s))">${s.reflect.q3}</textarea>
-          </div>`;
-      } else if(s.tab === "ROTINA"){
-        app.innerHTML = `
-          <div class="card">
-            <span class="tag">PALAVRA | ORAÇÃO | JEJUM | PRÁTICA</span>
-            <h2>Meus compromissos</h2>
-            <div class="row">
-              <button class="btn ${s.routines.palavra?"ghost":""}" onclick="addXP(20,'palavra')">${s.routines.palavra?"✓ Leitura concluída":"CONCLUÍ MINHA LEITURA (+20 XP)"}</button>
-              <button class="btn ${s.routines.oracao?"ghost":""}" onclick="addXP(15,'oracao')">${s.routines.oracao?"✓ Oração registrada":"TIVE MEU MOMENTO COM DEUS (+15 XP)"}</button>
-              <button class="btn ${s.routines.jejum?"ghost":""}" onclick="addXP(30,'jejum')">${s.routines.jejum?"✓ Jejum semanal feito":"CONCLUÍ MEU JEJUM DA SEMANA (+30 XP)"}</button>
-              <button class="btn ${s.routines.pratica?"ghost":""}" onclick="addXP(20,'pratica')">${s.routines.pratica?"✓ Prática feita":"VIVI ISSO HOJE (+20 XP)"}</button>
-            </div>
-          </div>
-          <div class="card">
-            <h3>Horário de oração & Jejum semanal</h3>
-            <div class="row">
-              <input type="time" value="${s.prayerTime}" onchange="s.prayerTime=this.value;save()">
-              <select onchange="s.fastDay=this.value;save()">
-                ${["Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado","Domingo"].map(d=>`<option ${s.fastDay===d?"selected":""}>${d}</option>`).join("")}
-              </select>
-            </div>
-            <textarea rows="3" placeholder="Diário pessoal / reflexão do jejum (fica só neste aparelho)" oninput="s.prayerNote=this.value;localStorage.setItem(KEY,JSON.stringify(s))">${s.prayerNote}</textarea>
-          </div>`;
-      } else if(s.tab === "MISSÃO"){
-        app.innerHTML = `
-          <div class="card">
-            <span class="tag">SEJA JESUS ONDE VOCÊ ESTIVER</span>
-            <h2>Quem eu quero alcançar?</h2>
-            <p>Meta pessoal do ano: <strong>${s.goal}</strong> vidas · Acompanhadas: <strong>${s.people.length}</strong></p>
-            <div class="row">
-              <select onchange="s.goal=+this.value;save()">
-                ${[5,10,20,30].map(g=>`<option value="${g}" ${s.goal===g?"selected":""}>Meta: ${g}</option>`).join("")}
-              </select>
-              <input placeholder="Nome" value="${s.newName}" oninput="s.newName=this.value">
-              <input placeholder="Relação" value="${s.newRel}" oninput="s.newRel=this.value">
-              <button class="btn" onclick="if(s.newName.trim()){s.people.push({name:s.newName.trim(),rel:s.newRel.trim()||'Contato',stage:'Comecei a orar por ela',done:false});s.newName='';s.newRel='';save();}">Adicionar</button>
-            </div>
-            ${s.people.map((p,i)=>`
-              <div class="person">
-                <strong>${p.name}</strong> <small style="color:var(--mut)">(${p.rel})</small>
-                <div class="row">
-                  <select onchange="s.people[${i}].stage=this.value;save()">
-                    ${["Comecei a orar por ela","Estou me aproximando","Tive uma conversa sobre Jesus","Compartilhei meu testemunho","Convidei para conhecer a igreja","Demonstrou interesse","Começou a caminhar na fé","Registrou decisão","Foi batizada"].map(st=>`<option ${p.stage===st?"selected":""}>${st}</option>`).join("")}
-                  </select>
-                  <button class="btn ghost" onclick="s.people[${i}].done=!s.people[${i}].done;save()">${p.done?"✓ Concluída":"Concluir"}</button>
-                </div>
-              </div>`).join("")}
-          </div>
-          <div class="card">
-            <p>Eu não quero crescer sozinho. Quero crescer em Jesus e ser instrumento para que outras pessoas também O conheçam.</p>
-            <button class="btn ${s.pledge?"ghost":""}" onclick="s.pledge=true;save()">${s.pledge?"✓ COMPROMISSO ASSUMIDO":"ASSUMO ESSE COMPROMISSO"}</button>
-          </div>`;
-      } else {
-        app.innerHTML = `
-          <div class="card">
-            <h2>Perfil (local neste aparelho)</h2>
-            <p>Sem ranking público · Plano atual: <strong>${s.plan} dias</strong> · Nível <strong>${level()}</strong> (${s.xp} XP)</p>
-            <div class="row">
-              <button class="btn ghost" onclick="s.plan=365;save()">Mudar para 365 dias</button>
-              <button class="btn ghost" onclick="s.plan=180;save()">Mudar para 180 dias</button>
-              <button class="btn ghost" onclick="s.planChosen=false;save()">Tela inicial de plano</button>
-            </div>
-          </div>`;
-      }
-
-      document.getElementById("nav").innerHTML = TABS.map(t =>
-        `<button class="${s.tab===t?'active':''}" onclick="go('${t}')">${t}</button>`
-      ).join("");
-    }
-    render();
-  </script>
-</body>
-</html>
+            <div class="pillars">
+              <div class="pillar"><strong>📖 Leitura bíblica</strong>Todos
