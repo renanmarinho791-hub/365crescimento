@@ -99,6 +99,11 @@
     .alert-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(5,8,15,0.52); margin-top: 8px; font-size: 13px; }
     .complete-banner { background: rgba(56, 189, 248, 0.16); border: 1px solid var(--bright); border-radius: 16px; padding: 16px; margin-top: 12px; }
     .hist-item { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(5,8,15,0.45); margin-top: 8px; font-size: 13px; }
+    .guide-box { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: rgba(5,8,15,0.55); margin-top: 10px; }
+    .timer-readout { font-size: 32px; font-weight: 900; letter-spacing: 0.06em; color: var(--bright); margin: 6px 0; }
+    .steps-strip { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .step-chip { font-size: 11px; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+    .step-chip.active { border-color: var(--bright); color: var(--bright); background: rgba(56, 189, 248, 0.14); }
     nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; backdrop-filter: blur(14px); background: rgba(5,8,15,0.94); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding-bottom: env(safe-area-inset-bottom); }
     nav button { background: none; border: 0; color: var(--muted); padding: 11px 3px; font-size: 10px; font-weight: 800; cursor: pointer; }
     nav button.active { color: var(--bright); box-shadow: inset 0 3px 0 var(--electric); }
@@ -121,6 +126,16 @@
       { where:"NO TRABALHO", title:"SEJA REFERÊNCIA ONDE VOCÊ TRABALHA.", task:"Hoje, cumpra suas responsabilidades com dedicação, honestidade e pontualidade, mesmo sem supervisão.", why:"Integridade no dia a dia mostra que sua fé não depende de plateia.", ref:"Colossenses 3:23" },
       { where:"NA IGREJA", title:"NÃO SEJA APENAS MAIS UM NO AMBIENTE.", task:"Observe alguém que chegou sozinho ou visite pela primeira vez e acolha com simplicidade.", why:"A igreja é família quando cada um assume responsabilidade pelo outro.", ref:"Romanos 15:7" },
       { where:"NAS AMIZADES E NO DIA A DIA", title:"FAÇA O BEM SEM PRECISAR POSTAR.", task:"Procure alguém distante, peça perdão se necessário ou cumpra uma promessa sem transformar isso em conteúdo.", why:"O que é feito em amor e verdade não precisa de holofote.", ref:"Mateus 6:3-4" }
+    ];
+
+    const PRAYER_DIRECTIONS = [
+      { title: "Comece agradecendo.", guide: "Reconheça o que Deus sustentou hoje, a vida e os detalhes que passam despercebidos." },
+      { title: "Adore a Deus.", guide: "Declare quem Ele é — não apenas pelo que faz, mas pela grandeza do Seu caráter." },
+      { title: "Converse sobre o que está vivendo.", guide: "Fale sem filtros sobre suas pressões, cansaço, alegrias e decisões." },
+      { title: "Peça perdão.", guide: "Deixe o Espírito Santo expor atitudes, palavras ou omissões que precisam de limpeza." },
+      { title: "Ore pela sua família.", guide: "Interceda pela casa, unidade, paz e proteção dos seus." },
+      { title: "Interceda pelos seus amigos.", guide: "Coloque diante de Deus quem caminha com você e quem precisa encontrá-Lo." },
+      { title: "Apresente seus planos a Deus.", guide: "Submeta seus projetos ao senhorio dEle e peça direção." }
     ];
 
     const RELS = ["Vizinho","Amigo","Amiga","Familiar","Pai","Mãe","Professor","Colega de escola","Colega de trabalho","Outro"];
@@ -157,7 +172,8 @@
       goal: 5,
       people: [{ name: "Pedro", rel: "Colega de escola", prayer: "Paz em casa", note: "Conversamos no lanche.", chat: "Convidado para tomar um café." }],
       prayerTime: "20:00",
-      prayerFocus: "Comece agradecendo.",
+      prayerMinutes: 30,
+      prayerStepIndex: 0,
       prayerNote: "",
       fastOption: "Redes sociais",
       fastNote: "",
@@ -168,6 +184,64 @@
     ["readingDoneDays","prayerDoneDays","missionDoneDays","fastWeeks","missionAccepted"].forEach(k => {
       s[k] = Object.assign({}, DEF[k], s[k] || {});
     });
+    s.prayerMinutes = Math.max(10, Number(s.prayerMinutes) || 30);
+    s.prayerStepIndex = Math.min(PRAYER_DIRECTIONS.length - 1, Math.max(0, Number(s.prayerStepIndex) || 0));
+
+    let timerRemaining = s.prayerMinutes * 60;
+    let timerInterval = null;
+
+    function formatClock(totalSec) {
+      const sec = Math.max(0, Math.floor(totalSec));
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const r = sec % 60;
+      if (h > 0) return `${h}:${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`;
+      return `${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`;
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById("prayerClock");
+      if (el) el.textContent = formatClock(timerRemaining);
+    }
+
+    function setPrayerMinutes(mins) {
+      const clamped = Math.max(10, Number(mins) || 10);
+      clearInterval(timerInterval);
+      timerInterval = null;
+      s.prayerMinutes = clamped;
+      timerRemaining = clamped * 60;
+      save();
+    }
+
+    function togglePrayerTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        render();
+        return;
+      }
+      if (timerRemaining <= 0) timerRemaining = s.prayerMinutes * 60;
+      timerInterval = setInterval(() => {
+        timerRemaining -= 1;
+        if (timerRemaining <= 0) {
+          timerRemaining = 0;
+          clearInterval(timerInterval);
+          timerInterval = null;
+          render();
+          return;
+        }
+        updateTimerDisplay();
+      }, 1000);
+      render();
+    }
+
+    function resetPrayerTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerRemaining = s.prayerMinutes * 60;
+      render();
+    }
+
     function save() { localStorage.setItem(KEY, JSON.stringify(s)); render(); }
 
     function sliceForDay(day, plan) {
@@ -204,6 +278,8 @@
     function confirmPrayer() {
       if (s.prayerDoneDays[s.day]) return;
       if (!confirm("Confirmar a conclusão do seu momento de oração de hoje?")) return;
+      clearInterval(timerInterval);
+      timerInterval = null;
       s.prayerDoneDays[s.day] = true;
       s.prayerLogs += 1;
       s.points += 15;
@@ -302,6 +378,7 @@
       const mission = MISSIONS[(s.day - 1) % MISSIONS.length];
       const accepted = !!s.missionAccepted[s.day];
       const savedExp = (s.missionHistory.find(h => h.day === s.day) || {}).text || "";
+      const currentDir = PRAYER_DIRECTIONS[s.prayerStepIndex];
       const tabs = ["INÍCIO", "BÍBLIA", "MISSÕES", "PESSOAS", "CONSAGRAÇÃO"];
 
       let view = "";
@@ -415,11 +492,29 @@
       } else {
         view = `
           <div class="card">
-            <div class="tag">ORAÇÃO DIÁRIA</div>
+            <div class="tag">ORAÇÃO DIÁRIA · DIREÇÃO DO TEMPO</div>
             <h2>MEU MOMENTO COM DEUS</h2>
             <div class="row">
               <input type="time" style="max-width:170px" value="${s.prayerTime}" onchange="s.prayerTime=this.value;save()">
-              <select onchange="s.prayerFocus=this.value;save()">${["Comece agradecendo.","Adore a Deus.","Converse sobre o que está vivendo.","Peça perdão.","Ore pela sua família.","Interceda pelos seus amigos.","Apresente seus planos a Deus."].map(f=>`<option ${s.prayerFocus===f?"selected":""}>${f}</option>`).join("")}</select>
+              <button class="btn ghost" onclick="setPrayerMinutes(30)">30 min</button>
+              <button class="btn ghost" onclick="setPrayerMinutes(60)">1 hora</button>
+              <input type="number" min="10" max="240" step="5" style="max-width:130px" value="${s.prayerMinutes}" onchange="setPrayerMinutes(this.value)" title="Duração em minutos (mínimo 10)">
+              <span class="muted">Mín. 10 min</span>
+            </div>
+            <div class="guide-box">
+              <div class="tag">ETAPA ${s.prayerStepIndex + 1} DE ${PRAYER_DIRECTIONS.length} · DIREÇÃO</div>
+              <h3 style="margin:0 0 4px">${currentDir.title}</h3>
+              <p class="muted" style="margin:0">${currentDir.guide}</p>
+              <div class="steps-strip">
+                ${PRAYER_DIRECTIONS.map((d, idx) => `<span class="step-chip ${idx === s.prayerStepIndex ? "active" : ""}">${idx + 1}. ${d.title.replace(/\.$/, "")}</span>`).join("")}
+              </div>
+              <div class="timer-readout" id="prayerClock">${formatClock(timerRemaining)}</div>
+              <div class="row" style="margin-top:6px">
+                <button class="btn bright" onclick="togglePrayerTimer()">${timerInterval ? "Pausar cronômetro" : "Iniciar cronômetro"}</button>
+                <button class="btn ghost" onclick="resetPrayerTimer()">Reiniciar</button>
+                <button class="btn ghost" onclick="s.prayerStepIndex=Math.max(0,s.prayerStepIndex-1);save()">← Etapa</button>
+                <button class="btn ghost" onclick="s.prayerStepIndex=(s.prayerStepIndex+1)%PRAYER_DIRECTIONS.length;save()">Próxima etapa →</button>
+              </div>
             </div>
             <textarea rows="3" style="margin-top:10px" placeholder="Reflexão e pedidos pessoais..." onchange="s.prayerNote=this.value;save()">${s.prayerNote}</textarea>
             <div class="row">
