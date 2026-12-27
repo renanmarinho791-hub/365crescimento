@@ -3,903 +3,269 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#091326" />
+  <meta name="theme-color" content="#05080f" />
   <title>PROJETO 365 — Uma Geração que Permanece</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --black: #05080f;
-      --deep: #091326;
-      --panel: #0d1c38;
-      --electric: #2563eb;
-      --bright: #38bdf8;
-      --white: #f8fafc;
-      --offwhite: #e5ecf6;
-      --muted: #94a6be;
-      --line: rgba(148, 197, 255, 0.22);
-      --ok: #38bdf8;
+      --black: #05070c;
+      --surface: #0b111d;
+      --surface-2: #10192b;
+      --ink: #f8fafc;
+      --ink-soft: #cbd5e1;
+      --muted: #8fa3bc;
+      --electric: #0284c7;
+      --cyan: #22b8ff;
+      --line: rgba(248, 250, 252, 0.16);
+      --line-cyan: rgba(34, 184, 255, 0.45);
       --font-street: "Permanent Marker", cursive, sans-serif;
       --font-cond: "Oswald", sans-serif;
       --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
     body {
-      margin: 0;
       font-family: var(--font-body);
+      color: var(--ink);
       background:
-        radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.28), transparent 42%),
-        radial-gradient(circle at 86% 8%, rgba(56, 189, 248, 0.18), transparent 36%),
-        repeating-linear-gradient(0deg, rgba(248, 250, 252, 0.022) 0 1px, transparent 1px 3px),
-        repeating-linear-gradient(90deg, rgba(56, 189, 248, 0.03) 0 1px, transparent 1px 48px),
-        linear-gradient(180deg, var(--deep) 0%, var(--black) 65%);
-      color: var(--white);
-      min-height: 100vh;
+        radial-gradient(circle at 82% 6%, rgba(2, 132, 199, 0.24), transparent 38%),
+        radial-gradient(circle at 12% 28%, rgba(34, 184, 255, 0.11), transparent 42%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0 1px, transparent 1px 3px),
+        linear-gradient(180deg, #09101c 0%, var(--black) 58%);
     }
     body.light-mode {
       --black: #eef3fb;
-      --deep: #dce7f8;
-      --panel: #ffffff;
-      --white: #071124;
-      --offwhite: #152642;
-      --muted: #475b78;
+      --surface: #ffffff;
+      --surface-2: #e7effa;
+      --ink: #071124;
+      --ink-soft: #1e293b;
+      --muted: #475569;
       --line: rgba(7, 17, 36, 0.16);
     }
+
+    /* Camada de rabiscos / grafite sutil */
+    .chalk-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.12;
+      background-image:
+        radial-gradient(circle at 20% 20%, #fff 1px, transparent 1px),
+        radial-gradient(circle at 75% 65%, var(--cyan) 1px, transparent 1px);
+      background-size: 38px 38px, 64px 64px;
+    }
+
     .hero-gate {
-      min-height: 100vh;
-      display: flex; align-items: flex-end;
-      padding: 28px 20px 44px;
       position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 32px 20px 48px;
       overflow: hidden;
       background:
-        linear-gradient(180deg, rgba(5, 8, 15, 0.35) 0%, rgba(5, 8, 15, 0.96) 78%),
-        radial-gradient(circle at 68% 24%, rgba(37, 99, 235, 0.62), rgba(8, 23, 54, 0.96) 64%);
+        linear-gradient(180deg, rgba(5,7,12,0.32) 0%, rgba(5,7,12,0.96) 78%),
+        radial-gradient(circle at 70% 22%, rgba(2,132,199,0.55), rgba(5,7,12,0.96) 66%);
     }
-    .gate-box { max-width: 720px; margin: 0 auto; width: 100%; position: relative; z-index: 2; }
-    .art-bg {
+    .gate-box { position: relative; z-index: 2; max-width: 680px; width: 100%; margin: 0 auto; }
+    .hero-art {
       position: absolute;
-      right: -12px;
-      top: 12px;
-      width: min(340px, 68vw);
-      opacity: 0.22;
+      right: -18px;
+      top: 18px;
+      width: min(380px, 78vw);
+      opacity: 0.34;
       pointer-events: none;
-      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.7));
+      mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
     }
+
     header {
       position: sticky; top: 0; z-index: 20;
       backdrop-filter: blur(14px);
-      background: rgba(5, 8, 15, 0.9);
+      background: rgba(5, 7, 12, 0.9);
       border-bottom: 1px solid var(--line);
-      padding: 12px 16px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 11px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    header strong { display: block; font-family: var(--font-cond); font-size: 16px; letter-spacing: 0.14em; color: var(--bright); text-transform: uppercase; }
-    header span { font-size: 11px; color: var(--muted); }
-    main { max-width: 780px; margin: 0 auto; padding: 18px 15px 112px; }
+    .brand-lockup { display: flex; align-items: center; gap: 10px; }
+    .brand-365 {
+      font-family: var(--font-street);
+      font-size: 20px;
+      line-height: 0.95;
+      color: var(--ink);
+      transform: rotate(-3deg);
+      text-shadow: 0 3px 0 var(--electric);
+    }
+    .brand-365 small {
+      display: block;
+      font-family: var(--font-cond);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+    header .sub { font-size: 11px; color: var(--muted); max-width: 340px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    main { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding: 16px 14px 108px; }
+
     .card {
       position: relative;
       overflow: hidden;
       background:
-        linear-gradient(160deg, rgba(13, 28, 56, 0.92), rgba(5, 8, 15, 0.97));
+        radial-gradient(circle at 92% 0%, rgba(34, 184, 255, 0.12), transparent 46%),
+        linear-gradient(170deg, rgba(16, 25, 43, 0.94), rgba(5, 7, 12, 0.98));
       border: 1px solid var(--line);
-      border-left: 4px solid var(--electric);
-      border-radius: 20px;
-      padding: 22px;
-      margin-bottom: 16px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+      border-radius: 22px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
     }
-    .poster-card {
-      border-left: 4px solid var(--bright);
-      background:
-        radial-gradient(circle at 100% 0%, rgba(56, 189, 248, 0.14), transparent 45%),
-        linear-gradient(165deg, rgba(13, 28, 56, 0.95), rgba(5, 8, 15, 0.98));
+    .card-art-corner {
+      position: absolute;
+      right: -6px;
+      top: -6px;
+      width: 148px;
+      opacity: 0.22;
+      pointer-events: none;
+      mask-image: radial-gradient(circle at 75% 30%, #000 45%, transparent 95%);
+      -webkit-mask-image: radial-gradient(circle at 75% 30%, #000 45%, transparent 95%);
     }
-    .tag {
+
+    /* Pincelada urbana atrás de títulos e botões de destaque */
+    .brush-tag {
       display: inline-block;
       font-family: var(--font-cond);
-      font-size: 12px;
       font-weight: 700;
+      font-size: 12px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--bright);
-      background: rgba(37, 99, 235, 0.22);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 6px;
-      padding: 4px 10px;
+      color: #fff;
+      background: linear-gradient(95deg, #0369a1, var(--cyan));
+      padding: 5px 12px;
+      border-radius: 4px 12px 6px 10px;
+      transform: skewX(-10deg) rotate(-1.5deg);
       margin-bottom: 10px;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
     }
-    .street-script {
+    .brush-underline {
+      display: inline-block;
+      position: relative;
+      z-index: 1;
+    }
+    .brush-underline::after {
+      content: "";
+      position: absolute;
+      left: -4px; right: -4px; bottom: 1px;
+      height: 10px;
+      z-index: -1;
+      background: linear-gradient(90deg, var(--electric), var(--cyan));
+      border-radius: 999px;
+      transform: rotate(-1.2deg);
+      opacity: 0.88;
+    }
+
+    .street-title {
       font-family: var(--font-street);
-      color: var(--white);
-      letter-spacing: 0.01em;
-      line-height: 1.25;
+      font-size: clamp(28px, 7.2vw, 44px);
+      line-height: 1.03;
+      margin: 4px 0 8px;
+      color: var(--ink);
+      transform: rotate(-1.5deg);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
     }
-    h1 { font-family: var(--font-cond); font-size: clamp(32px, 6.5vw, 52px); line-height: 1.02; letter-spacing: -0.01em; margin: 0 0 12px; font-weight: 700; text-transform: uppercase; }
-    h2 { font-family: var(--font-cond); font-size: clamp(22px, 4.4vw, 30px); line-height: 1.08; letter-spacing: 0.02em; margin: 0 0 8px; font-weight: 700; text-transform: uppercase; }
-    h3 { font-family: var(--font-cond); font-size: 20px; margin: 0 0 8px; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
-    p { margin: 0 0 10px; line-height: 1.62; font-size: 14px; color: var(--offwhite); }
+    .street-title .hi { color: var(--cyan); }
+    h1 { font-family: var(--font-cond); font-size: clamp(32px, 6.5vw, 52px); line-height: 1.02; text-transform: uppercase; margin: 0 0 10px; }
+    h2 { font-family: var(--font-cond); font-size: clamp(20px, 4.5vw, 26px); letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 6px; }
+    h3 { font-family: var(--font-cond); font-size: 18px; letter-spacing: 0.03em; text-transform: uppercase; margin: 0 0 6px; }
+    p { margin: 0 0 10px; font-size: 14px; line-height: 1.58; color: var(--ink-soft); }
     .muted { color: var(--muted); }
-    .quote { border-left: 3px solid var(--bright); padding-left: 14px; margin: 12px 0; font-size: 14px; color: var(--white); }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
-    .stat { background: rgba(5, 8, 15, 0.72); border: 1px solid var(--line); border-radius: 14px; padding: 13px; text-align: center; }
-    .stat strong { display: block; font-family: var(--font-cond); font-size: 19px; letter-spacing: 0.03em; color: var(--bright); }
-    .stat span { font-size: 11px; color: var(--muted); }
-    .stat.done-box { border-color: var(--bright); background: rgba(37, 99, 235, 0.18); }
-    .bar { height: 9px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; margin: 10px 0; }
-    .bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--electric), var(--bright)); transition: width 0.25s ease; }
+    .quote { border-left: 3px solid var(--cyan); padding-left: 12px; color: var(--ink); font-size: 14px; }
+
+    /* Grade 2x2 estilo referência (INÍCIO) */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin: 12px 0; }
+    @media (max-width: 420px) { .grid-2 { grid-template-columns: 1fr; } }
+    .tile {
+      background: rgba(6, 10, 18, 0.86);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .tile:active { transform: scale(0.98); }
+    .tile.done { border-color: var(--line-cyan); background: rgba(2, 132, 199, 0.14); }
+    .tile svg { width: 32px; height: 32px; stroke: var(--ink); margin-bottom: 6px; }
+    .tile strong { display: block; font-family: var(--font-cond); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .tile span { display: block; font-size: 11px; font-weight: 700; color: var(--cyan); margin-top: 2px; }
+
+    /* Bloco "Frase do dia" com gravura */
+    .phrase-banner {
+      display: grid;
+      grid-template-columns: 1.35fr 0.75fr;
+      gap: 10px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.94);
+      color: #071124;
+      border-radius: 16px 6px 18px 8px;
+      padding: 14px;
+      margin: 12px 0;
+      transform: rotate(-0.6deg);
+    }
+    .phrase-banner .tag-mini { font-family: var(--font-cond); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #0369a1; text-transform: uppercase; }
+    .phrase-banner blockquote { margin: 4px 0; font-family: var(--font-street); font-size: 15px; line-height: 1.2; color: #071124; }
+    .phrase-banner cite { font-style: normal; font-family: var(--font-cond); font-size: 12px; font-weight: 700; color: #334155; }
+
+    .bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; margin: 8px 0; }
+    .bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--electric), var(--cyan)); transition: width 0.25s ease; }
+
     button, input, select, textarea { font: inherit; touch-action: manipulation; }
-    .btn { background: var(--electric); color: #fff; border: 0; border-radius: 12px; padding: 12px 16px; font-family: var(--font-cond); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .btn {
+      background: linear-gradient(90deg, #0369a1, var(--cyan));
+      color: #05070c;
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-family: var(--font-cond);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn.bright { background: var(--bright); color: #05080f; }
-    .btn.ghost { background: rgba(255,255,255,0.06); color: var(--white); border: 1px solid var(--line); }
-    .btn.ok { background: rgba(56, 189, 248, 0.18); color: var(--bright); border: 1px solid var(--bright); }
+    .btn.ghost { background: rgba(255,255,255,0.06); color: var(--ink); border: 1px solid var(--line); }
+    .btn.ok { background: rgba(34, 184, 255, 0.18); color: var(--cyan); border: 1px solid var(--cyan); }
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
-    input, select, textarea { width: 100%; background: rgba(5,8,15,0.78); color: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; }
-    .field-label { display: block; font-size: 12px; font-weight: 700; color: var(--bright); margin-top: 12px; margin-bottom: 5px; }
+
+    input, select, textarea {
+      width: 100%;
+      background: rgba(5, 7, 12, 0.82);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 13px;
+    }
+    .field-label { display: block; font-size: 12px; font-weight: 700; color: var(--cyan); margin-top: 12px; margin-bottom: 5px; }
+
     .cap-item {
       display: flex; align-items: center; gap: 12px;
-      padding: 13px 15px; border-radius: 12px;
-      border: 1px solid var(--line); background: rgba(5,8,15,0.62);
-      margin-top: 8px; cursor: pointer;
+      padding: 13px 15px; border-radius: 15px;
+      border: 1px solid var(--line); background: rgba(5, 7, 12, 0.76);
+      margin-top: 9px; cursor: pointer;
     }
-    .cap-item input { width: 18px; height: 18px; accent-color: var(--bright); margin: 0; }
-    .notice { background: rgba(37, 99, 235, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 14px; padding: 14px 16px; margin-top: 12px; font-size: 13px; }
-    .upgrade-box { background: rgba(37, 99, 235, 0.18); border: 1px solid var(--bright); border-radius: 16px; padding: 16px; margin-top: 14px; }
-    .confirm-box { background: rgba(5, 8, 15, 0.88); border: 1px solid var(--bright); border-radius: 14px; padding: 14px; margin-top: 10px; }
-    .alert-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(5,8,15,0.56); margin-top: 8px; font-size: 13px; }
-    .complete-banner { background: rgba(56, 189, 248, 0.16); border: 1px solid var(--bright); border-radius: 16px; padding: 16px; margin-top: 12px; }
-    .hist-item { padding: 11px 13px; border-radius: 12px; border: 1px solid var(--line); background: rgba(5,8,15,0.52); margin-top: 8px; font-size: 13px; }
-    .guide-box { border: 1px solid var(--line); border-radius: 16px; padding: 16px; background: rgba(5,8,15,0.62); margin-top: 12px; }
-    .timer-readout { font-family: var(--font-cond); font-size: 38px; font-weight: 700; letter-spacing: 0.08em; color: var(--bright); margin: 8px 0; }
-    .steps-strip { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-    .step-chip { font-size: 11px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
-    .step-chip.active { border-color: var(--bright); color: var(--bright); background: rgba(56, 189, 248, 0.16); }
-    .msg-badge {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
-      background: var(--bright); color: #05080f; font-size: 10px; font-weight: 900;
-      margin-left: 4px; vertical-align: middle;
-    }
-    .reminder-card {
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      background: rgba(37, 99, 235, 0.14);
-      border-radius: 14px;
-      padding: 13px 15px;
-      margin-top: 10px;
-    }
-    .reminder-item {
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(5, 8, 15, 0.58);
-      border: 1px solid var(--line);
-      margin-top: 7px;
+    .cap-item input { width: 20px; height: 20px; accent-color: var(--cyan); margin: 0; }
+
+    .notice, .upgrade-box, .confirm-box, .complete-banner, .reminder-card {
+      border-radius: 16px;
+      padding: 14px 15px;
+      margin-top: 12px;
       font-size: 13px;
+      border: 1px solid var(--line-cyan);
+      background: rgba(2, 132, 199, 0.12);
     }
-    .jesus-etch {
-      position: absolute;
-      right: 12px;
-      bottom: 8px;
-      width: 118px;
-      opacity: 0.14;
-      pointer-events: none;
-    }
-    nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; backdrop-filter: blur(14px); background: rgba(5,8,15,0.95); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding-bottom: env(safe-area-inset-bottom); }
-    nav button { background: none; border: 0; color: var(--muted); padding: 12px 3px; font-family: var(--font-cond); font-size: 11px; letter-spacing: 0.06em; font-weight: 700; cursor: pointer; position: relative; }
-    nav button.active { color: var(--bright); box-shadow: inset 0 3px 0 var(--electric); }
-  </style>
-</head>
-<body>
-  <div id="app"></div>
-  <script>
-    const KEY = "projeto_365_geracao_v5";
-    const LEGACY_KEYS = ["projeto_365_geracao_v4", "projeto_365_geracao_v3"];
-    const TOTAL = 1189;
-    const VALID_PLANS = [90, 180, 365];
-    const BOOKS = [
-      ["Gênesis",50],["Êxodo",40],["Levítico",27],["Números",36],["Deuteronômio",34],["Josué",24],["Juízes",21],["Rute",4],["1 Samuel",31],["2 Samuel",24],["1 Reis",22],["2 Reis",25],["1 Crônicas",29],["2 Crônicas",36],["Esdras",10],["Neemias",13],["Ester",10],["Jó",42],["Salmos",150],["Provérbios",31],["Eclesiastes",12],["Cantares",8],["Isaías",66],["Jeremias",52],["Lamentações",5],["Ezequiel",48],["Daniel",12],["Oséias",14],["Joel",3],["Amós",9],["Obadias",1],["Jonas",4],["Miquéias",7],["Naum",3],["Habacuque",3],["Sofonias",3],["Ageu",2],["Zacarias",14],["Malaquias",4],["Mateus",28],["Marcos",16],["Lucas",24],["João",21],["Atos",28],["Romanos",16],["1 Coríntios",16],["2 Coríntios",13],["Gálatas",6],["Efésios",6],["Filipenses",4],["Colossenses",4],["1 Tessalonicenses",5],["2 Tessalonicenses",3],["1 Timóteo",6],["2 Timóteo",4],["Tito",3],["Filemom",1],["Hebreus",13],["Tiago",5],["1 Pedro",5],["2 Pedro",3],["1 João",5],["2 João",1],["3 João",1],["Judas",1],["Apocalipse",22]
-    ];
-    const CAPS = [];
-    BOOKS.forEach(([b,n]) => { for(let i=1;i<=n;i++) CAPS.push(`${b} ${i}`); });
-
-    const DAILY_WORDS = [
-      { text: "Permaneçam em mim, e eu permanecerei em vocês.", ref: "João 15:4" },
-      { text: "Lâmpada para os meus pés é a tua palavra e luz, para o meu caminho.", ref: "Salmos 119:105" },
-      { text: "Esforce-se e tenha bom ânimo; não se assuste, nem se apavore.", ref: "Josué 1:9" },
-      { text: "Busquem, pois, em primeiro lugar o Reino de Deus e a sua justiça.", ref: "Mateus 6:33" },
-      { text: "Aquele que começou boa obra em vocês vai completá-la.", ref: "Filipenses 1:6" },
-      { text: "Lancem sobre ele toda a sua ansiedade, porque ele tem cuidado de vocês.", ref: "1 Pedro 5:7" },
-      { text: "Não se amoldem ao padrão deste mundo, mas transformem-se.", ref: "Romanos 12:2" }
-    ];
-
-    const MISSIONS = [
-      { where:"EM CASA", title:"HOJE VOCÊ VAI LAVAR A LOUÇA SEM NINGUÉM PEDIR.", task:"Terminou de comer? Não deixe seu prato na pia esperando alguém lavar. Levante, lave sua louça e, se puder, ajude com o restante. Faça isso com alegria, sem reclamar.", why:"Jesus nos ensinou que grandeza também é servir. O caráter que você demonstra na igreja precisa aparecer dentro da sua casa.", ref:"Marcos 10:45" },
-      { where:"NA ESCOLA OU FACULDADE", title:"NINGUÉM PRECISA ALMOÇAR SOZINHO.", task:"Observe se existe alguém que costuma ficar sozinho no intervalo ou na hora do almoço. Se aproxime, converse e convide essa pessoa para ficar com você.", why:"Jesus enxergava quem era deixado de lado e criava espaço de acolhimento.", ref:"João 4:7-9" },
-      { where:"NO TRABALHO", title:"SEJA REFERÊNCIA ONDE VOCÊ TRABALHA.", task:"Hoje, cumpra suas responsabilidades com dedicação, honestidade e pontualidade, mesmo sem supervisão.", why:"Integridade no dia a dia mostra que sua fé não depende de plateia.", ref:"Colossenses 3:23" },
-      { where:"NA IGREJA", title:"NÃO SEJA APENAS MAIS UM NO AMBIENTE.", task:"Observe alguém que chegou sozinho ou visite pela primeira vez e acolha com simplicidade.", why:"A igreja é família quando cada um assume responsabilidade pelo outro.", ref:"Romanos 15:7" },
-      { where:"NAS AMIZADES E NO DIA A DIA", title:"FAÇA O BEM SEM PRECISAR POSTAR.", task:"Procure alguém distante, peça perdão se necessário ou cumpra uma promessa sem transformar isso em conteúdo.", why:"O que é feito em amor e verdade não precisa de holofote.", ref:"Mateus 6:3-4" }
-    ];
-
-    const PRAYER_DIRECTIONS = [
-      { title: "Comece agradecendo.", guide: "Reconheça o que Deus sustentou hoje, a vida e os detalhes que passam despercebidos." },
-      { title: "Adore a Deus.", guide: "Declare quem Ele é — não apenas pelo que faz, mas pela grandeza do Seu caráter." },
-      { title: "Converse sobre o que está vivendo.", guide: "Fale sem filtros sobre suas pressões, cansaço, alegrias e decisões." },
-      { title: "Peça perdão.", guide: "Deixe o Espírito Santo expor atitudes, palavras ou omissões que precisam de limpeza." },
-      { title: "Ore pela sua família.", guide: "Interceda pela casa, unidade, paz e proteção dos seus." },
-      { title: "Interceda pelos seus amigos.", guide: "Coloque diante de Deus quem caminha com você e quem precisa encontrá-Lo." },
-      { title: "Apresente seus planos a Deus.", guide: "Submeta seus projetos ao senhorio dEle e peça direção." }
-    ];
-
-    const CATEGORIES = ["Amigo","Amiga","Familiar","Pai","Mãe","Irmão","Vizinho","Colega de escola","Colega de trabalho","Conhecido","Outro"];
-    const APPROACH_METHODS = ["Tomando um café","Fazendo uma visita","Telefonema","Mandando mensagem"];
-    const FREQUENCIES = ["Opcional","1 vez na semana","2 vezes na semana","3 vezes na semana","1 vez no mês"];
-
-    const JESUS_ETCHING_SVG = `
-      <svg viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M110 22C78 22 58 46 58 76C58 98 66 112 72 122C42 134 20 164 16 238H204C200 164 178 134 148 122C154 112 162 98 162 76C162 46 142 22 110 22Z" stroke="#f8fafc" stroke-width="2.2"/>
-        <path d="M74 70C86 58 126 54 148 68M72 86C84 81 96 81 104 85M118 85C127 81 139 81 150 86M110 88V110M92 124C103 130 117 130 128 124" stroke="#f8fafc" stroke-width="2" stroke-linecap="round"/>
-        <path d="M56 150L86 238M164 150L134 238M110 144V238" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="4 5"/>
-      </svg>`;
-
-    function esc(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/"/g, "&quot;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-    }
-
-    function normalizePlan(value) {
-      const n = Number(value);
-      return VALID_PLANS.includes(n) ? n : 365;
-    }
-
-    function getNextUpgradePlan(plan) {
-      if (plan === 365) return 180;
-      if (plan === 180) return 90;
-      return null;
-    }
-
-    function getWeekKey(date = new Date()) {
-      const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-      const diffToMonday = (d.getDay() + 6) % 7;
-      d.setDate(d.getDate() - diffToMonday);
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      return `${y}-${m}-${day}`;
-    }
-
-    const DEF = {
-      userName: "",
-      onboarded: false,
-      gate: "hero",
-      plan: 365,
-      tab: "INÍCIO",
-      day: 1,
-      checkedCaps: [],
-      bonusCaps: [],
-      bonusNotes: {},
-      readingDoneDays: {},
-      prayerDoneDays: {},
-      missionDoneDays: {},
-      fastWeeks: {},
-      missionAccepted: {},
-      missionHistory: [],
-      readDays: 0,
-      prayerLogs: 0,
-      fastLogs: 0,
-      missionsDone: 0,
-      points: 0,
-      font: 16,
-      light: false,
-      people: [],
-      prayerMinutes: 30,
-      prayerStepIndex: 0,
-      prayerNote: "",
-      fastOption: "Redes sociais",
-      fastNote: "",
-      showConstancy: false,
-      showUpgradePanel: false
-    };
-
-    function loadSavedState() {
-      const allKeys = [KEY, ...LEGACY_KEYS];
-      for (const k of allKeys) {
-        try {
-          const raw = localStorage.getItem(k);
-          if (!raw) continue;
-          const obj = JSON.parse(raw);
-          if (obj && typeof obj === "object") return obj;
-        } catch (e) {}
-      }
-      return {};
-    }
-
-    const parsed = loadSavedState();
-    const s = Object.assign({}, DEF, parsed || {});
-    ["readingDoneDays","prayerDoneDays","missionDoneDays","fastWeeks","missionAccepted","bonusNotes"].forEach(k => {
-      s[k] = Object.assign({}, DEF[k], (parsed && parsed[k]) || {});
-    });
-    if (!Array.isArray(s.checkedCaps)) s.checkedCaps = [];
-    if (!Array.isArray(s.bonusCaps)) s.bonusCaps = [];
-    if (!Array.isArray(s.missionHistory)) s.missionHistory = [];
-    if (!Array.isArray(s.people)) s.people = [];
-    s.people = s.people
-      .filter(p => p && String(p.name || "").trim())
-      .map(p => ({
-        name: String(p.name || "").trim(),
-        category: CATEGORIES.includes(p.category || p.rel) ? (p.category || p.rel) : "Amigo",
-        approach: APPROACH_METHODS.includes(p.approach || p.care) ? (p.approach || p.care) : "Tomando um café",
-        frequency: FREQUENCIES.includes(p.frequency) ? p.frequency : "Opcional"
-      }));
-    if (!["hero", "pick", "app"].includes(s.gate)) s.gate = "hero";
-    if (!["INÍCIO", "BÍBLIA", "MISSÕES", "PESSOAS", "CONSAGRAÇÃO"].includes(s.tab)) s.tab = "INÍCIO";
-    s.plan = normalizePlan(s.plan);
-    s.day = Math.min(s.plan, Math.max(1, Number(s.day) || 1));
-    s.prayerMinutes = Math.max(10, Number(s.prayerMinutes) || 30);
-    s.prayerStepIndex = Math.min(PRAYER_DIRECTIONS.length - 1, Math.max(0, Number(s.prayerStepIndex) || 0));
-
-    let timerRemaining = s.prayerMinutes * 60;
-    let timerInterval = null;
-    let confirmMissionPrompt = false;
-    let showPostReadUpgrade = false;
-
-    function formatClock(totalSec) {
-      const sec = Math.max(0, Math.floor(totalSec));
-      const h = Math.floor(sec / 3600);
-      const m = Math.floor((sec % 3600) / 60);
-      const r = sec % 60;
-      if (h > 0) return `${h}:${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`;
-      return `${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`;
-    }
-
-    function updateTimerDisplay() {
-      const el = document.getElementById("prayerClock");
-      if (el) el.textContent = formatClock(timerRemaining);
-    }
-
-    function setPrayerMinutes(mins) {
-      const clamped = Math.max(10, Number(mins) || 10);
-      clearInterval(timerInterval);
-      timerInterval = null;
-      s.prayerMinutes = clamped;
-      timerRemaining = clamped * 60;
-      save();
-    }
-
-    function togglePrayerTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-        render();
-        return;
-      }
-      if (timerRemaining <= 0) timerRemaining = s.prayerMinutes * 60;
-      timerInterval = setInterval(() => {
-        timerRemaining -= 1;
-        if (timerRemaining <= 0) {
-          timerRemaining = 0;
-          clearInterval(timerInterval);
-          timerInterval = null;
-          render();
-          return;
-        }
-        updateTimerDisplay();
-      }, 1000);
-      render();
-    }
-
-    function resetPrayerTimer() {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      timerRemaining = s.prayerMinutes * 60;
-      render();
-    }
-
-    function save() {
-      try {
-        localStorage.setItem(KEY, JSON.stringify(s));
-      } catch (e) {}
-      render();
-    }
-
-    function choosePlan(planDays) {
-      const input = document.getElementById("userNameInput");
-      const typed = input ? input.value.trim() : "";
-      if (typed) s.userName = typed;
-      s.plan = normalizePlan(planDays);
-      s.day = Math.min(s.plan, Math.max(1, s.day));
-      s.onboarded = true;
-      s.gate = "app";
-      save();
-    }
-
-    function addPerson() {
-      const nameEl = document.getElementById("pName");
-      const catEl = document.getElementById("pCat");
-      const appEl = document.getElementById("pApproach");
-      const freqEl = document.getElementById("pFreq");
-      const name = nameEl ? nameEl.value.trim() : "";
-      if (!name) return;
-      s.people.unshift({
-        name,
-        category: catEl ? catEl.value : "Amigo",
-        approach: appEl ? appEl.value : "Tomando um café",
-        frequency: freqEl ? freqEl.value : "Opcional"
-      });
-      save();
-    }
-
-    function removePerson(index) {
-      if (!s.people[index]) return;
-      s.people.splice(index, 1);
-      save();
-    }
-
-    function renderDiscipleshipReminder(compact = false) {
-      const count = s.people.length;
-      if (!count) return "";
-      const who = s.userName ? `${esc(s.userName)}, ` : "";
-      const headerLine = count === 1
-        ? `Lembrete de discipulado · 1 pessoa`
-        : `Lembrete de discipulado · ${count} pessoas`;
-      const items = compact ? s.people.slice(0, 3) : s.people;
-      return `
-        <div class="reminder-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-            <strong>${headerLine} <span class="msg-badge">${count}</span></strong>
-            ${compact ? `<button type="button" class="btn ghost" style="padding:6px 10px" onclick="s.tab='PESSOAS';save()">Abrir discipulado</button>` : ""}
-          </div>
-          <p class="muted" style="margin:5px 0 0">${who}você marcou compromisso de discipulado com:</p>
-          ${items.map(p => `
-            <div class="reminder-item">
-              <strong>${esc(p.name)}</strong> · ${esc(p.category)} · ${esc(p.approach)}${p.frequency && p.frequency !== "Opcional" ? ` · <em>${esc(p.frequency)}</em>` : ""}
-            </div>
-          `).join("")}
-          ${compact && count > 3 ? `<p class="muted" style="margin:6px 0 0">+ ${count - 3} outra(s) anotada(s) em PESSOAS.</p>` : ""}
-        </div>`;
-    }
-
-    function sliceForDay(day, plan) {
-      const base = Math.floor(TOTAL / plan);
-      const rem = TOTAL % plan;
-      const start = (day - 1) * base + Math.min(day - 1, rem);
-      const len = base + (day <= rem ? 1 : 0);
-      return CAPS.slice(start, start + len);
-    }
-
-    function getExtraCapsForDay(day, plan) {
-      const current = sliceForDay(day, plan);
-      const nextPlan = getNextUpgradePlan(plan);
-      if (!nextPlan) return [];
-      const faster = sliceForDay(day, nextPlan);
-      return faster.filter(c => !current.includes(c));
-    }
-
-    function getTotalBibleReadCount() {
-      const set = new Set([...s.checkedCaps, ...s.bonusCaps]);
-      return Math.min(TOTAL, set.size);
-    }
-
-    function toggleChapter(ref) {
-      if (s.checkedCaps.includes(ref)) {
-        s.checkedCaps = s.checkedCaps.filter(c => c !== ref);
-        s.points = Math.max(0, s.points - 10);
-      } else {
-        s.checkedCaps.push(ref);
-        s.points += 10;
-      }
-      save();
-    }
-
-    function toggleBonusChapter(ref) {
-      if (s.bonusCaps.includes(ref)) {
-        s.bonusCaps = s.bonusCaps.filter(c => c !== ref);
-        s.points = Math.max(0, s.points - 10);
-      } else {
-        s.bonusCaps.push(ref);
-        s.points += 10;
-      }
-      save();
-    }
-
-    function saveBonusNote(ref, text) {
-      s.bonusNotes[ref] = text;
-      try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
-    }
-
-    function upgradePlan(targetPlan) {
-      const next = normalizePlan(targetPlan);
-      if (next >= s.plan) return;
-      const oldCaps = sliceForDay(s.day, s.plan);
-      const newCaps = sliceForDay(s.day, next);
-      newCaps.forEach(ref => {
-        if (!oldCaps.includes(ref) && !s.bonusCaps.includes(ref)) {
-          s.bonusCaps.push(ref);
-        }
-      });
-      s.plan = next;
-      s.day = Math.min(s.plan, Math.max(1, s.day));
-      s.showUpgradePanel = true;
-      showPostReadUpgrade = false;
-      s.points += 15;
-      save();
-    }
-
-    function confirmReading() {
-      const dayCaps = sliceForDay(s.day, s.plan);
-      if (!dayCaps.every(c => s.checkedCaps.includes(c))) return;
-      if (!s.readingDoneDays[s.day]) {
-        s.readingDoneDays[s.day] = true;
-        s.readDays += 1;
-        s.points += 20;
-      }
-      s.day = Math.min(s.plan, s.day + 1);
-      showPostReadUpgrade = true;
-      s.showUpgradePanel = true;
-      save();
-    }
-
-    function confirmPrayer() {
-      if (s.prayerDoneDays[s.day]) return;
-      clearInterval(timerInterval);
-      timerInterval = null;
-      s.prayerDoneDays[s.day] = true;
-      s.prayerLogs += 1;
-      s.points += 15;
-      save();
-    }
-
-    function saveMissionExp(day, mission, text) {
-      const clean = (text || "").trim();
-      const idx = s.missionHistory.findIndex(item => item.day === day);
-      const rec = { day, where: mission.where, title: mission.title, text: clean };
-      if (idx >= 0) s.missionHistory[idx] = rec;
-      else s.missionHistory.unshift(rec);
-      try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
-    }
-
-    function openMissionConfirm() {
-      if (s.missionDoneDays[s.day]) return;
-      confirmMissionPrompt = true;
-      render();
-    }
-
-    function applyMissionConfirm() {
-      const mission = MISSIONS[(s.day - 1) % MISSIONS.length];
-      const el = document.getElementById("expInput");
-      if (el) saveMissionExp(s.day, mission, el.value);
-      s.missionDoneDays[s.day] = true;
-      s.missionsDone += 1;
-      s.points += 25;
-      confirmMissionPrompt = false;
-      save();
-    }
-
-    function confirmFast() {
-      const wk = getWeekKey();
-      if (s.fastWeeks[wk]) return;
-      s.fastWeeks[wk] = { option: s.fastOption, day: s.day };
-      s.fastLogs += 1;
-      s.points += 30;
-      save();
-    }
-
-    function render() {
-      document.body.classList.toggle("light-mode", !!s.light);
-      const root = document.getElementById("app");
-      if (!root) return;
-
-      if (s.gate === "hero") {
-        root.innerHTML = `
-          <section class="hero-gate">
-            <div class="art-bg">${JESUS_ETCHING_SVG}</div>
-            <div class="gate-box">
-              <div class="tag">PROJETO 365 · STREET GOSPEL · NEW FAMILY</div>
-              <h1>VOCÊ NÃO FOI CHAMADO PARA VIVER UMA FÉ DE VEZ EM QUANDO.</h1>
-              <p class="street-script" style="font-size:clamp(15px,3.2vw,20px);color:var(--bright);margin-bottom:10px">Uma geração que não apenas conhece Jesus. Uma geração que permanece.</p>
-              <p class="quote">“Deus deseja muito mais do que visitas ocasionais. Ele deseja relacionamento, intimidade e uma vida que permaneça nEle.”</p>
-              <button type="button" class="btn bright" onclick="s.gate=s.onboarded?'app':'pick';save()">EU QUERO VIVER ESSA JORNADA.</button>
-            </div>
-          </section>`;
-        return;
-      }
-
-      if (s.gate === "pick") {
-        root.innerHTML = `
-          <main>
-            <div class="tag">PRIMEIRO ACESSO · SUA JORNADA</div>
-            <div class="card poster-card">
-              <h2>Como você se chama?</h2>
-              <p class="muted">Seu nome fica salvo neste aparelho para acompanhar sua caminhada e seus lembretes.</p>
-              <input id="userNameInput" placeholder="Digite seu nome..." value="${esc(s.userName)}">
-            </div>
-            <div class="tag">QUAL SERÁ A SUA JORNADA?</div>
-            <div class="grid-2">
-              <div class="card">
-                <div class="tag">365 DIAS</div>
-                <h2>Jornada 365 dias</h2>
-                <p class="muted">365 dias para construir raízes, conhecer a Palavra e desenvolver uma vida de constância.</p>
-                <button type="button" class="btn" onclick="choosePlan(365)">Escolher 365 dias</button>
-              </div>
-              <div class="card">
-                <div class="tag">180 DIAS</div>
-                <h2>Jornada 180 dias</h2>
-                <p class="muted">180 dias de dedicação intensa para mergulhar nas Escrituras e desenvolver disciplina espiritual.</p>
-                <button type="button" class="btn bright" onclick="choosePlan(180)">Escolher 180 dias</button>
-              </div>
-              <div class="card">
-                <div class="tag">90 DIAS · 3 MESES</div>
-                <h2>Jornada 90 dias</h2>
-                <p class="muted">3 meses de imersão intensa para concluir toda a Bíblia em ritmo acelerado (~13 a 14 capítulos por dia).</p>
-                <button type="button" class="btn bright" onclick="choosePlan(90)">Escolher 90 dias</button>
-              </div>
-            </div>
-          </main>`;
-        return;
-      }
-
-      const weekKey = getWeekKey();
-      const dayCaps = sliceForDay(s.day, s.plan);
-      const doneInDay = dayCaps.filter(c => s.checkedCaps.includes(c)).length;
-      const allCapsChecked = doneInDay === dayCaps.length;
-      const dayPct = dayCaps.length ? Math.round((doneInDay / dayCaps.length) * 100) : 0;
-      const totalRead = getTotalBibleReadCount();
-      const totalPct = ((totalRead / TOTAL) * 100).toFixed(1);
-
-      const nextUpgrade = getNextUpgradePlan(s.plan);
-      const extraCaps = getExtraCapsForDay(s.day, s.plan);
-
-      const wordDone = !!s.readingDoneDays[s.day];
-      const prayerDone = !!s.prayerDoneDays[s.day];
-      const missionDone = !!s.missionDoneDays[s.day];
-      const fastDone = !!s.fastWeeks[weekKey];
-      const completedCount = [wordDone, prayerDone, missionDone, fastDone].filter(Boolean).length;
-
-      const pendingItems = [
-        !wordDone && { label: "Falta concluir sua leitura bíblica de hoje.", tab: "BÍBLIA", cta: "Ir para Bíblia" },
-        !prayerDone && { label: "Falta concluir sua oração de hoje.", tab: "CONSAGRAÇÃO", cta: "Ir para Oração" },
-        !missionDone && { label: "Sua missão diária ainda está esperando por você.", tab: "MISSÕES", cta: "Ir para Missão" },
-        !fastDone && { label: "Seu jejum semanal ainda está pendente nesta semana (seg–dom).", tab: "CONSAGRAÇÃO", cta: "Ir para Jejum" }
-      ].filter(Boolean);
-
-      const dailyWord = DAILY_WORDS[(s.day - 1) % DAILY_WORDS.length];
-      const mission = MISSIONS[(s.day - 1) % MISSIONS.length];
-      const accepted = !!s.missionAccepted[s.day];
-      const savedExp = (s.missionHistory.find(h => h.day === s.day) || {}).text || "";
-      const currentDir = PRAYER_DIRECTIONS[s.prayerStepIndex];
-      const tabs = ["INÍCIO", "BÍBLIA", "MISSÕES", "PESSOAS", "CONSAGRAÇÃO"];
-
-      let view = "";
-      if (s.tab === "INÍCIO") {
-        view = `
-          <div class="card poster-card">
-            <div class="jesus-etch">${JESUS_ETCHING_SVG}</div>
-            <div class="tag">DIA ${String(s.day).padStart(3,"0")} | JORNADA ${s.plan} · SEMANA ${weekKey}</div>
-            <h2>${s.userName ? `OLÁ, ${esc(s.userName.toUpperCase())} · ` : ""}MINHA JORNADA DE HOJE (${completedCount}/4)</h2>
-            <p class="street-script" style="font-size:15px;color:var(--bright)">Uma geração que não apenas conhece Jesus. Uma geração que permanece.</p>
-            <div class="bar"><i style="width:${(completedCount/4)*100}%"></i></div>
-            <div class="grid-4">
-              <div class="stat ${wordDone?"done-box":""}"><strong>${wordDone?"Concluída ✓":"Pendente"}</strong><span>Palavra</span></div>
-              <div class="stat ${prayerDone?"done-box":""}"><strong>${prayerDone?"Concluída ✓":"Pendente"}</strong><span>Oração</span></div>
-              <div class="stat ${missionDone?"done-box":""}"><strong>${missionDone?"Concluída ✓":"Pendente"}</strong><span>Missão diária</span></div>
-              <div class="stat ${fastDone?"done-box":""}"><strong>${fastDone?"Concluído ✓":"Pendente"}</strong><span>Jejum (semana)</span></div>
-            </div>
-            <div class="notice">
-              <strong>Bíblia no ritmo ${s.plan} dias:</strong> ${totalRead} de ${TOTAL} capítulos (${totalPct}%)${s.bonusCaps.length ? ` · +${s.bonusCaps.length} extras` : ""}.
-              <div class="bar"><i style="width:${Math.min(100, Number(totalPct))}%"></i></div>
-            </div>
-            ${renderDiscipleshipReminder(true)}
-            ${completedCount === 4 ? `
-              <div class="complete-banner">
-                <strong>VOCÊ CONCLUIU SUA JORNADA DE HOJE!</strong>
-                <p class="muted" style="margin:4px 0 0">Um dia de cada vez. Uma decisão de cada vez. Continue permanecendo!</p>
-              </div>` : `
-              <div class="notice">
-                <strong>Você ainda tem ${pendingItems.length} ${pendingItems.length === 1 ? "atividade" : "atividades"} para concluir hoje. Continue firme!</strong>
-                ${pendingItems.map(item => `
-                  <div class="alert-row">
-                    <span>${item.label}</span>
-                    <button type="button" class="btn ghost" style="padding:7px 11px;white-space:nowrap" onclick="s.tab='${item.tab}';save()">${item.cta}</button>
-                  </div>`).join("")}
-              </div>`}
-          </div>
-          <div class="card">
-            <div class="tag">SUA PALAVRA DE HOJE · DIA ${String(s.day).padStart(2,"0")}</div>
-            <p class="quote">“${dailyWord.text}” — <strong>${dailyWord.ref}</strong></p>
-            <div class="row" style="justify-content:space-between">
-              <span class="muted">${s.points} pts · Bíblia ${totalPct}%</span>
-              <button type="button" class="btn ghost" onclick="s.showConstancy=!s.showConstancy;save()">${s.showConstancy?"Fechar painel":"Minha constância"}</button>
-            </div>
-            ${s.showConstancy ? `
-              <div class="notice">
-                <strong>NÃO É UMA CORRIDA. É UMA CONSTRUÇÃO.</strong>
-                <p class="muted" style="margin:6px 0 0">Dias lidos: ${s.readDays} · Orações: ${s.prayerLogs} · Missões: ${s.missionsDone} · Ciclos de jejum: ${s.fastLogs} · Extras: ${s.bonusCaps.length}</p>
-              </div>` : ""}
-          </div>`;
-      } else if (s.tab === "BÍBLIA") {
-        view = `
-          <div class="card poster-card">
-            <div class="jesus-etch">${JESUS_ETCHING_SVG}</div>
-            <div class="tag">DIA ${String(s.day).padStart(2,"0")} — SUA META · PLANO ${s.plan}</div>
-            <h2>SUA LEITURA DE HOJE</h2>
-            <p class="muted">Para completar sua jornada dentro do prazo escolhido, hoje você precisa ler os seguintes capítulos:</p>
-            <div class="bar"><i style="width:${dayPct}%"></i></div>
-            <p class="muted"><strong>${doneInDay} de ${dayCaps.length} capítulos concluídos.</strong> ${dayPct}% do dia · <strong>${totalPct}% da Bíblia</strong> (${totalRead}/${TOTAL}).</p>
-            <div style="font-size:${s.font}px">
-              ${dayCaps.map(ref => `
-                <label class="cap-item">
-                  <input type="checkbox" ${s.checkedCaps.includes(ref)?"checked":""} onchange="toggleChapter('${esc(ref).replace(/'/g,"&#39;")}')">
-                  <span>${esc(ref)}</span>
-                </label>`).join("")}
-            </div>
-            <div class="row">
-              <button type="button" class="btn ${wordDone?"ok":"bright"}" ${(!allCapsChecked || wordDone)?"disabled":""} onclick="confirmReading()">
-                ${wordDone?"CONCLUÍDO ✓":"CONCLUIR LEITURA"}
-              </button>
-              ${nextUpgrade ? `<button type="button" class="btn ghost" onclick="s.showUpgradePanel=!s.showUpgradePanel;save()">Acelerar para ${nextUpgrade}d</button>` : ""}
-              <button type="button" class="btn ghost" onclick="s.day=Math.max(1,s.day-1);showPostReadUpgrade=false;save()">← Dia anterior</button>
-              <button type="button" class="btn ghost" onclick="s.day=Math.min(s.plan,s.day+1);showPostReadUpgrade=false;save()">Próximo dia →</button>
-              <button type="button" class="btn ghost" onclick="s.font=Math.max(14,s.font-1);save()">A-</button>
-              <button type="button" class="btn ghost" onclick="s.font=Math.min(22,s.font+1);save()">A+</button>
-              <button type="button" class="btn ghost" onclick="s.light=!s.light;save()">${s.light?"Escuro":"Claro"}</button>
-            </div>
-
-            ${(showPostReadUpgrade || s.showUpgradePanel) && nextUpgrade ? `
-              <div class="upgrade-box">
-                <div class="tag">UPGRADE DE RITMO DISPONÍVEL</div>
-                <h3 style="margin:0 0 6px">${showPostReadUpgrade ? `Leitura concluída! Avançamos para o Dia ${s.day}. Quer acelerar?` : "Acelerar sua jornada bíblica"}</h3>
-                <p class="muted" style="margin:0 0 10px">Você está no plano de <strong>${s.plan} dias</strong>. Suba para <strong>${nextUpgrade} dias</strong> para liberar os capítulos extras de hoje, anotar e somar mais rápido na sua porcentagem total.</p>
-                <div class="row" style="margin-top:0">
-                  <button type="button" class="btn bright" onclick="upgradePlan(${nextUpgrade})">Fazer upgrade para ${nextUpgrade} dias</button>
-                  ${s.plan === 365 ? `<button type="button" class="btn ghost" onclick="upgradePlan(90)">Ir direto para 90 dias</button>` : ""}
-                </div>
-              </div>` : ""}
-
-            ${s.bonusCaps.length || extraCaps.length ? `
-              <div class="guide-box" style="margin-top:14px">
-                <div class="tag">LEITURA EXTRA & ANOTAÇÕES (${s.bonusCaps.length} MARCADOS)</div>
-                <p class="muted" style="margin:0 0 8px">Marque capítulos extras para somar na porcentagem da Bíblia na tela INÍCIO e anote o que Deus falou.</p>
-                ${(extraCaps.length ? extraCaps : s.bonusCaps.slice(-6)).map(ref => {
-                  const keyRef = esc(ref).replace(/'/g,"&#39;");
-                  return `
-                    <label class="cap-item">
-                      <input type="checkbox" ${s.bonusCaps.includes(ref)?"checked":""} onchange="toggleBonusChapter('${keyRef}')">
-                      <span>${esc(ref)}</span>
-                    </label>
-                    <input style="margin-top:6px" placeholder="Anotação sobre ${esc(ref)}..." value="${esc(s.bonusNotes[ref] || "")}" onchange="saveBonusNote('${keyRef}', this.value)">`;
-                }).join("")}
-              </div>` : ""}
-          </div>`;
-      } else if (s.tab === "MISSÕES") {
-        view = `
-          <div class="card poster-card">
-            <div class="tag">CARTAZ URBANO · DIA ${String(s.day).padStart(2,"0")} — ${mission.where}</div>
-            <p class="street-script" style="font-size:15px;color:var(--bright);margin-bottom:6px">O que Jesus faria no meu lugar?</p>
-            <h2>${mission.title}</h2>
-            <p class="quote">“${mission.task}”</p>
-            <p class="muted"><strong>POR QUE ISSO IMPORTA?</strong> ${mission.why} (${mission.ref})</p>
-            <div class="row">
-              <button type="button" class="btn ghost" onclick="s.missionAccepted[s.day]=true;save()">${accepted?"Compromisso assumido":"EU VOU FAZER ISSO HOJE!"}</button>
-              <button type="button" class="btn ${missionDone?"ok":"bright"}" ${missionDone?"disabled":""} onclick="openMissionConfirm()">
-                ${missionDone?"CONCLUÍDO ✓":"CONCLUIR MISSÃO"}
-              </button>
-            </div>
-            ${confirmMissionPrompt && !missionDone ? `
-              <div class="confirm-box">
-                <strong>Confirmar conclusão da missão de hoje?</strong>
-                <div class="row">
-                  <button type="button" class="btn bright" onclick="applyMissionConfirm()">Confirmar agora</button>
-                  <button type="button" class="btn ghost" onclick="confirmMissionPrompt=false;render()">Cancelar</button>
-                </div>
-              </div>` : ""}
-            <label class="muted" style="display:block;margin-top:12px;font-size:12px">COMO FOI VIVER ESSA MISSÃO? (opcional)</label>
-            <textarea id="expInput" rows="2" onchange="saveMissionExp(s.day, mission, this.value)">${esc(savedExp)}</textarea>
-            ${s.missionHistory.length ? s.missionHistory.map(h => `<div class="hist-item"><strong>Dia ${h.day} · ${esc(h.where)}</strong> — ${esc(h.title)}${h.text?`<div class="muted">“${esc(h.text)}”</div>`:""}</div>`).join("") : ""}
-          </div>`;
-      } else if (s.tab === "PESSOAS") {
-        view = `
-          <div class="card poster-card">
-            <div class="tag">MURAL DE COMPROMISSO · DISCIPULADO</div>
-            <h2>DISCIPULADO</h2>
-            <p class="muted">Tenham encontros pelo menos uma vez na semana.</p>
-            ${renderDiscipleshipReminder(false)}
-            <div style="margin-top:12px">
-              <label class="field-label" for="pName">1. Qual é o nome da pessoa?</label>
-              <input id="pName" placeholder="Nome da pessoa">
-
-              <label class="field-label" for="pCat">2. O que ela é?</label>
-              <select id="pCat">${CATEGORIES.map(c=>`<option>${c}</option>`).join("")}</select>
-
-              <label class="field-label" for="pApproach">3. Como você pretende fazer isso?</label>
-              <select id="pApproach">${APPROACH_METHODS.map(m=>`<option>${m}</option>`).join("")}</select>
-
-              <label class="field-label" for="pFreq">4. Qual é a frequência que vai fazer isso?</label>
-              <select id="pFreq">${FREQUENCIES.map(f=>`<option>${f}</option>`).join("")}</select>
-
-              <div class="row">
-                <button type="button" class="btn bright" onclick="addPerson()">Adicionar pessoa</button>
-              </div>
-            </div>
-            ${s.people.map((p,i)=>`
-              <div class="card" style="margin-top:12px">
-                <div class="row" style="justify-content:space-between;margin-top:0">
-                  <div>
-                    <strong>${esc(p.name)}</strong>
-                    <span class="tag">${esc(p.category)}</span>
-                    <span class="tag">${esc(p.approach)}</span>
-                  </div>
-                  <button type="button" class="btn ghost" style="padding:6px 10px" onclick="removePerson(${i})">Remover</button>
-                </div>
-                <label class="muted" style="display:block;font-size:12px;margin-top:8px">O que ela é?</label>
-                <select onchange="s.people[${i}].category=this.value;save()">${CATEGORIES.map(c=>`<option ${p.category===c?"selected":""}>${c}</option>`).join("")}</select>
-                <label class="muted" style="display:block;font-size:12px;margin-top:8px">Como você pretende fazer isso?</label>
-                <select onchange="s.people[${i}].approach=this.value;save()">${APPROACH_METHODS.map(m=>`<option ${p.approach===m?"selected":""}>${m}</option>`).join("")}</select>
-                <label class="muted" style="display:block;font-size:12px;margin-top:8px">Qual é a frequência que vai fazer isso?</label>
-                <select onchange="s.people[${i}].frequency=this.value;save()">${FREQUENCIES.map(f=>`<option ${p.frequency===f?"selected":""}>${f}</option>`).join("")}</select>
-              </div>`).join("")}
-          </div>`;
-      } else {
-        view = `
-          <div class="card poster-card">
-            <div class="jesus-etch">${JESUS_ETCHING_SVG}</div>
-            <div class="tag">ORAÇÃO DIÁRIA · DIREÇÃO DO TEMPO</div>
-            <h2>MEU MOMENTO COM DEUS</h2>
-            <div class="row">
-              <button type="button" class="btn ghost" onclick="setPrayerMinutes(30)">30 min</button>
-              <button type="button" class="btn ghost" onclick="setPrayerMinutes(60)">1 hora</button>
-              <input type="number" min="10" max="240" step="5" style="max-width:130px" value="${s.prayerMinutes}" onchange="setPrayerMinutes(this.value)" title="Duração em minutos (mínimo 10)">
-              <span class="muted">Mín. 10 min</span>
-            </div>
-            <div class="guide-box">
-              <div class="tag">ETAPA ${s.prayerStepIndex + 1} DE ${PRAYER_DIRECTIONS.length} · DIREÇÃO</div>
-              <h3 style="margin:0 0 4px">${currentDir.title}</h3>
-              <p class="muted" style="margin:0">${currentDir.guide}</p>
-              <div class="steps-strip">
-                ${PRAYER_DIRECTIONS.map((d, idx) => `<span class="step-chip ${idx === s.prayerStepIndex ? "active" : ""}">${idx + 1}. ${d.title.replace(/\.$/, "")}</span>`).join("")}
-              </div>
-              <div class="timer-readout" id="prayerClock">${formatClock(timerRemaining)}</div>
-              <div class="row" style="margin-top:6px">
-                <button type="button" class="btn bright" onclick="togglePrayerTimer()">${timerInterval ? "Pausar cronômetro" : "Iniciar cronômetro"}</button>
-                <button type="button" class="btn ghost" onclick="resetPrayerTimer()">Reiniciar</button>
-                <button type="button" class="btn ghost" onclick="s.prayerStepIndex=Math.max(0,s.prayerStepIndex-1);save()">← Etapa</button>
-                <button type="button" class="btn ghost" onclick="s.prayerStepIndex=(s.prayerStepIndex+1)%PRAYER_DIRECTIONS.length;save()">Próxima etapa →</button>
-              </div>
-            </div>
-            <textarea rows="3" style="margin-top:10px" placeholder="Reflexão e pedidos pessoais..." onchange="s.prayerNote=this.value;save()">${esc(s.prayerNote)}</textarea>
-            <div class="row">
-              <button type="button" class="btn ${prayerDone?"ok":"bright"}" ${prayerDone?"disabled":""} onclick="confirmPrayer()">
-                ${prayerDone?"CONCLUÍDO ✓":"CONCLUIR ORAÇÃO"}
-              </button>
-            </div>
-          </div>
-          <div class="card">
-            <div class="tag">JEJUM SEMANAL · CICLO ${weekKey}</div>
-            <h2>CONSAGRAÇÃO DA SEMANA (SEG–DOM)</h2>
-            <select onchange="s.fastOption=this.value;save()">${["Redes sociais","Jogos","Entretenimento","Outras distrações","Jejum alimentar"].map(f=>`<option ${s.fastOption===f?"selected":""}>${f}</option>`).join("")}</select>
-            <textarea rows="2" style="margin-top:10px" placeholder="Como foi sua consagração semanal..." onchange="s.fastNote=this.value;save()">${esc(s.fastNote)}</textarea>
-            <div class="row">
-              <button type="button" class="btn ${fastDone?"ok":"bright"}" ${fastDone?"disabled":""} onclick="confirmFast()">
-                ${fastDone?"CONCLUÍDO ✓":"CONCLUIR JEJUM"}
-              </button>
-            </div>
-            <div class="notice"><strong>Aviso para menores de 18 anos:</strong> Se você tem menos de 18 anos, converse com seus pais ou responsáveis antes de realizar qualquer jejum alimentar. Seu corpo está em desenvolvimento e precisa de cuidados.</div>
-          </div>`;
-      }
-
-      const peopleBadge = s.people.length ? `<span class="msg-badge">${s.people.length}</span>` : "";
-
-      root.innerHTML = `
-        <header>
-          <div><strong>PROJETO 365</strong><span>${s.userName ? `${esc(s.userName)} · ` : ""}Não tenha pressa para terminar. Tenha compromisso para permanecer.</span></div>
-          <button type="button" class="btn ghost" style="padding:7px 12px" onclick="s.gate='pick';save()">${s.plan}d</button>
-        </header>
-        <main>${view}</main>
-        <nav>${tabs.map(t=>`<button type="button" class="${s.tab===t?"active":""}" onclick="s.tab='${t}';save()">${t}${t==="PESSOAS"?peopleBadge:""}</button>`).join("")}</nav>`;
-    }
-    render();
-  </script>
-</body>
-</html>
+    .alert-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 13px; border: 1px solid var(--
