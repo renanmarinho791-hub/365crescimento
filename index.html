@@ -259,6 +259,23 @@
     .reminder-item { padding: 8px 10px; border-radius: 10px; background: rgba(5,7,12,0.72); border: 1px solid var(--line); margin-top: 7px; font-size: 13px; }
     .hist-item { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(5,7,12,0.68); margin-top: 8px; font-size: 13px; }
 
+    .timer-top-box {
+      border: 1px solid var(--line-blue);
+      border-radius: 18px;
+      padding: 16px;
+      background: rgba(5, 7, 12, 0.88);
+      margin-top: 10px;
+    }
+    .timer-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .timer-readout { font-family: var(--font-cond); font-size: 44px; font-weight: 700; letter-spacing: 0.08em; color: var(--cyan); line-height: 1; }
+    .auto-toggle {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 12px; border-radius: 999px;
+      border: 1px solid var(--line-blue); background: rgba(2, 132, 199, 0.16);
+      font-size: 12px; font-weight: 700; color: var(--ink); cursor: pointer;
+    }
+    .auto-toggle input { width: auto; margin: 0; accent-color: var(--cyan); }
+
     .guide-box { border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: rgba(5, 7, 12, 0.86); margin-top: 12px; }
     .step-list { list-style: none; padding: 0; margin: 10px 0 0; }
     .step-row {
@@ -273,7 +290,6 @@
       display: inline-flex; align-items: center; justify-content: center;
       font-size: 11px; font-weight: 800; border: 1px solid var(--line);
     }
-    .timer-readout { font-family: var(--font-cond); font-size: 38px; font-weight: 700; letter-spacing: 0.08em; color: var(--cyan); margin: 8px 0; }
     .msg-badge {
       display: inline-flex; align-items: center; justify-content: center;
       min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
@@ -307,7 +323,7 @@
       ["Gênesis",50],["Êxodo",40],["Levítico",27],["Números",36],["Deuteronômio",34],["Josué",24],["Juízes",21],["Rute",4],["1 Samuel",31],["2 Samuel",24],["1 Reis",22],["2 Reis",25],["1 Crônicas",29],["2 Crônicas",36],["Esdras",10],["Neemias",13],["Ester",10],["Jó",42],["Salmos",150],["Provérbios",31],["Eclesiastes",12],["Cantares",8],["Isaías",66],["Jeremias",52],["Lamentações",5],["Ezequiel",48],["Daniel",12],["Oséias",14],["Joel",3],["Amós",9],["Obadias",1],["Jonas",4],["Miquéias",7],["Naum",3],["Habacuque",3],["Sofonias",3],["Ageu",2],["Zacarias",14],["Malaquias",4],["Mateus",28],["Marcos",16],["Lucas",24],["João",21],["Atos",28],["Romanos",16],["1 Coríntios",16],["2 Coríntios",13],["Gálatas",6],["Efésios",6],["Filipenses",4],["Colossenses",4],["1 Tessalonicenses",5],["2 Tessalonicenses",3],["1 Timóteo",6],["2 Timóteo",4],["Tito",3],["Filemom",1],["Hebreus",13],["Tiago",5],["1 Pedro",5],["2 Pedro",3],["1 João",5],["2 João",1],["3 João",1],["Judas",1],["Apocalipse",22]
     ];
     const CAPS = [];
-    BOOKS.forEach(([b,n]) => { for(let i=1;i<=n;i++) CAPS.push(`${b} ${i}`); });
+    BOOKS.forEach(([b,n]) => { for(let i=1;i<=n;i++) CAPS.push(`${b}${i}`); });
 
     const DAILY_WORDS = [
       { text: "Porque para Deus nada é impossível.", ref: "Lucas 1:37" },
@@ -353,89 +369,85 @@
     function getWeekKey(date = new Date()) {
       const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
       d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
-      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }  const DEF = { userName: "", onboarded: false, gate: "hero", plan: 365, tab: "INÍCIO", day: 1, checkedCaps: [], bonusCaps: [], bonusNotes: {}, readingDoneDays: {}, prayerDoneDays: {}, missionDoneDays: {}, fastWeeks: {}, missionAccepted: {}, missionHistory: [], readDays: 0, prayerLogs: 0, fastLogs: 0, missionsDone: 0, points: 0, font: 16, light: false, people: [], prayerMinutes: 30, prayerStepIndex: 0, prayerAutoAdvance: true, prayerNote: "", fastOption: "Redes sociais", fastNote: "", showConstancy: false, showUpgradePanel: false };  function loadSavedState() { for (const k of [KEY, ...LEGACY_KEYS]) { try { const raw = localStorage.getItem(k); if (!raw) continue; const obj = JSON.parse(raw); if (obj && typeof obj === "object") return obj; } catch (e) {} } return {}; }  const parsed = loadSavedState(); const s = Object.assign({}, DEF, parsed \vert{}\vert{} {}); ["readingDoneDays","prayerDoneDays","missionDoneDays","fastWeeks","missionAccepted","bonusNotes"].forEach(k => { s[k] = Object.assign({}, DEF[k], (parsed && parsed[k]) \vert{}\vert{} {}); }); if (!Array.isArray(s.checkedCaps)) s.checkedCaps = []; if (!Array.isArray(s.bonusCaps)) s.bonusCaps = []; if (!Array.isArray(s.missionHistory)) s.missionHistory = []; if (!Array.isArray(s.people)) s.people = []; s.people = s.people.filter(p => p && String(p.name \vert{}\vert{} "").trim()).map(p => ({ name: String(p.name \vert{}\vert{} "").trim(), category: CATEGORIES.includes(p.category \vert{}\vert{} p.rel) ? (p.category \vert{}\vert{} p.rel) : "Amigo", approach: APPROACH_METHODS.includes(p.approach \vert{}\vert{} p.care) ? (p.approach \vert{}\vert{} p.care) : "Tomando um café", frequency: FREQUENCIES.includes(p.frequency) ? p.frequency : "Opcional" })); if (!["hero","pick","app"].includes(s.gate)) s.gate = "hero"; if (!["INÍCIO","BÍBLIA","MISSÕES","PESSOAS","CONSAGRAÇÃO"].includes(s.tab)) s.tab = "INÍCIO"; s.plan = normalizePlan(s.plan); s.day = Math.min(s.plan, Math.max(1, Number(s.day) \vert{}\vert{} 1)); s.prayerMinutes = Math.max(10, Number(s.prayerMinutes) \vert{}\vert{} 30); s.prayerStepIndex = Math.min(PRAYER_DIRECTIONS.length - 1, Math.max(0, Number(s.prayerStepIndex) \vert{}\vert{} 0)); s.prayerAutoAdvance = s.prayerAutoAdvance !== false;  let timerRemaining = s.prayerMinutes * 60; let timerEndAt = null; let timerInterval = null; let confirmMissionPrompt = false; let showPostReadUpgrade = false;  function formatClock(sec) { const t = Math.max(0, Math.floor(sec)); const h = Math.floor(t / 3600); const m = Math.floor((t \% 3600) / 60); const r = t \% 60; return h > 0 ? `${h}:${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}` : `${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`;
+    }
+    function persistOnly() { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+    function save() { persistOnly(); render(); }
+
+    function syncPrayerStepDom() {
+      const dir = PRAYER_DIRECTIONS[s.prayerStepIndex];
+      const badge = document.getElementById("dirBadge");
+      const title = document.getElementById("dirTitle");
+      const ref = document.getElementById("dirRef");
+      const guide = document.getElementById("dirGuide");
+      if (badge) badge.textContent = `DIREÇÃO ${s.prayerStepIndex + 1} DE${PRAYER_DIRECTIONS.length}`;
+      if (title) title.textContent = dir.title;
+      if (ref) ref.textContent = dir.ref;
+      if (guide) guide.textContent = dir.guide;
+      document.querySelectorAll(".step-row").forEach((el, idx) => {
+        el.classList.toggle("active", idx === s.prayerStepIndex);
+      });
     }
 
-    const DEF = {
-      userName: "", onboarded: false, gate: "hero", plan: 365, tab: "INÍCIO", day: 1,
-      checkedCaps: [], bonusCaps: [], bonusNotes: {},
-      readingDoneDays: {}, prayerDoneDays: {}, missionDoneDays: {}, fastWeeks: {},
-      missionAccepted: {}, missionHistory: [],
-      readDays: 0, prayerLogs: 0, fastLogs: 0, missionsDone: 0, points: 0,
-      font: 16, light: false, people: [],
-      prayerMinutes: 30, prayerStepIndex: 0, prayerNote: "",
-      fastOption: "Redes sociais", fastNote: "", showConstancy: false, showUpgradePanel: false
-    };
-
-    function loadSavedState() {
-      for (const k of [KEY, ...LEGACY_KEYS]) {
-        try {
-          const raw = localStorage.getItem(k);
-          if (!raw) continue;
-          const obj = JSON.parse(raw);
-          if (obj && typeof obj === "object") return obj;
-        } catch (e) {}
-      }
-      return {};
+    function setPrayerStep(idx, shouldPersist = true) {
+      s.prayerStepIndex = ((idx % PRAYER_DIRECTIONS.length) + PRAYER_DIRECTIONS.length) % PRAYER_DIRECTIONS.length;
+      if (shouldPersist) persistOnly();
+      syncPrayerStepDom();
     }
+    function nextPrayerStep() { setPrayerStep(s.prayerStepIndex + 1, true); }
+    function prevPrayerStep() { setPrayerStep(s.prayerStepIndex - 1, true); }
 
-    const parsed = loadSavedState();
-    const s = Object.assign({}, DEF, parsed || {});
-    ["readingDoneDays","prayerDoneDays","missionDoneDays","fastWeeks","missionAccepted","bonusNotes"].forEach(k => {
-      s[k] = Object.assign({}, DEF[k], (parsed && parsed[k]) || {});
-    });
-    if (!Array.isArray(s.checkedCaps)) s.checkedCaps = [];
-    if (!Array.isArray(s.bonusCaps)) s.bonusCaps = [];
-    if (!Array.isArray(s.missionHistory)) s.missionHistory = [];
-    if (!Array.isArray(s.people)) s.people = [];
-    s.people = s.people.filter(p => p && String(p.name || "").trim()).map(p => ({
-      name: String(p.name || "").trim(),
-      category: CATEGORIES.includes(p.category || p.rel) ? (p.category || p.rel) : "Amigo",
-      approach: APPROACH_METHODS.includes(p.approach || p.care) ? (p.approach || p.care) : "Tomando um café",
-      frequency: FREQUENCIES.includes(p.frequency) ? p.frequency : "Opcional"
-    }));
-    if (!["hero","pick","app"].includes(s.gate)) s.gate = "hero";
-    if (!["INÍCIO","BÍBLIA","MISSÕES","PESSOAS","CONSAGRAÇÃO"].includes(s.tab)) s.tab = "INÍCIO";
-    s.plan = normalizePlan(s.plan);
-    s.day = Math.min(s.plan, Math.max(1, Number(s.day) || 1));
-    s.prayerMinutes = Math.max(10, Number(s.prayerMinutes) || 30);
-    s.prayerStepIndex = Math.min(PRAYER_DIRECTIONS.length - 1, Math.max(0, Number(s.prayerStepIndex) || 0));
-
-    let timerRemaining = s.prayerMinutes * 60;
-    let timerInterval = null;
-    let confirmMissionPrompt = false;
-    let showPostReadUpgrade = false;
-
-    function formatClock(sec) {
-      const t = Math.max(0, Math.floor(sec));
-      const h = Math.floor(t / 3600);
-      const m = Math.floor((t % 3600) / 60);
-      const r = t % 60;
-      return h > 0 ? `${h}:${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}` : `${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`;
+    function toggleAutoAdvance(enabled) {
+      s.prayerAutoAdvance = !!enabled;
+      persistOnly();
     }
-    function save() { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} render(); }
-
-    function nextPrayerStep() { s.prayerStepIndex = (s.prayerStepIndex + 1) % PRAYER_DIRECTIONS.length; save(); }
-    function prevPrayerStep() { s.prayerStepIndex = (s.prayerStepIndex - 1 + PRAYER_DIRECTIONS.length) % PRAYER_DIRECTIONS.length; save(); }
 
     function setPrayerMinutes(mins) {
-      clearInterval(timerInterval); timerInterval = null;
+      clearInterval(timerInterval); timerInterval = null; timerEndAt = null;
       s.prayerMinutes = Math.max(10, Number(mins) || 10);
       timerRemaining = s.prayerMinutes * 60;
       save();
     }
     function togglePrayerTimer() {
-      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; render(); return; }
+      if (timerInterval) {
+        clearInterval(timerInterval); timerInterval = null;
+        if (timerEndAt) timerRemaining = Math.max(0, Math.round((timerEndAt - Date.now()) / 1000));
+        timerEndAt = null;
+        render();
+        return;
+      }
       if (timerRemaining <= 0) timerRemaining = s.prayerMinutes * 60;
+      const totalSec = s.prayerMinutes * 60;
+      timerEndAt = Date.now() + timerRemaining * 1000;
+
       timerInterval = setInterval(() => {
-        timerRemaining -= 1;
-        if (timerRemaining <= 0) { timerRemaining = 0; clearInterval(timerInterval); timerInterval = null; render(); return; }
+        const rem = Math.max(0, Math.ceil((timerEndAt - Date.now()) / 1000));
+        timerRemaining = rem;
         const el = document.getElementById("prayerClock");
-        if (el) el.textContent = formatClock(timerRemaining);
+        if (el) el.textContent = formatClock(rem);
+
+        if (s.prayerAutoAdvance && totalSec > 0) {
+          const elapsed = Math.max(0, totalSec - rem);
+          const sliceSec = totalSec / PRAYER_DIRECTIONS.length;
+          const autoIdx = Math.min(PRAYER_DIRECTIONS.length - 1, Math.floor(elapsed / sliceSec));
+          if (autoIdx !== s.prayerStepIndex) {
+            setPrayerStep(autoIdx, false);
+          }
+        }
+
+        if (rem <= 0) {
+          clearInterval(timerInterval); timerInterval = null; timerEndAt = null;
+          render();
+        }
       }, 1000);
       render();
     }
-    function resetPrayerTimer() { clearInterval(timerInterval); timerInterval = null; timerRemaining = s.prayerMinutes * 60; render(); }
+    function resetPrayerTimer() {
+      clearInterval(timerInterval); timerInterval = null; timerEndAt = null;
+      timerRemaining = s.prayerMinutes * 60;
+      setPrayerStep(0, true);
+      render();
+    }
 
     function choosePlan(planDays) {
       const inp = document.getElementById("userNameInput");
@@ -479,7 +491,7 @@
       else { s.bonusCaps.push(ref); s.points += 10; }
       save();
     }
-    function saveBonusNote(ref, text) { s.bonusNotes[ref] = text; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+    function saveBonusNote(ref, text) { s.bonusNotes[ref] = text; persistOnly(); }
 
     function upgradePlan(targetPlan) {
       const next = normalizePlan(targetPlan);
@@ -498,14 +510,14 @@
     }
     function confirmPrayer() {
       if (s.prayerDoneDays[s.day]) return;
-      clearInterval(timerInterval); timerInterval = null;
+      clearInterval(timerInterval); timerInterval = null; timerEndAt = null;
       s.prayerDoneDays[s.day] = true; s.prayerLogs += 1; s.points += 15; save();
     }
     function saveMissionExp(day, mission, text) {
       const rec = { day, where: mission.where, title: mission.title, text: (text || "").trim() };
       const idx = s.missionHistory.findIndex(x => x.day === day);
       if (idx >= 0) s.missionHistory[idx] = rec; else s.missionHistory.unshift(rec);
-      try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+      persistOnly();
     }
     function applyMissionConfirm() {
       const mission = MISSIONS[(s.day - 1) % MISSIONS.length];
@@ -526,8 +538,7 @@
       return `
         <div class="reminder-card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-            <strong>Mural de discipulado · ${count} ${count === 1 ? "pessoa" : "pessoas"} <span class="msg-badge">${count}</span></strong>
-            ${compact ? `<button type="button" class="btn ghost" style="padding:6px 12px" onclick="s.tab='PESSOAS';save()">Abrir mural</button>` : ""}
+            <strong>Mural de discipulado · ${count}${count === 1 ? "pessoa" : "pessoas"} <span class="msg-badge">${count}</span></strong>${compact ? `<button type="button" class="btn ghost" style="padding:6px 12px" onclick="s.tab='PESSOAS';save()">Abrir mural</button>` : ""}
           </div>
           ${items.map(p => `<div class="reminder-item"><strong>${esc(p.name)}</strong> · ${esc(p.category)} · ${esc(p.approach)}${p.frequency !== "Opcional" ? ` · <em>${esc(p.frequency)}</em>` : ""}</div>`).join("")}
         </div>`;
@@ -609,6 +620,7 @@
       const accepted = !!s.missionAccepted[s.day];
       const savedExp = (s.missionHistory.find(h => h.day === s.day) || {}).text || "";
       const currentDir = PRAYER_DIRECTIONS[s.prayerStepIndex];
+      const perStepMin = Math.max(1, Math.round(s.prayerMinutes / PRAYER_DIRECTIONS.length));
       const tabs = ["INÍCIO", "BÍBLIA", "MISSÕES", "PESSOAS", "CONSAGRAÇÃO"];
 
       let view = "";
@@ -638,8 +650,7 @@
               </div>
               ${s.showConstancy ? `<p class="muted" style="margin:8px 0 0">Dias lidos: ${s.readDays} · Orações: ${s.prayerLogs} · Missões: ${s.missionsDone} · Ciclos de jejum: ${s.fastLogs}</p>` : ""}
             </div>
-            ${renderDiscipleshipReminder(true)}
-            ${completedCount === 4
+            ${renderDiscipleshipReminder(true)}${completedCount === 4
               ? `<div class="complete-banner"><strong>VOCÊ CONCLUIU SUA JORNADA DE HOJE!</strong></div>`
               : pendingItems.map(item => `<div class="alert-row"><span>${item.label}</span><button type="button" class="btn ghost" style="padding:6px 11px;white-space:nowrap" onclick="s.tab='${item.tab}';save()">${item.cta}</button></div>`).join("")}
           </div>`;
@@ -658,7 +669,7 @@
                 </label>`).join("")}
             </div>
             <div class="row">
-              <button type="button" class="btn ${wordDone?"ok":""}" ${(!allCapsChecked || wordDone)?"disabled":""} onclick="confirmReading()">${wordDone?"CONCLUÍDO ✓":"CONCLUIR LEITURA"}</button>
+              <button type="button" class="btn ${wordDone?"ok":""}" ${(!allCapsChecked \vert{}\vert{} wordDone)?"disabled":""} onclick="confirmReading()">${wordDone?"CONCLUÍDO ✓":"CONCLUIR LEITURA"}</button>
               ${nextUpgrade ? `<button type="button" class="btn ghost" onclick="s.showUpgradePanel=!s.showUpgradePanel;save()">Upgrade ${nextUpgrade}d</button>` : ""}
               <button type="button" class="btn ghost" onclick="s.day=Math.max(1,s.day-1);showPostReadUpgrade=false;save()">← Anterior</button>
               <button type="button" class="btn ghost" onclick="s.day=Math.min(s.plan,s.day+1);showPostReadUpgrade=false;save()">Próximo →</button>
@@ -681,7 +692,7 @@
                 ${(extraCaps.length ? extraCaps : s.bonusCaps.slice(-6)).map(ref => {
                   const kRef = esc(ref).replace(/'/g,"&#39;");
                   return `<label class="cap-item"><input type="checkbox" ${s.bonusCaps.includes(ref)?"checked":""} onchange="toggleBonusChapter('${kRef}')"><span>${esc(ref)}</span></label>
-                  <input style="margin-top:6px" placeholder="Anotação sobre ${esc(ref)}..." value="${esc(s.bonusNotes[ref] || "")}" onchange="saveBonusNote('${kRef}', this.value)">`;
+                  <input style="margin-top:6px" placeholder="Anotação sobre ${esc(ref)}..." value="${esc(s.bonusNotes[ref] \vert{}\vert{} "")}" onchange="saveBonusNote('${kRef}', this.value)">`;
                 }).join("")}
               </div>` : ""}
           </div>`;
@@ -703,8 +714,7 @@
             </div>
             ${confirmMissionPrompt && !missionDone ? `<div class="confirm-box"><strong>Confirmar missão?</strong><div class="row"><button type="button" class="btn" onclick="applyMissionConfirm()">Confirmar</button><button type="button" class="btn ghost" onclick="confirmMissionPrompt=false;render()">Cancelar</button></div></div>` : ""}
             <label class="field-label" for="expInput">Como foi viver essa missão? (opcional)</label>
-            <textarea id="expInput" rows="2" onchange="saveMissionExp(s.day, mission, this.value)">${esc(savedExp)}</textarea>
-            ${s.missionHistory.map(h => `<div class="hist-item"><strong>Dia ${h.day} · ${esc(h.where)}</strong> — ${esc(h.title)}${h.text?`<div class="muted">“${esc(h.text)}”</div>`:""}</div>`).join("")}
+            <textarea id="expInput" rows="2" onchange="saveMissionExp(s.day, mission, this.value)">${esc(savedExp)}</textarea>${s.missionHistory.map(h => `<div class="hist-item"><strong>Dia ${h.day} · ${esc(h.where)}</strong> — ${esc(h.title)}${h.text?`<div class="muted">“${esc(h.text)}”</div>`:""}</div>`).join("")}
           </div>`;
       } else if (s.tab === "PESSOAS") {
         view = `
@@ -741,55 +751,9 @@
             <div class="spray-tag">CONSAGRAÇÃO · 7 DIREÇÕES</div>
             <div class="street-title">Meu Momento <span class="hi">com Deus</span></div>
             <p class="muted">Reserve um tempo com Deus hoje. Mín. 10 min.</p>
-            <div class="row">
-              <button type="button" class="btn ghost" onclick="setPrayerMinutes(30)">30 min</button>
-              <button type="button" class="btn ghost" onclick="setPrayerMinutes(60)">1 hora</button>
-              <input type="number" min="10" max="240" step="5" style="max-width:120px" value="${s.prayerMinutes}" onchange="setPrayerMinutes(this.value)">
-            </div>
-            <div class="guide-box">
-              <div class="spray-tag">DIREÇÃO ${s.prayerStepIndex+1} DE ${PRAYER_DIRECTIONS.length}</div>
-              <h3>${currentDir.title}</h3>
-              <span class="verse-ref">${currentDir.ref}</span>
-              <p class="muted" style="margin-top:8px">${currentDir.guide}</p>
-              <div class="row">
-                <button type="button" class="btn ghost" onclick="prevPrayerStep()">← Anterior</button>
-                <button type="button" class="btn" onclick="nextPrayerStep()">Pular / Próxima direção →</button>
-              </div>
-              <ul class="step-list">
-                ${PRAYER_DIRECTIONS.map((d,idx)=>`<li class="step-row ${idx===s.prayerStepIndex?"active":""}" onclick="s.prayerStepIndex=${idx};save()"><span class="step-num">${idx+1}</span><span>${d.title} <small class="muted">(${d.ref})</small></span></li>`).join("")}
-              </ul>
-              <div class="timer-readout" id="prayerClock">${formatClock(timerRemaining)}</div>
-              <div class="row">
-                <button type="button" class="btn" onclick="togglePrayerTimer()">${timerInterval?"Pausar":"Iniciar cronômetro"}</button>
-                <button type="button" class="btn ghost" onclick="resetPrayerTimer()">Reiniciar</button>
-              </div>
-            </div>
-            <textarea rows="3" style="margin-top:10px" placeholder="Reflexão e pedidos pessoais..." onchange="s.prayerNote=this.value;save()">${esc(s.prayerNote)}</textarea>
-            <div class="row"><button type="button" class="btn ${prayerDone?"ok":""}" ${prayerDone?"disabled":""} onclick="confirmPrayer()">${prayerDone?"CONCLUÍDO ✓":"CONCLUIR ORAÇÃO"}</button></div>
-          </div>
-          <div class="card poster-missoes">
-            <div class="spray-tag">JEJUM SEMANAL · ${weekKey}</div>
-            <h2>Consagração da Semana (seg–dom)</h2>
-            <select onchange="s.fastOption=this.value;save()">${["Redes sociais","Jogos","Entretenimento","Outras distrações","Jejum alimentar"].map(f=>`<option ${s.fastOption===f?"selected":""}>${f}</option>`).join("")}</select>
-            <textarea rows="2" style="margin-top:10px" placeholder="Como foi sua consagração..." onchange="s.fastNote=this.value;save()">${esc(s.fastNote)}</textarea>
-            <div class="row"><button type="button" class="btn ${fastDone?"ok":""}" ${fastDone?"disabled":""} onclick="confirmFast()">${fastDone?"CONCLUÍDO ✓":"CONCLUIR JEJUM"}</button></div>
-            <div class="notice"><strong>Aviso para menores de 18 anos:</strong> Converse com seus pais ou responsáveis antes de fazer jejum alimentar.</div>
-          </div>`;
-      }
 
-      const peopleBadge = s.people.length ? `<span class="msg-badge">${s.people.length}</span>` : "";
-      root.innerHTML = `
-        <header>
-          <div class="brand-lockup">
-            <div class="brand-365">365<small>PROJETO</small></div>
-            <div class="sub">${s.userName ? `${esc(s.userName)} · ` : ""}Uma geração que permanece</div>
-          </div>
-          <button type="button" class="btn ghost" style="padding:6px 12px" onclick="s.gate='pick';save()">${s.plan}d</button>
-        </header>
-        <main>${view}</main>
-        <nav>${tabs.map(t=>`<button type="button" class="${s.tab===t?"active":""}" onclick="s.tab='${t}';save()">${t}${t==="PESSOAS"?peopleBadge:""}</button>`).join("")}</nav>`;
-    }
-    render();
-  </script>
-</body>
-</html>
+            <div class="timer-top-box">
+              <div class="timer-head">
+                <div class="timer-readout" id="prayerClock">${formatClock(timerRemaining)}</div>
+                <label class="auto-toggle">
+                  <input type="checkbox" ${s.prayerAutoAdvance?"checked":""} onchange="toggleAutoAdvance
