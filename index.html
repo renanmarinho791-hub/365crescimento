@@ -18,8 +18,8 @@
       --muted: #8b95a5;
       --electric: #0284c7;
       --cyan: #22b8ff;
-      --line: rgba(248, 250, 252, 0.14);
-      --line-blue: rgba(34, 184, 255, 0.42);
+      --line: rgba(248, 250, 252, 0.16);
+      --line-blue: rgba(34, 184, 255, 0.45);
       --font-street: "Permanent Marker", cursive, sans-serif;
       --font-cond: "Oswald", sans-serif;
       --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
@@ -30,9 +30,9 @@
       font-family: var(--font-body);
       color: var(--ink);
       background:
-        radial-gradient(circle at 82% 8%, rgba(2, 132, 199, 0.22), transparent 40%),
+        radial-gradient(circle at 80% 10%, rgba(2, 132, 199, 0.24), transparent 42%),
         repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0 1px, transparent 1px 3px),
-        linear-gradient(180deg, #0a0f18 0%, var(--black) 62%);
+        linear-gradient(180deg, #0b1019 0%, var(--black) 65%);
     }
     body.light-mode {
       --black: #eef2f6;
@@ -44,7 +44,6 @@
       --line: rgba(7, 13, 22, 0.16);
     }
 
-    /* Hero editorial com espaço para foto/gravura cinematográfica de Jesus (sem vetores genéricos) */
     .hero-gate {
       min-height: 100vh;
       display: flex;
@@ -53,8 +52,8 @@
       position: relative;
       overflow: hidden;
       background:
-        linear-gradient(180deg, rgba(5,7,12,0.42) 0%, rgba(5,7,12,0.97) 76%),
-        url("assets/jesus-hero.jpg") center 20% / cover no-repeat,
+        linear-gradient(180deg, rgba(5,7,12,0.34) 0%, rgba(5,7,12,0.97) 74%),
+        url("assets/jesus-oracao-street.jpg") center 18% / cover no-repeat,
         radial-gradient(circle at 70% 20%, rgba(2,132,199,0.45), var(--black) 68%);
     }
     .gate-box { max-width: 700px; width: 100%; margin: 0 auto; position: relative; z-index: 2; }
@@ -62,7 +61,7 @@
     header {
       position: sticky; top: 0; z-index: 20;
       backdrop-filter: blur(14px);
-      background: rgba(5, 7, 12, 0.92);
+      background: rgba(5, 7, 12, 0.93);
       border-bottom: 1px solid var(--line);
       padding: 11px 16px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -87,23 +86,53 @@
       background:
         linear-gradient(175deg, rgba(17, 23, 34, 0.95), rgba(5, 7, 12, 0.99));
       border: 1px solid var(--line);
+      border-left: 4px solid var(--electric);
       border-radius: 20px;
       padding: 22px 18px;
       margin-bottom: 16px;
     }
-    .poster-hero {
-      border-left: 4px solid var(--cyan);
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.12;
       background:
-        linear-gradient(180deg, rgba(5,7,12,0.55) 0%, rgba(5,7,12,0.96) 85%),
-        url("assets/jesus-hero.jpg") center 18% / cover no-repeat,
+        radial-gradient(circle at 88% 12%, var(--cyan), transparent 36%),
+        repeating-linear-gradient(-35deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 9px);
+    }
+    .card > * { position: relative; z-index: 1; }
+
+    .poster-inicio {
+      border-left-color: var(--cyan);
+      background:
+        linear-gradient(180deg, rgba(5,7,12,0.58) 0%, rgba(5,7,12,0.97) 84%),
+        url("assets/jesus-oracao-street.jpg") center 14% / cover no-repeat,
         linear-gradient(170deg, rgba(17, 23, 34, 0.96), rgba(5, 7, 12, 0.99));
     }
-    .poster-prayer {
-      border-left: 4px solid var(--electric);
+    .poster-biblia {
+      border-left-color: var(--cyan);
       background:
-        linear-gradient(180deg, rgba(5,7,12,0.62) 0%, rgba(5,7,12,0.97) 88%),
-        url("assets/jesus-consagracao.jpg") center 20% / cover no-repeat,
-        linear-gradient(170deg, rgba(17, 23, 34, 0.96), rgba(5, 7, 12, 0.99));
+        linear-gradient(180deg, rgba(5,7,12,0.78) 0%, rgba(5,7,12,0.98) 88%),
+        url("assets/jesus-discipulos-gravura.jpg") center 10% / cover no-repeat;
+    }
+    .poster-missoes {
+      border-left-color: #38bdf8;
+      background:
+        linear-gradient(180deg, rgba(5,7,12,0.74) 0%, rgba(5,7,12,0.98) 90%),
+        repeating-linear-gradient(90deg, rgba(34,184,255,0.05) 0 2px, transparent 2px 26px);
+    }
+    .poster-pessoas {
+      border-left-color: var(--cyan);
+      background:
+        linear-gradient(180deg, rgba(5,7,12,0.78) 0%, rgba(5,7,12,0.98) 90%),
+        url("assets/jesus-discipulos-gravura.jpg") center 28% / cover no-repeat;
+    }
+    .poster-prayer {
+      border-left-color: var(--cyan);
+      background:
+        linear-gradient(180deg, rgba(5,7,12,0.58) 0%, rgba(5,7,12,0.97) 86%),
+        url("assets/jesus-oracao-street.jpg") center 16% / cover no-repeat;
     }
 
     .spray-tag {
@@ -135,6 +164,17 @@
     p { margin: 0 0 10px; font-size: 14px; line-height: 1.62; color: var(--offwhite); }
     .muted { color: var(--muted); }
     .quote { border-left: 3px solid var(--cyan); padding-left: 13px; color: var(--ink); font-size: 14px; }
+    .verse-ref {
+      display: inline-block;
+      margin-top: 6px;
+      font-family: var(--font-cond);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      border-bottom: 1px dashed var(--line-blue);
+      padding-bottom: 2px;
+    }
 
     .torn-quote {
       background: #e9edf2;
@@ -143,6 +183,7 @@
       padding: 15px 16px;
       margin: 14px 0;
       transform: rotate(-0.7deg);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
     }
     .torn-quote .kicker { font-family: var(--font-cond); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #0369a1; text-transform: uppercase; }
     .torn-quote blockquote { margin: 4px 0; font-family: var(--font-street); font-size: 16px; line-height: 1.22; color: #070d16; }
@@ -151,14 +192,14 @@
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin: 12px 0; }
     @media (max-width: 420px) { .grid-2 { grid-template-columns: 1fr; } }
     .tile {
-      background: rgba(5, 7, 12, 0.85);
+      background: rgba(5, 7, 12, 0.86);
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 15px 12px;
       text-align: center;
       cursor: pointer;
     }
-    .tile.done { border-color: var(--line-blue); background: rgba(2, 132, 199, 0.14); }
+    .tile.done { border-color: var(--line-blue); background: rgba(2, 132, 199, 0.16); }
     .tile strong { display: block; font-family: var(--font-cond); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
     .tile span { display: block; font-size: 11px; font-weight: 700; color: var(--cyan); margin-top: 4px; }
 
@@ -197,7 +238,7 @@
     .cap-item {
       display: flex; align-items: center; gap: 12px;
       padding: 13px 15px; border-radius: 15px;
-      border: 1px solid var(--line); background: rgba(5, 7, 12, 0.78);
+      border: 1px solid var(--line); background: rgba(5, 7, 12, 0.82);
       margin-top: 9px; cursor: pointer;
     }
     .cap-item input { width: 20px; height: 20px; accent-color: var(--cyan); margin: 0; }
@@ -213,12 +254,12 @@
     .alert-row {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       padding: 10px 12px; border-radius: 13px; border: 1px solid var(--line);
-      background: rgba(5, 7, 12, 0.74); margin-top: 8px; font-size: 13px;
+      background: rgba(5, 7, 12, 0.78); margin-top: 8px; font-size: 13px;
     }
-    .reminder-item { padding: 8px 10px; border-radius: 10px; background: rgba(5,7,12,0.68); border: 1px solid var(--line); margin-top: 7px; font-size: 13px; }
-    .hist-item { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(5,7,12,0.58); margin-top: 8px; font-size: 13px; }
+    .reminder-item { padding: 8px 10px; border-radius: 10px; background: rgba(5,7,12,0.72); border: 1px solid var(--line); margin-top: 7px; font-size: 13px; }
+    .hist-item { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(5,7,12,0.68); margin-top: 8px; font-size: 13px; }
 
-    .guide-box { border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: rgba(5, 7, 12, 0.82); margin-top: 12px; }
+    .guide-box { border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: rgba(5, 7, 12, 0.86); margin-top: 12px; }
     .step-list { list-style: none; padding: 0; margin: 10px 0 0; }
     .step-row {
       display: flex; align-items: center; gap: 10px;
@@ -226,7 +267,7 @@
       border: 1px solid var(--line); margin-bottom: 6px;
       font-size: 13px; color: var(--offwhite); cursor: pointer;
     }
-    .step-row.active { border-color: var(--cyan); color: var(--ink); background: rgba(2, 132, 199, 0.22); font-weight: 700; }
+    .step-row.active { border-color: var(--cyan); color: var(--ink); background: rgba(2, 132, 199, 0.24); font-weight: 700; }
     .step-num {
       width: 22px; height: 22px; border-radius: 999px;
       display: inline-flex; align-items: center; justify-content: center;
@@ -287,13 +328,13 @@
     ];
 
     const PRAYER_DIRECTIONS = [
-      { title: "Comece agradecendo.", guide: "Reconheça o que Deus sustentou hoje, a vida e os detalhes que passam despercebidos." },
-      { title: "Adore a Deus.", guide: "Declare quem Ele é — não apenas pelo que faz, mas pela grandeza do Seu caráter." },
-      { title: "Converse sobre o que está vivendo.", guide: "Fale sem filtros sobre suas pressões, cansaço, alegrias e decisões." },
-      { title: "Peça perdão.", guide: "Deixe o Espírito Santo expor atitudes, palavras ou omissões que precisam de limpeza." },
-      { title: "Ore pela sua família.", guide: "Interceda pela casa, unidade, paz e proteção dos seus." },
-      { title: "Interceda pelos seus amigos.", guide: "Coloque diante de Deus quem caminha com você e quem precisa encontrá-Lo." },
-      { title: "Apresente seus planos a Deus.", guide: "Submeta seus projetos ao senhorio dEle e peça direção." }
+      { title: "1. Gratidão", ref: "Salmos 100:4", guide: "Entre com ações de graças pelo que Deus sustentou hoje — simples e direto." },
+      { title: "2. Adoração", ref: "Salmos 95:6", guide: "Reconheça quem Deus é, em silêncio ou em voz alta, antes de pedir qualquer coisa." },
+      { title: "3. Coração aberto", ref: "Filipenses 4:6", guide: "Entregue o que pesa hoje: pressões, cansaço, dúvidas e decisões." },
+      { title: "4. Arrependimento", ref: "Salmos 51:10", guide: "Peça perdão por palavras, atitudes ou omissões e receba renovo interior." },
+      { title: "5. Família", ref: "Josué 24:15", guide: "Ore por paz, unidade, proteção e presença de Deus dentro da sua casa." },
+      { title: "6. Amigos e discipulado", ref: "1 Timóteo 2:1", guide: "Interceda por quem caminha com você e por quem precisa conhecer Jesus." },
+      { title: "7. Direção", ref: "Provérbios 16:3", guide: "Coloque seus planos nas mãos dEle e peça obediência para o próximo passo." }
     ];
 
     const CATEGORIES = ["Amigo","Amiga","Familiar","Pai","Mãe","Irmão","Vizinho","Colega de escola","Colega de trabalho","Conhecido","Outro"];
@@ -373,6 +414,9 @@
       return h > 0 ? `${h}:${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}` : `${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`;
     }
     function save() { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} render(); }
+
+    function nextPrayerStep() { s.prayerStepIndex = (s.prayerStepIndex + 1) % PRAYER_DIRECTIONS.length; save(); }
+    function prevPrayerStep() { s.prayerStepIndex = (s.prayerStepIndex - 1 + PRAYER_DIRECTIONS.length) % PRAYER_DIRECTIONS.length; save(); }
 
     function setPrayerMinutes(mins) {
       clearInterval(timerInterval); timerInterval = null;
@@ -512,22 +556,22 @@
         root.innerHTML = `
           <main>
             <div class="spray-tag">PRIMEIRO ACESSO</div>
-            <div class="card">
+            <div class="card poster-inicio">
               <h2>Como você se chama?</h2>
               <input id="userNameInput" placeholder="Digite seu nome..." value="${esc(s.userName)}">
             </div>
             <div class="grid-2">
-              <div class="card">
+              <div class="card poster-biblia">
                 <div class="spray-tag">365 DIAS</div>
                 <p class="muted">Construção diária com constância.</p>
                 <button type="button" class="btn ghost" onclick="choosePlan(365)">Escolher 365d</button>
               </div>
-              <div class="card">
+              <div class="card poster-missoes">
                 <div class="spray-tag">180 DIAS</div>
                 <p class="muted">Imersão acelerada na Palavra.</p>
                 <button type="button" class="btn" onclick="choosePlan(180)">Escolher 180d</button>
               </div>
-              <div class="card" style="grid-column:1/-1">
+              <div class="card poster-prayer" style="grid-column:1/-1">
                 <div class="spray-tag">90 DIAS · 3 MESES</div>
                 <p class="muted">Ritmo intenso (~13–14 capítulos/dia).</p>
                 <button type="button" class="btn" onclick="choosePlan(90)">Escolher 90d</button>
@@ -570,7 +614,7 @@
       let view = "";
       if (s.tab === "INÍCIO") {
         view = `
-          <div class="card poster-hero">
+          <div class="card poster-inicio">
             <div class="spray-tag">DIA ${String(s.day).padStart(3,"0")} · PLANO ${s.plan}</div>
             <div class="street-title">Olá, <span class="hi">${esc(s.userName || "Jovem")}!</span></div>
             <p class="muted">Uma geração que não apenas conhece Jesus. Uma geração que permanece.</p>
@@ -601,8 +645,8 @@
           </div>`;
       } else if (s.tab === "BÍBLIA") {
         view = `
-          <div class="card">
-            <div class="spray-tag">DIA ${String(s.day).padStart(2,"0")} — SEU PLANO ${s.plan}</div>
+          <div class="card poster-biblia">
+            <div class="spray-tag">DIA ${String(s.day).padStart(3,"0")} — PLANO ${s.plan}</div>
             <div class="street-title">Sua Leitura <span class="hi">de Hoje</span></div>
             <p class="muted">${doneInDay} de ${dayCaps.length} capítulos · ${dayPct}% do dia · ${totalPct}% da Bíblia (${totalRead}/${TOTAL})</p>
             <div class="bar"><i style="width:${dayPct}%"></i></div>
@@ -643,12 +687,16 @@
           </div>`;
       } else if (s.tab === "MISSÕES") {
         view = `
-          <div class="card">
-            <div class="spray-tag">CARTAZ URBANO · ${mission.where}</div>
+          <div class="card poster-missoes">
+            <div class="spray-tag">LAMBE-LAMBE · ${mission.where}</div>
             <div class="street-title">Missão <span class="hi">do Dia</span></div>
             <h3>${mission.title}</h3>
-            <p class="quote">“${mission.task}”</p>
-            <p class="muted"><strong>Por que importa:</strong> ${mission.why} (${mission.ref})</p>
+            <div class="torn-quote">
+              <div class="kicker">Chamado prático</div>
+              <blockquote>“${mission.task}”</blockquote>
+              <cite>${mission.ref}</cite>
+            </div>
+            <p class="muted"><strong>Por que importa:</strong> ${mission.why}</p>
             <div class="row">
               <button type="button" class="btn ghost" onclick="s.missionAccepted[s.day]=true;save()">${accepted?"Compromisso assumido ✓":"EU VOU FAZER ISSO HOJE!"}</button>
               <button type="button" class="btn ${missionDone?"ok":""}" ${missionDone?"disabled":""} onclick="confirmMissionPrompt=true;render()">${missionDone?"CONCLUÍDO ✓":"CONCLUIR MISSÃO"}</button>
@@ -660,7 +708,7 @@
           </div>`;
       } else if (s.tab === "PESSOAS") {
         view = `
-          <div class="card">
+          <div class="card poster-pessoas">
             <div class="spray-tag">MURAL DE COMPROMISSO</div>
             <div class="street-title"><span class="hi">Discipulado</span></div>
             ${renderDiscipleshipReminder(false)}
@@ -674,7 +722,7 @@
             <select id="pFreq">${FREQUENCIES.map(f=>`<option>${f}</option>`).join("")}</select>
             <div class="row"><button type="button" class="btn" onclick="addPerson()">Adicionar pessoa</button></div>
             ${s.people.map((p,i)=>`
-              <div class="card" style="margin-top:12px">
+              <div class="card poster-pessoas" style="margin-top:12px">
                 <div class="row" style="justify-content:space-between;margin-top:0">
                   <div><strong>${esc(p.name)}</strong> <span class="spray-tag" style="font-size:10px;padding:2px 8px">${esc(p.category)}</span></div>
                   <button type="button" class="btn ghost" style="padding:6px 10px" onclick="removePerson(${i})">Remover</button>
@@ -690,7 +738,7 @@
       } else {
         view = `
           <div class="card poster-prayer">
-            <div class="spray-tag">ORAÇÃO DIÁRIA</div>
+            <div class="spray-tag">CONSAGRAÇÃO · 7 DIREÇÕES</div>
             <div class="street-title">Meu Momento <span class="hi">com Deus</span></div>
             <p class="muted">Reserve um tempo com Deus hoje. Mín. 10 min.</p>
             <div class="row">
@@ -699,11 +747,16 @@
               <input type="number" min="10" max="240" step="5" style="max-width:120px" value="${s.prayerMinutes}" onchange="setPrayerMinutes(this.value)">
             </div>
             <div class="guide-box">
-              <div class="spray-tag">ETAPA ${s.prayerStepIndex+1} DE ${PRAYER_DIRECTIONS.length} · DIREÇÃO</div>
+              <div class="spray-tag">DIREÇÃO ${s.prayerStepIndex+1} DE ${PRAYER_DIRECTIONS.length}</div>
               <h3>${currentDir.title}</h3>
-              <p class="muted">${currentDir.guide}</p>
+              <span class="verse-ref">${currentDir.ref}</span>
+              <p class="muted" style="margin-top:8px">${currentDir.guide}</p>
+              <div class="row">
+                <button type="button" class="btn ghost" onclick="prevPrayerStep()">← Anterior</button>
+                <button type="button" class="btn" onclick="nextPrayerStep()">Pular / Próxima direção →</button>
+              </div>
               <ul class="step-list">
-                ${PRAYER_DIRECTIONS.map((d,idx)=>`<li class="step-row ${idx===s.prayerStepIndex?"active":""}" onclick="s.prayerStepIndex=${idx};save()"><span class="step-num">${idx+1}</span><span>${d.title}</span></li>`).join("")}
+                ${PRAYER_DIRECTIONS.map((d,idx)=>`<li class="step-row ${idx===s.prayerStepIndex?"active":""}" onclick="s.prayerStepIndex=${idx};save()"><span class="step-num">${idx+1}</span><span>${d.title} <small class="muted">(${d.ref})</small></span></li>`).join("")}
               </ul>
               <div class="timer-readout" id="prayerClock">${formatClock(timerRemaining)}</div>
               <div class="row">
@@ -714,7 +767,7 @@
             <textarea rows="3" style="margin-top:10px" placeholder="Reflexão e pedidos pessoais..." onchange="s.prayerNote=this.value;save()">${esc(s.prayerNote)}</textarea>
             <div class="row"><button type="button" class="btn ${prayerDone?"ok":""}" ${prayerDone?"disabled":""} onclick="confirmPrayer()">${prayerDone?"CONCLUÍDO ✓":"CONCLUIR ORAÇÃO"}</button></div>
           </div>
-          <div class="card">
+          <div class="card poster-missoes">
             <div class="spray-tag">JEJUM SEMANAL · ${weekKey}</div>
             <h2>Consagração da Semana (seg–dom)</h2>
             <select onchange="s.fastOption=this.value;save()">${["Redes sociais","Jogos","Entretenimento","Outras distrações","Jejum alimentar"].map(f=>`<option ${s.fastOption===f?"selected":""}>${f}</option>`).join("")}</select>
