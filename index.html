@@ -88,6 +88,7 @@
     .btn.ok { background: rgba(56, 189, 248, 0.18); color: var(--bright); border: 1px solid var(--bright); }
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
     input, select, textarea { width: 100%; background: rgba(5,8,15,0.72); color: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+    .field-label { display: block; font-size: 12px; font-weight: 700; color: var(--bright); margin-top: 10px; margin-bottom: 4px; }
     .cap-item {
       display: flex; align-items: center; gap: 12px;
       padding: 12px 14px; border-radius: 12px;
@@ -144,6 +145,16 @@
     ];
     const CAPS = [];
     BOOKS.forEach(([b,n]) => { for(let i=1;i<=n;i++) CAPS.push(`${b} ${i}`); });
+
+    const DAILY_WORDS = [
+      { text: "Permaneçam em mim, e eu permanecerei em vocês.", ref: "João 15:4" },
+      { text: "Lâmpada para os meus pés é a tua palavra e luz, para o meu caminho.", ref: "Salmos 119:105" },
+      { text: "Esforce-se e tenha bom ânimo; não se assuste, nem se apavore.", ref: "Josué 1:9" },
+      { text: "Busquem, pois, em primeiro lugar o Reino de Deus e a sua justiça.", ref: "Mateus 6:33" },
+      { text: "Aquele que começou boa obra em vocês vai completá-la.", ref: "Filipenses 1:6" },
+      { text: "Lancem sobre ele toda a sua ansiedade, porque ele tem cuidado de vocês.", ref: "1 Pedro 5:7" },
+      { text: "Não se amoldem ao padrão deste mundo, mas transformem-se.", ref: "Romanos 12:2" }
+    ];
 
     const MISSIONS = [
       { where:"EM CASA", title:"HOJE VOCÊ VAI LAVAR A LOUÇA SEM NINGUÉM PEDIR.", task:"Terminou de comer? Não deixe seu prato na pia esperando alguém lavar. Levante, lave sua louça e, se puder, ajude com o restante. Faça isso com alegria, sem reclamar.", why:"Jesus nos ensinou que grandeza também é servir. O caráter que você demonstra na igreja precisa aparecer dentro da sua casa.", ref:"Marcos 10:45" },
@@ -461,6 +472,7 @@
         s.readDays += 1;
         s.points += 20;
       }
+      s.day = Math.min(s.plan, s.day + 1);
       showPostReadUpgrade = true;
       s.showUpgradePanel = true;
       save();
@@ -587,6 +599,7 @@
         !fastDone && { label: "Seu jejum semanal ainda está pendente nesta semana (seg–dom).", tab: "CONSAGRAÇÃO", cta: "Ir para Jejum" }
       ].filter(Boolean);
 
+      const dailyWord = DAILY_WORDS[(s.day - 1) % DAILY_WORDS.length];
       const mission = MISSIONS[(s.day - 1) % MISSIONS.length];
       const accepted = !!s.missionAccepted[s.day];
       const savedExp = (s.missionHistory.find(h => h.day === s.day) || {}).text || "";
@@ -627,8 +640,8 @@
               </div>`}
           </div>
           <div class="card">
-            <div class="tag">SUA PALAVRA DE HOJE</div>
-            <p class="quote">“Permaneçam em mim, e eu permanecerei em vocês.” — <strong>João 15:4</strong></p>
+            <div class="tag">SUA PALAVRA DE HOJE · DIA ${String(s.day).padStart(2,"0")}</div>
+            <p class="quote">“${dailyWord.text}” — <strong>${dailyWord.ref}</strong></p>
             <div class="row" style="justify-content:space-between">
               <span class="muted">${s.points} pts · Bíblia ${totalPct}%</span>
               <button type="button" class="btn ghost" onclick="s.showConstancy=!s.showConstancy;save()">${s.showConstancy?"Fechar painel":"Minha constância"}</button>
@@ -669,7 +682,7 @@
             ${(showPostReadUpgrade || s.showUpgradePanel) && nextUpgrade ? `
               <div class="upgrade-box">
                 <div class="tag">UPGRADE DE RITMO DISPONÍVEL</div>
-                <h3 style="margin:0 0 6px">${showPostReadUpgrade ? "Leitura concluída! Quer acelerar agora?" : "Acelerar sua jornada bíblica"}</h3>
+                <h3 style="margin:0 0 6px">${showPostReadUpgrade ? `Leitura concluída! Avançamos para o Dia ${s.day}. Quer acelerar?` : "Acelerar sua jornada bíblica"}</h3>
                 <p class="muted" style="margin:0 0 10px">Você está no plano de <strong>${s.plan} dias</strong>. Suba para <strong>${nextUpgrade} dias</strong> para liberar os capítulos extras de hoje, anotar e somar mais rápido na sua porcentagem total.</p>
                 <div class="row" style="margin-top:0">
                   <button type="button" class="btn bright" onclick="upgradePlan(${nextUpgrade})">Fazer upgrade para ${nextUpgrade} dias</button>
@@ -725,12 +738,22 @@
             <h2>DISCIPULADO</h2>
             <p class="muted">Tenham encontros pelo menos uma vez na semana.</p>
             ${renderDiscipleshipReminder(false)}
-            <div class="row" style="margin-top:12px">
+            <div style="margin-top:12px">
+              <label class="field-label" for="pName">1. Qual é o nome da pessoa?</label>
               <input id="pName" placeholder="Nome da pessoa">
+
+              <label class="field-label" for="pCat">2. O que ela é?</label>
               <select id="pCat">${CATEGORIES.map(c=>`<option>${c}</option>`).join("")}</select>
+
+              <label class="field-label" for="pApproach">3. Como você pretende fazer isso?</label>
               <select id="pApproach">${APPROACH_METHODS.map(m=>`<option>${m}</option>`).join("")}</select>
+
+              <label class="field-label" for="pFreq">4. Qual é a frequência que vai fazer isso?</label>
               <select id="pFreq">${FREQUENCIES.map(f=>`<option>${f}</option>`).join("")}</select>
-              <button type="button" class="btn bright" onclick="addPerson()">Adicionar pessoa</button>
+
+              <div class="row">
+                <button type="button" class="btn bright" onclick="addPerson()">Adicionar pessoa</button>
+              </div>
             </div>
             ${s.people.map((p,i)=>`
               <div class="card" style="margin-top:12px">
@@ -742,11 +765,11 @@
                   </div>
                   <button type="button" class="btn ghost" style="padding:6px 10px" onclick="removePerson(${i})">Remover</button>
                 </div>
-                <label class="muted" style="display:block;font-size:12px;margin-top:8px">Categoria</label>
+                <label class="muted" style="display:block;font-size:12px;margin-top:8px">O que ela é?</label>
                 <select onchange="s.people[${i}].category=this.value;save()">${CATEGORIES.map(c=>`<option ${p.category===c?"selected":""}>${c}</option>`).join("")}</select>
-                <label class="muted" style="display:block;font-size:12px;margin-top:8px">Como vou me aproximar</label>
+                <label class="muted" style="display:block;font-size:12px;margin-top:8px">Como você pretende fazer isso?</label>
                 <select onchange="s.people[${i}].approach=this.value;save()">${APPROACH_METHODS.map(m=>`<option ${p.approach===m?"selected":""}>${m}</option>`).join("")}</select>
-                <label class="muted" style="display:block;font-size:12px;margin-top:8px">Frequência de encontro (opcional)</label>
+                <label class="muted" style="display:block;font-size:12px;margin-top:8px">Qual é a frequência que vai fazer isso?</label>
                 <select onchange="s.people[${i}].frequency=this.value;save()">${FREQUENCIES.map(f=>`<option ${p.frequency===f?"selected":""}>${f}</option>`).join("")}</select>
               </div>`).join("")}
           </div>`;
