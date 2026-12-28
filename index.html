@@ -379,7 +379,7 @@
     }
 
     const DEF = {
-      userName: "", onboarded: false, gate: "hero", plan: 365, tab: "INÍCIO", prevTab: null, day: 1,
+      userName: "", onboarded: false, gate: "hero", plan: 365, tab: "INÍCIO", day: 1,
       checkedCaps: [], bonusCaps: [], bonusNotes: {},
       readingDoneDays: {}, prayerDoneDays: {}, missionDoneDays: {}, fastWeeks: {},
       missionAccepted: {}, missionHistory: [],
@@ -418,7 +418,6 @@
     }));
     if (!["hero","pick","app"].includes(s.gate)) s.gate = "hero";
     if (!["INÍCIO","BÍBLIA","MISSÕES","PESSOAS","CONSAGRAÇÃO"].includes(s.tab)) s.tab = "INÍCIO";
-    if (s.prevTab && !["INÍCIO","BÍBLIA","MISSÕES","PESSOAS","CONSAGRAÇÃO"].includes(s.prevTab)) s.prevTab = null;
     s.plan = normalizePlan(s.plan);
     s.day = Math.min(s.plan, Math.max(1, Number(s.day) || 1));
     s.prayerMinutes = Math.max(10, Number(s.prayerMinutes) || 30);
@@ -441,33 +440,17 @@
     function persistOnly() { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
     function save() { persistOnly(); render(); }
 
-    function switchTab(nextTab) {
-      if (s.tab !== nextTab) {
-        s.prevTab = s.tab;
-        s.tab = nextTab;
-      }
-      save();
-    }
-
-    function goBackFromInicio() {
-      if (s.prevTab && s.prevTab !== "INÍCIO") {
-        const target = s.prevTab;
-        s.prevTab = "INÍCIO";
-        s.tab = target;
-        save();
-        return;
-      }
-      if (window.history.length > 1) {
-        window.history.back();
-      } else {
-        s.gate = "hero";
-        save();
-      }
-    }
-
     function skipToNextDay() {
       if (s.day >= s.plan) return;
       s.day = Math.min(s.plan, s.day + 1);
+      showPostReadUpgrade = false;
+      confirmMissionPrompt = false;
+      save();
+    }
+
+    function skipToPreviousDay() {
+      if (s.day <= 1) return;
+      s.day = Math.max(1, s.day - 1);
       showPostReadUpgrade = false;
       confirmMissionPrompt = false;
       save();
@@ -638,7 +621,7 @@
         <div class="reminder-card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
             <strong>Mural de discipulado · ${count} ${count === 1 ? "pessoa" : "pessoas"} <span class="msg-badge">${count}</span></strong>
-            ${compact ? `<button type="button" class="btn ghost" style="padding:6px 12px" onclick="switchTab('PESSOAS')">Abrir mural</button>` : ""}
+            ${compact ? `<button type="button" class="btn ghost" style="padding:6px 12px" onclick="s.tab='PESSOAS';save()">Abrir mural</button>` : ""}
           </div>
           ${items.map(p => `<div class="reminder-item"><strong>${esc(p.name)}</strong> · ${esc(p.category)} · ${esc(p.approach)}${p.frequency !== "Opcional" ? ` · <em>${esc(p.frequency)}</em>` : ""}</div>`).join("")}
         </div>`;
@@ -732,16 +715,16 @@
               <div class="spray-tag">DIA ${String(s.day).padStart(3,"0")} · PLANO ${s.plan}</div>
               <div class="inicio-actions">
                 <button type="button" class="btn ghost" style="padding:6px 12px" ${s.day >= s.plan ? "disabled" : ""} onclick="skipToNextDay()">Pular para o próximo dia →</button>
-                <button type="button" class="btn ghost" style="padding:6px 12px" onclick="goBackFromInicio()">← Voltar para a tela anterior</button>
+                <button type="button" class="btn ghost" style="padding:6px 12px" ${s.day <= 1 ? "disabled" : ""} onclick="skipToPreviousDay()">← Voltar para o dia anterior</button>
               </div>
             </div>
             <div class="street-title">Olá, <span class="hi">${esc(s.userName || "Jovem")}!</span></div>
             <p class="muted">Uma geração que não apenas conhece Jesus. Uma geração que permanece.</p>
             <div class="grid-2">
-              <div class="tile ${wordDone?"done":""}" onclick="switchTab('BÍBLIA')"><strong>Leitura Bíblica</strong><span>${wordDone?"CONCLUÍDA ✓":"PENDENTE"}</span></div>
-              <div class="tile ${prayerDone?"done":""}" onclick="switchTab('CONSAGRAÇÃO')"><strong>Oração Diária</strong><span>${prayerDone?"CONCLUÍDA ✓":"PENDENTE"}</span></div>
-              <div class="tile ${missionDone?"done":""}" onclick="switchTab('MISSÕES')"><strong>Missão Diária</strong><span>${missionDone?"CONCLUÍDA ✓":"PENDENTE"}</span></div>
-              <div class="tile ${fastDone?"done":""}" onclick="switchTab('CONSAGRAÇÃO')"><strong>Jejum Semanal</strong><span>${fastDone?"CONCLUÍDO ✓":"PENDENTE"}</span></div>
+              <div class="tile ${wordDone?"done":""}" onclick="s.tab='BÍBLIA';save()"><strong>Leitura Bíblica</strong><span>${wordDone?"CONCLUÍDA ✓":"PENDENTE"}</span></div>
+              <div class="tile ${prayerDone?"done":""}" onclick="s.tab='CONSAGRAÇÃO';save()"><strong>Oração Diária</strong><span>${prayerDone?"CONCLUÍDA ✓":"PENDENTE"}</span></div>
+              <div class="tile ${missionDone?"done":""}" onclick="s.tab='MISSÕES';save()"><strong>Missão Diária</strong><span>${missionDone?"CONCLUÍDA ✓":"PENDENTE"}</span></div>
+              <div class="tile ${fastDone?"done":""}" onclick="s.tab='CONSAGRAÇÃO';save()"><strong>Jejum Semanal</strong><span>${fastDone?"CONCLUÍDO ✓":"PENDENTE"}</span></div>
             </div>
             <div class="torn-quote">
               <div class="kicker">Frase do dia · Dia ${String(calendarDay).padStart(3,"0")}</div>
@@ -760,7 +743,7 @@
             ${renderDiscipleshipReminder(true)}
             ${completedCount === 4
               ? `<div class="complete-banner"><strong>VOCÊ CONCLUIU SUA JORNADA DE HOJE!</strong></div>`
-              : pendingItems.map(item => `<div class="alert-row"><span>${item.label}</span><button type="button" class="btn ghost" style="padding:6px 11px;white-space:nowrap" onclick="switchTab('${item.tab}')">${item.cta}</button></div>`).join("")}
+              : pendingItems.map(item => `<div class="alert-row"><span>${item.label}</span><button type="button" class="btn ghost" style="padding:6px 11px;white-space:nowrap" onclick="s.tab='${item.tab}';save()">${item.cta}</button></div>`).join("")}
           </div>`;
       } else if (s.tab === "BÍBLIA") {
         view = `
@@ -915,7 +898,7 @@
           <button type="button" class="btn ghost" style="padding:6px 12px" onclick="s.gate='pick';save()">${s.plan}d</button>
         </header>
         <main>${view}</main>
-        <nav>${tabs.map(t=>`<button type="button" class="${s.tab===t?"active":""}" onclick="switchTab('${t}')">${t}${t==="PESSOAS"?peopleBadge:""}</button>`).join("")}</nav>`;
+        <nav>${tabs.map(t=>`<button type="button" class="${s.tab===t?"active":""}" onclick="s.tab='${t}';save()">${t}${t==="PESSOAS"?peopleBadge:""}</button>`).join("")}</nav>`;
     }
     render();
   </script>
