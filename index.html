@@ -341,133 +341,68 @@
       "EM CASA",
       "NO TRABALHO",
       "NA IGREJA",
+      "NA TELA E GRUPOS",
       "COM DESCONHECIDOS",
-      "AMIZADE E UNIÃO",
-      "CARÁTER E FALA",
-      "CUIDADO DIÁRIO"
+      "AMIZADE E ROLÊ",
+      "CARÁTER E FALA"
     ];
 
     const MISSION_ACTIONS = [
-      { mission: "SOCORRO NO TRAJETO", practice: "Ajude um pedestre com sacolas pesadas até a esquina ou entrada." },
-      { mission: "MÃO INVISÍVEL EM CASA", practice: "Assuma uma tarefa doméstica pendente sem esperar ninguém pedir." },
-      { mission: "CAPRICHO NO REPASSE", practice: "Refaça um detalhe mal acabado no serviço antes que vire problema." },
-      { mission: "PORTA ABERTA NO CULTO", practice: "Acolha quem chegou sozinho na igreja e apresente para o grupo." },
-      { mission: "PONTO DE APOIO", practice: "Indique o caminho ou ponto exato para alguém perdido no bairro." },
-      { mission: "FREIO NA RODA", practice: "Corte uma fofoca na roda mudando o assunto com firmeza." },
-      { mission: "PRESENÇA REAL", practice: "Ouça alguém em casa sem olhar notificações no aparelho." },
-      { mission: "ESPAÇO PARA O CANSADO", practice: "Ceda lugar na fila ou no assento a quem demonstra cansaço." },
-      { mission: "HONESTIDADE EXATA", practice: "Devolva troco, sobra ou empréstimo exato antes da cobrança." },
-      { mission: "ZELADOR DO ENCONTRO", practice: "Limpe a bancada, mesa ou área comum usada depois do culto." },
-      { mission: "RESGATE DE VÍNCULO", practice: "Mande mensagem sincera para um amigo que anda isolado." },
-      { mission: "TOM HUMILDE", practice: "Peça perdão direto por um tom duro sem culpar o cansaço." },
-      { mission: "AMPARO NO TEMPO", practice: "Ofereça água ou guarda-chuva para quem está exposto no trajeto." },
-      { mission: "PASSAGEM LIMPA", practice: "Deixe anotado o repasse do turno para o próximo colega." },
-      { mission: "HONRA AOS BASTIDORES", practice: "Elogie o esforço de um voluntário que atua nos bastidores." },
-      { mission: "ACESSO FACILITADO", practice: "Segure o portão ou elevador para quem vem logo atrás." },
-      { mission: "ESCUDO DE REPUTAÇÃO", practice: "Defenda a reputação de um ausente quando surgirem piadas." },
-      { mission: "ORDEM NA ENTRADA", practice: "Tire o lixo ou organize a entrada da casa em silêncio." },
-      { mission: "CRÉDITO COMPARTILHADO", practice: "Partilhe o crédito da entrega com quem ajudou na execução." },
-      { mission: "BANCO AO LADO", practice: "Sente ao lado de alguém que ficou de fora da comunhão." },
-      { mission: "PAZ NA FAIXA", practice: "Pare na faixa com calma e dê espaço para a travessia." },
-      { mission: "RESPOSTA SEM IRONIA", practice: "Responda sem ironia quando alguém errar no atendimento." },
-      { mission: "LIMPEZA NA CALÇADA", practice: "Conserte ou recolha algo que caiu no chão na calçada." },
-      { mission: "PRESENÇA EM DILIGÊNCIA", practice: "Acompanhe um familiar em consulta, fila ou resolver documento." },
-      { mission: "ASSUMIR O PRÓPRIO ERRO", practice: "Assuma um erro próprio na equipe sem transferir a culpa." },
-      { mission: "ABRAÇO QUE SUSTENTA", practice: "Ore em voz baixa e abrace um irmão abatido após a reunião." },
-      { mission: "COFRE DE CONFIANÇA", practice: "Guarde um segredo confidenciado e recuse comentar depois." },
-      { mission: "PRAÇA CUIDADA", practice: "Recolha embalagens deixadas em banco, praça ou ponto." },
-      { mission: "PRIMEIRO PASSO", practice: "Dê o primeiro cumprimento a alguém com quem houve atrito." },
-      { mission: "BRAÇO NO ENCERRAMENTO", practice: "Ajude a carregar caixas, cadeiras ou som no encerramento." },
-      { mission: "RESPEITO AO SILÊNCIO", practice: "Respeite o limite de descanso de outra pessoa sem pressão." },
-      { mission: "NOME QUE HONRA", practice: "Cumprimente pelo nome quem limpa, vigia ou entrega na rua." },
-      { mission: "VERDADE QUE CORRIGE", practice: "Corrija uma informação falsa que prejudica um conhecido." },
-      { mission: "PARTILHA DE HORA", practice: "Divida alimento, lanche ou ferramenta com quem está em aperto." },
-      { mission: "ESCUTA INTEIRA", practice: "Evite interromper alguém durante uma explicação difícil." },
-      { mission: "VIZINHANÇA EM PAZ", practice: "Desligue o som alto para não invadir o descanso dos vizinhos." },
-      { mission: "PALAVRA ANTECIPADA", practice: "Confirme prazos com antecedência para não travar o time." },
-      { mission: "OLHAR PARA O VIZINHO", practice: "Verifique se um idoso do bairro precisa de compra ou recado." },
-      { mission: "FILTRO DE TELA", practice: "Recuse encaminhar foto ou áudio que expõe terceiros." },
-      { mission: "ROTINA DE ORDEM", practice: "Arrume a cama e a área de trabalho antes de sair de casa." },
-      { mission: "SINCERIDADE TÉCNICA", practice: "Reconheça quando não sabe algo em vez de improvisar." },
-      { mission: "SERVIÇO DE SALA", practice: "Ajude a organizar Bíblias, cadeiras ou copos no encontro." },
-      { mission: "PACIÊNCIA NO APRENDIZADO", practice: "Aguarde com paciência o ritmo de quem está aprendendo." },
-      { mission: "ALEGRIA SEM INVEJA", practice: "Comemore a conquista de um amigo sem comparar com a sua." },
-      { mission: "VAGA RESPEITADA", practice: "Deixe a vaga preferencial livre para quem realmente precisa." },
-      { mission: "CORREÇÃO A SÓS", practice: "Fale uma correção necessária a sós, com mansidão e clareza." },
-      { mission: "ABASTECER A CASA", practice: "Reponha o que acabou na cozinha ou banheiro da casa." },
-      { mission: "COMPANHIA NA DOR", practice: "Ligue para alguém que está doente só para fazer companhia." },
-      { mission: "CUSTO DA HONRA", practice: "Mantenha a palavra dada mesmo quando sair mais caro." },
-      { mission: "GRATO NO TRAJETO", practice: "Agradeça ao motorista, cobrador ou atendente ao descer." },
-      { mission: "CHÃO PARA O NOVATO", practice: "Apoie um novato no trabalho sem esconder atalhos úteis." },
-      { mission: "HUMOR SEM FERIR", practice: "Evite comentário ácido disfarçado de brincadeira no grupo." },
-      { mission: "LIVRE PASSAGEM", practice: "Guarde seus pertences para não atravancar áreas comuns." },
-      { mission: "DESAPEGO ÚTIL", practice: "Doe roupa ou item útil em bom estado para quem precisa." },
-      { mission: "CARTA DE FÔLEGO", practice: "Escreva um recado de apoio para quem enfrenta luto ou crise." },
-      { mission: "ALTAR SILENCIOSO", practice: "Deixe o espaço de oração ou estudo silencioso para outros." },
-      { mission: "FRENTE PESADA", practice: "Tome a frente de uma limpeza pesada que ninguém quer fazer." },
-      { mission: "PERGUNTA QUE IMPORTA", practice: "Pergunte como está a família de alguém antes de pedir favor." },
-      { mission: "OUVIDO AO FEEDBACK", practice: "Aceite um feedback duro até o fim sem armar defesa." },
-      { mission: "GUIA DE ROTA", practice: "Ajude alguém com deficiência visual ou motora a se orientar." },
-      { mission: "BANCADA LIMPA", practice: "Reorganize cabos, ferramentas ou materiais após o uso." },
-      { mission: "PONTE ENTRE DOIS", practice: "Reconcilie dois colegas em discussão com calma e equilíbrio." },
-      { mission: "PÃO SIMPLES", practice: "Pague um café ou lanche simples a quem está sem recurso." },
-      { mission: "ENTREGA SEM VIGIA", practice: "Faça o dever do dia com capricho mesmo sem fiscalização." },
-      { mission: "PORTA DE ESCUTA", practice: "Fique disponível para ouvir um amigo após o expediente." },
-      { mission: "VOLUME CONSCIENTE", practice: "Desça o volume do celular em ambientes fechados ou filas." },
-      { mission: "FECHAMENTO SEGURO", practice: "Ajude a fechar janelas, luzes e portas ao sair de casa." },
-      { mission: "ESPAÇO SEM SERMÃO", practice: "Dê espaço para quem precisa desabafar sem dar sermão." },
-      { mission: "RESPEITO NO BALCÃO", practice: "Trate prestadores de serviço com respeito e paciência." },
-      { mission: "ALÍVIO DE TURNO", practice: "Assuma o plantão ou tarefa extra para aliviar alguém exausto." },
-      { mission: "OLHAR SEM RÓTULO", practice: "Não julgue pela aparência quem pede ajuda na porta." },
-      { mission: "SERVIÇO SEM PALCO", practice: "Participe do serviço da igreja sem buscar cargo ou palco." },
-      { mission: "RUÍDO DESFEITO", practice: "Desfaça um mal-entendido assim que perceber o ruído." },
-      { mission: "CALMA NO ATRASO", practice: "Mantenha a calma diante de atraso no trânsito ou entrega." },
-      { mission: "DESCARTE CORRETO", practice: "Separe o lixo reciclável e descarte no ponto correto." },
-      { mission: "PALAVRA NA HORA", practice: "Envie um versículo ou palavra firme a quem está em dúvida." },
-      { mission: "ACESSO LIVRE", practice: "Deixe o carro ou bicicleta estacionado sem bloquear acessos." },
-      { mission: "CUIDADO VIVO", practice: "Cuide de um pet ou planta da casa que depende de você." },
-      { mission: "DÍVIDA ANTIGA", practice: "Revisite uma promessa antiga que você deixou pendente." },
-      { mission: "GRAÇA NA QUEDA", practice: "Acolha quem errou hoje com graça, sem humilhação." },
-      { mission: "REGISTRO CLARO", practice: "Organize recibos, notas ou registros para facilitar o grupo." },
-      { mission: "DEFESA DO VIZINHO", practice: "Fale bem de um vizinho difícil quando o assunto surgir." },
-      { mission: "MESA DE OLHO", practice: "Reserve tempo para conversar olho no olho com seus pais." },
-      { mission: "RESGATE APÓS CHUVA", practice: "Ajude a recolher objetos espalhados após uma chuva ou vento." },
-      { mission: "HORÁRIO HONRADO", practice: "Cumpra o horário combinado mesmo sem cobrança externa." },
-      { mission: "RETORNO SEGURO", practice: "Ofereça carona curta ou companhia segura no retorno." },
-      { mission: "ZERO TRETA", practice: "Desarme provocações na rede social não alimentando treta." },
-      { mission: "PIA DEIXADA PRONTA", practice: "Limpe o próprio prato e a pia após usar a cozinha." },
-      { mission: "APOIO À LIDERANÇA", practice: "Pergunte ao líder como você pode aliviar o dia dele." },
-      { mission: "MEMÓRIA GRATA", practice: "Agradeça por um cuidado antigo que você nunca reconheceu." },
-      { mission: "PRUDÊNCIA DE RUA", practice: "Reduza a velocidade perto de escolas, praças e igrejas." },
-      { mission: "FÔLEGO EXTRA", practice: "Leve um lanche leve para quem passou horas trabalhando." },
-      { mission: "RODA EQUILIBRADA", practice: "Evite monopolizar a conversa; abra espaço para os outros." },
-      { mission: "PREVENÇÃO EM CASA", practice: "Repare um vazamento, trava ou risco simples antes que piore." },
-      { mission: "BUSCA REAL", practice: "Visite ou ligue para um membro afastado da comunidade." },
-      { mission: "REVISÃO DE TOM", practice: "Releia mensagens para cortar sarcasmo antes de enviar." },
-      { mission: "CONTA ASSUMIDA", practice: "Assuma a conta ou o erro que você causou por descuido." },
-      { mission: "OBRA EM SEGREDO", practice: "Sirva na sombra hoje sem mencionar isso a ninguém." }
+      { mission: "BATERIA PARA QUEM PRECISA", practice: "Empreste seu carregador, power bank ou roteie internet para alguém travado na rua, faculdade ou culto." },
+      { mission: "CORTE NO MEME HUMILHANTE", practice: "Quando soltarem piada ridicularizando alguém no grupo, mude o papo ou reaja com zero risada." },
+      { mission: "COBERTURA DE CHUVA", practice: "Divida seu guarda-chuva ou espere na marquise com quem não tem abrigo até o app ou ônibus chegar." },
+      { mission: "CHECK-IN SEM COBRANÇA", practice: "Mande um 'como tá sua cabeça essa semana?' para um amigo que sumiu — sem cobrar presença na igreja." },
+      { mission: "REPASSE QUE SALVA O TURNO", practice: "Deixe o briefing, link ou pendência mastigada para quem pega o próximo plantão ou trabalho em grupo." },
+      { mission: "CONVITE QUE INCLUI", practice: "Se for tomar um café, lanche ou jogar depois do rolê, chame quem sempre fica de fora da mesa." },
+      { mission: "ZERO PRINT EXPOSTO", practice: "Apague ou recuse encaminhar conversa privada, áudio vazado ou foto constrangedora de qualquer pessoa." },
+      { mission: "APARELHO NO BOLSO", practice: "Durante 20 minutos de conversa com seus pais, irmãos ou amigos, deixe o celular virado e dê atenção real." },
+      { mission: "CRÉDITO NA CARA", practice: "Se alguém da equipe fez o trabalho pesado no slide, código ou som, marque e elogie o nome da pessoa." },
+      { mission: "BANCO DE APOIO NO CULTO", practice: "Sente ao lado de quem entrou sozinho, divida a letra/Bíblia e troque um oi genuíno na saída." },
+      { mission: "GORJETA E RESPEITO", practice: "Trate entregador, caixa ou atendente pelo nome, sem pressa nem ar de superioridade, mesmo quando atrasar." },
+      { mission: "RESPOSTA SEM IRONIA", practice: "Numa cobrança atravessada no WhatsApp ou trabalho, responda objetivo e calmo em vez de devolver deboche." },
+      { mission: "RESGATE DE PROVA OU AVISO", practice: "Mande o resumo, horário de sala ou link da aula para quem faltou por cansaço, trabalho ou ansiedade." },
+      { mission: "LIMPEZA DO PRÓPRIO RASTRO", practice: "Tire bandeja, copo, cabo ou embalagem da mesa antes de levantar — no shopping, sala ou igreja." },
+      { mission: "DEFESA DE QUEM NÃO TÁ", practice: "Se começarem a falar mal de um colega ausente, diga uma verdade justa sobre ele ou saia do assunto." },
+      { mission: "CARONA DE SEGURANÇA", practice: "Se tiver vaga no carro ou moto, ofereça trecho até o ponto iluminado para alguém que voltaria sozinho." },
+      { mission: "FAIXA E PACIÊNCIA", practice: "Pare na faixa, dê seta com calma e não buzine para quem tá errando baliza ou aprendendo a dirigir." },
+      { mission: "PERDÃO SECO", practice: "Peça desculpa direto por um tom grosso de hoje — sem 'mas você também' no final da frase." },
+      { mission: "REFORÇO NOS BASTIDORES", practice: "Ajude a enrolar cabo, guardar cadeira ou limpar pia após o evento sem esperar ninguém chamar." },
+      { mission: "PAUSA NA COMPARAÇÃO", practice: "Hoje, ao ver conquistas ou corpos perfeitos no feed, silencie gatilhos e ore pedindo gratidão pelo seu caminho." },
+      { mission: "LANCHE DO CORRE", practice: "Leve água, fruta ou um lanche simples para alguém que tá emendando estudo, treino ou expediente." },
+      { mission: "OUVIDO SEM SERMÃO", practice: "Quando um amigo desabafar sobre crise, família ou fé, ouça até o fim antes de dar fórmula pronta." },
+      { mission: "CONFERÊNCIA DO TROCO", practice: "Avise o caixa ou amigo se vier a mais no Pix, troco ou divisão de conta — honra vale mais que o ganho." },
+      { mission: "TEXTO QUE ENCORAJA", practice: "Mande uma mensagem curta reconhecendo um talento ou esforço real de alguém que anda inseguro." },
+      { mission: "PASSAGEM NO CORREDOR", practice: "Recolha mochila, caixa ou bicicleta que tranca a saída ou rampa antes que alguém tropece." },
+      { mission: "CONFRONTO A SÓS", practice: "Se um irmão ou amigo te magoou, fale com ele no privado com mansidão em vez de jogar indireta em story." },
+      { mission: "ASSUMIR O BUG", practice: "Errou prazo, compra ou configuração? Avise rápido, assuma a parte e já traga o plano de correção." },
+      { mission: "APOIAR O NOVATO", practice: "Na academia, estágio ou ministério, mostre como funciona o equipamento sem fazer cara de deboche." },
+      { mission: "FILTRO DE TRETA", practice: "Não entre em comentário tóxico para ganhar engajamento ou like em cima de briga alheia." },
+      { mission: "CUIDADO COM O QUARTO/CASA", practice: "Arrume uma área comum que ninguém quis mexer hoje — banheiro, pia, sala ou garagem." },
+      { mission: "ORAÇÃO NA HORA", practice: "Se alguém disser 'tá difícil', pergunte se pode orar ali mesmo por 30 segundos ou mande a oração escrita." },
+      { mission: "ESPAÇO PRA QUEM É TÍMIDO", practice: "Na rodinha, faça uma pergunta simples para quem ainda não conseguiu falar e escute de verdade." },
+      { mission: "DESCONTO DO EGO", practice: "Abra mão de ter a última palavra numa discussão boba de família, namoro ou grupo." },
+      { mission: "PONTE ENTRE DOIS", practice: "Se dois amigos romperam por mal-entendido, ajude a esclarecer os fatos sem tomar partido sujo." },
+      { mission: "AJUDA NA FILA DIGITAL/FÍSICA", practice: "Ajude um idoso ou pessoa com dificuldade a ler QR code, senha de caixa ou pegar ônibus certo." },
+      { mission: "RECONHECIMENTO AO LÍDER/TÉCNICO", practice: "Agradeça o trabalho pesado de quem segurou o som, a limpeza, a cozinha ou a aula hoje." },
+      { mission: "PROMESSA CUMPRIDA", practice: "Cumpra um combinado pequeno que você fez no impulso — mesmo sem estar com vontade." },
+      { mission: "ACOLHIDA PÓS-QUEDA", practice: "Se um amigo errou feio ou falhou num projeto, não humilhe: ajude a levantar e recomeçar." },
+      { mission: "ÁGUA E SOMBRA", practice: "Ofereça água gelada para quem tá trabalhando no sol, na obra, na entrega ou na portaria." },
+      { mission: "VERDADE COM RESPEITO", practice: "Diga 'não' com clareza e educação quando não puder assumir um favor, sem inventar mentira." }
     ];
 
     const MISSION_WHYS = [
-      "O evangelho aparece quando o gesto acontece fora do palco.",
-      "Honrar o próximo no improviso mostra quem governa suas escolhas.",
-      "A paz de Cristo se firma quando você recusa alimentar atritos.",
-      "Servir no detalhe tira a fé do discurso e firma raízes reais.",
-      "Tratar bem quem não pode te retribuir revela maturidade.",
-      "Pequenas renúncias ao ego protegem a dignidade das pessoas.",
-      "Fidelidade sem plateia constrói confiança duradoura."
+      "Jesus nunca precisou de palco para ser real; o impacto começa no gesto que ninguém filmou.",
+      "No dia a dia de quem vive correria, caráter é o que sustenta a fé quando a emoção do culto passa.",
+      "Falar de graça na internet pesa pouco se a sua presença na rua, em casa e no grupo não alivia ninguém.",
+      "Quem trata bem quem não pode devolver mostra que o Reino já mandou no seu ego.",
+      "Pequenas escolhas limpas cortam fofoca, ansiedade de grupo e isolamento antes de virar ferida."
     ];
 
     const MISSION_VERSES = [
-      "Mateus 5:9", "Mateus 5:16", "Mateus 6:3-4", "Mateus 7:12", "Mateus 25:36",
-      "Mateus 25:40", "Marcos 10:45", "Lucas 6:31", "Lucas 10:33-35", "Lucas 16:10",
-      "João 13:15", "João 15:12", "Atos 20:35", "Romanos 12:10", "Romanos 12:15",
-      "Romanos 13:10", "Romanos 15:7", "1 Coríntios 13:4", "1 Coríntios 14:40", "Gálatas 5:13",
-      "Gálatas 6:1", "Gálatas 6:2", "Gálatas 6:10", "Efésios 4:25", "Efésios 4:29",
-      "Efésios 4:32", "Filipenses 2:3-4", "Colossenses 3:12", "Colossenses 3:23", "1 Tessalonicenses 5:11",
-      "1 Tessalonicenses 5:14", "1 Tessalonicenses 5:15", "Tiago 1:19", "Tiago 3:2", "Tiago 3:17",
-      "1 Pedro 2:17", "1 Pedro 3:8", "1 João 3:17", "1 João 3:18", "Provérbios 11:13",
-      "Provérbios 15:1", "Provérbios 16:28", "Provérbios 28:13"
+      "Mateus 5:16", "Mateus 7:12", "Mateus 25:40", "Marcos 10:45", "Lucas 6:31",
+      "Lucas 10:33-35", "João 13:15", "João 15:12", "Romanos 12:10", "Romanos 12:15",
+      "Romanos 15:7", "Gálatas 6:2", "Gálatas 6:10", "Efésios 4:29", "Efésios 4:32",
+      "Filipenses 2:3-4", "Colossenses 3:23", "1 Tessalonicenses 5:11", "Tiago 1:19", "1 João 3:18"
     ];
 
     const MISSIONS = Array.from({ length: 365 }, (_, i) => {
@@ -475,16 +410,21 @@
       const where = MISSION_AXES[i % MISSION_AXES.length];
       const base = MISSION_ACTIONS[i % MISSION_ACTIONS.length];
       const cycle = Math.floor(i / MISSION_ACTIONS.length);
-      const cycleSuffixes = [
+      const angles = [
         "",
-        " Observe quem está por perto e aja primeiro.",
-        " Faça sem esperar retorno ou reconhecimento.",
-        " Mantenha o ritmo firme do início ao fim."
+        " Faça isso em silêncio, sem postar nem comentar depois.",
+        " Priorize quem costuma ser ignorado nesse ambiente.",
+        " Mantenha a calma mesmo se a resposta do outro for fria.",
+        " Combine esse gesto com uma oração rápida por essa pessoa.",
+        " Repita o cuidado se perceber que alguém ainda tá sobrecarregado.",
+        " Seja o primeiro a baixar a guarda e puxar paz.",
+        " Faça como quem serve por convicção, não por obrigação.",
+        " Deixe o lugar e o clima melhores do que você encontrou."
       ];
-      const title = cycle === 0 ? base.mission : `${base.mission} · ETAPA ${cycle + 1}`;
-      const task = `${base.practice}${cycleSuffixes[cycle % cycleSuffixes.length]}`;
+      const title = cycle === 0 ? base.mission : `${base.mission} · VARIAÇÃO ${cycle + 1}`;
+      const task = `${base.practice}${angles[cycle % angles.length]}`;
       const why = MISSION_WHYS[(i * 3 + cycle) % MISSION_WHYS.length];
-      const ref = MISSION_VERSES[(i + cycle * 7) % MISSION_VERSES.length];
+      const ref = MISSION_VERSES[(i + cycle * 5) % MISSION_VERSES.length];
       return {
         where,
         title: `DIA ${String(dayNum).padStart(3, "0")} · ${title}`,
@@ -569,494 +509,4 @@
     s.people = s.people.filter(p => p && String(p.name || "").trim()).map(p => ({
       name: String(p.name || "").trim(),
       category: CATEGORIES.includes(p.category || p.rel) ? (p.category || p.rel) : "Amigo",
-      approach: APPROACH_METHODS.includes(p.approach || p.care) ? (p.approach || p.care) : "Tomando um café",
-      frequency: FREQUENCIES.includes(p.frequency) ? p.frequency : "Opcional"
-    }));
-    if (!["hero","pick","app"].includes(s.gate)) s.gate = "hero";
-    if (!["INÍCIO","BÍBLIA","MISSÕES","PESSOAS","CONSAGRAÇÃO"].includes(s.tab)) s.tab = "INÍCIO";
-    s.plan = normalizePlan(s.plan);
-    s.day = Math.min(s.plan, Math.max(1, Number(s.day) || 1));
-    s.prayerMinutes = Math.max(10, Number(s.prayerMinutes) || 30);
-    s.prayerStepIndex = Math.min(PRAYER_DIRECTIONS.length - 1, Math.max(0, Number(s.prayerStepIndex) || 0));
-    s.prayerAutoAdvance = s.prayerAutoAdvance !== false;
-
-    let timerRemaining = s.prayerMinutes * 60;
-    let timerEndAt = null;
-    let timerInterval = null;
-    let confirmMissionPrompt = false;
-    let showPostReadUpgrade = false;
-
-    function formatClock(sec) {
-      const t = Math.max(0, Math.floor(sec));
-      const h = Math.floor(t / 3600);
-      const m = Math.floor((t % 3600) / 60);
-      const r = t % 60;
-      return h > 0 ? `${h}:${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}` : `${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`;
-    }
-    function persistOnly() { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
-    function save() { persistOnly(); render(); }
-
-    function skipToNextDay() {
-      if (s.day >= s.plan) return;
-      s.day = Math.min(s.plan, s.day + 1);
-      showPostReadUpgrade = false;
-      confirmMissionPrompt = false;
-      save();
-    }
-
-    function skipToPreviousDay() {
-      if (s.day <= 1) return;
-      s.day = Math.max(1, s.day - 1);
-      showPostReadUpgrade = false;
-      confirmMissionPrompt = false;
-      save();
-    }
-
-    function syncPrayerStepDom() {
-      const dir = PRAYER_DIRECTIONS[s.prayerStepIndex];
-      const badge = document.getElementById("dirBadge");
-      const title = document.getElementById("dirTitle");
-      const ref = document.getElementById("dirRef");
-      const guide = document.getElementById("dirGuide");
-      if (badge) badge.textContent = `DIREÇÃO ${s.prayerStepIndex + 1} DE ${PRAYER_DIRECTIONS.length}`;
-      if (title) title.textContent = dir.title;
-      if (ref) ref.textContent = dir.ref;
-      if (guide) guide.textContent = dir.guide;
-      document.querySelectorAll(".step-row").forEach((el, idx) => {
-        el.classList.toggle("active", idx === s.prayerStepIndex);
-      });
-    }
-
-    function setPrayerStep(idx, shouldPersist = true) {
-      s.prayerStepIndex = ((idx % PRAYER_DIRECTIONS.length) + PRAYER_DIRECTIONS.length) % PRAYER_DIRECTIONS.length;
-      if (shouldPersist) persistOnly();
-      syncPrayerStepDom();
-    }
-    function nextPrayerStep() { setPrayerStep(s.prayerStepIndex + 1, true); }
-    function prevPrayerStep() { setPrayerStep(s.prayerStepIndex - 1, true); }
-
-    function toggleAutoAdvance(enabled) {
-      s.prayerAutoAdvance = !!enabled;
-      persistOnly();
-    }
-
-    function setPrayerMinutes(mins) {
-      clearInterval(timerInterval); timerInterval = null; timerEndAt = null;
-      s.prayerMinutes = Math.max(10, Number(mins) || 10);
-      timerRemaining = s.prayerMinutes * 60;
-      save();
-    }
-    function togglePrayerTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval); timerInterval = null;
-        if (timerEndAt) timerRemaining = Math.max(0, Math.round((timerEndAt - Date.now()) / 1000));
-        timerEndAt = null;
-        render();
-        return;
-      }
-      if (timerRemaining <= 0) timerRemaining = s.prayerMinutes * 60;
-      const totalSec = s.prayerMinutes * 60;
-      timerEndAt = Date.now() + timerRemaining * 1000;
-
-      timerInterval = setInterval(() => {
-        const rem = Math.max(0, Math.ceil((timerEndAt - Date.now()) / 1000));
-        timerRemaining = rem;
-        const el = document.getElementById("prayerClock");
-        if (el) el.textContent = formatClock(rem);
-
-        if (s.prayerAutoAdvance && totalSec > 0) {
-          const elapsed = Math.max(0, totalSec - rem);
-          const sliceSec = totalSec / PRAYER_DIRECTIONS.length;
-          const autoIdx = Math.min(PRAYER_DIRECTIONS.length - 1, Math.floor(elapsed / sliceSec));
-          if (autoIdx !== s.prayerStepIndex) {
-            setPrayerStep(autoIdx, false);
-          }
-        }
-
-        if (rem <= 0) {
-          clearInterval(timerInterval); timerInterval = null; timerEndAt = null;
-          render();
-        }
-      }, 1000);
-      render();
-    }
-    function resetPrayerTimer() {
-      clearInterval(timerInterval); timerInterval = null; timerEndAt = null;
-      timerRemaining = s.prayerMinutes * 60;
-      setPrayerStep(0, true);
-      render();
-    }
-
-    function choosePlan(planDays) {
-      const inp = document.getElementById("userNameInput");
-      if (inp && inp.value.trim()) s.userName = inp.value.trim();
-      s.plan = normalizePlan(planDays);
-      s.day = Math.min(s.plan, Math.max(1, s.day));
-      s.onboarded = true; s.gate = "app"; save();
-    }
-    function addPerson() {
-      const n = document.getElementById("pName");
-      const name = n ? n.value.trim() : "";
-      if (!name) return;
-      s.people.unshift({
-        name,
-        category: document.getElementById("pCat").value,
-        approach: document.getElementById("pApproach").value,
-        frequency: document.getElementById("pFreq").value
-      });
-      save();
-    }
-    function removePerson(i) { if (!s.people[i]) return; s.people.splice(i, 1); save(); }
-
-    function sliceForDay(day, plan) {
-      const base = Math.floor(TOTAL / plan), rem = TOTAL % plan;
-      const start = (day - 1) * base + Math.min(day - 1, rem);
-      return CAPS.slice(start, start + base + (day <= rem ? 1 : 0));
-    }
-    function getExtraCapsForDay(day, plan) {
-      const cur = sliceForDay(day, plan), next = getNextUpgradePlan(plan);
-      return next ? sliceForDay(day, next).filter(c => !cur.includes(c)) : [];
-    }
-    function getTotalBibleReadCount() { return Math.min(TOTAL, new Set([...s.checkedCaps, ...s.bonusCaps]).size); }
-
-    function toggleChapter(ref) {
-      if (s.checkedCaps.includes(ref)) { s.checkedCaps = s.checkedCaps.filter(c => c !== ref); s.points = Math.max(0, s.points - 10); }
-      else { s.checkedCaps.push(ref); s.points += 10; }
-      save();
-    }
-    function toggleBonusChapter(ref) {
-      if (s.bonusCaps.includes(ref)) { s.bonusCaps = s.bonusCaps.filter(c => c !== ref); s.points = Math.max(0, s.points - 10); }
-      else { s.bonusCaps.push(ref); s.points += 10; }
-      save();
-    }
-    function saveBonusNote(ref, text) { s.bonusNotes[ref] = text; persistOnly(); }
-
-    function upgradePlan(targetPlan) {
-      const next = normalizePlan(targetPlan);
-      if (next >= s.plan) return;
-      const oldCaps = sliceForDay(s.day, s.plan);
-      sliceForDay(s.day, next).forEach(ref => { if (!oldCaps.includes(ref) && !s.bonusCaps.includes(ref)) s.bonusCaps.push(ref); });
-      s.plan = next; s.day = Math.min(s.plan, Math.max(1, s.day));
-      s.showUpgradePanel = true; showPostReadUpgrade = false; s.points += 15; save();
-    }
-    function confirmReading() {
-      const dayCaps = sliceForDay(s.day, s.plan);
-      if (!dayCaps.every(c => s.checkedCaps.includes(c))) return;
-      if (!s.readingDoneDays[s.day]) { s.readingDoneDays[s.day] = true; s.readDays += 1; s.points += 20; }
-      s.day = Math.min(s.plan, s.day + 1);
-      showPostReadUpgrade = true; s.showUpgradePanel = true; save();
-    }
-    function confirmPrayer() {
-      if (s.prayerDoneDays[s.day]) return;
-      clearInterval(timerInterval); timerInterval = null; timerEndAt = null;
-      s.prayerDoneDays[s.day] = true; s.prayerLogs += 1; s.points += 15; save();
-    }
-    function saveMissionExp(day, mission, text) {
-      const rec = { day, where: mission.where, title: mission.title, text: (text || "").trim() };
-      const idx = s.missionHistory.findIndex(x => x.day === day);
-      if (idx >= 0) s.missionHistory[idx] = rec; else s.missionHistory.unshift(rec);
-      persistOnly();
-    }
-    function applyMissionConfirm() {
-      const mission = getMissionForDay(s.day, s.plan);
-      const el = document.getElementById("expInput");
-      if (el) saveMissionExp(s.day, mission, el.value);
-      s.missionDoneDays[s.day] = true; s.missionsDone += 1; s.points += 25; confirmMissionPrompt = false; save();
-    }
-    function confirmFast() {
-      const wk = getWeekKey();
-      if (s.fastWeeks[wk]) return;
-      s.fastWeeks[wk] = { option: s.fastOption, day: s.day }; s.fastLogs += 1; s.points += 30; save();
-    }
-
-    function renderDiscipleshipReminder(compact = false) {
-      const count = s.people.length;
-      if (!count) return "";
-      const items = compact ? s.people.slice(0, 3) : s.people;
-      return `
-        <div class="reminder-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-            <strong>Mural de discipulado · ${count} ${count === 1 ? "pessoa" : "pessoas"} <span class="msg-badge">${count}</span></strong>
-            ${compact ? `<button type="button" class="btn ghost" style="padding:6px 12px" onclick="s.tab='PESSOAS';save()">Abrir mural</button>` : ""}
-          </div>
-          ${items.map(p => `<div class="reminder-item"><strong>${esc(p.name)}</strong> · ${esc(p.category)} · ${esc(p.approach)}${p.frequency !== "Opcional" ? ` · <em>${esc(p.frequency)}</em>` : ""}</div>`).join("")}
-        </div>`;
-    }
-
-    function render() {
-      document.body.classList.toggle("light-mode", !!s.light);
-      const root = document.getElementById("app");
-      if (!root) return;
-
-      if (s.gate === "hero") {
-        root.innerHTML = `
-          <section class="hero-gate">
-            <div class="gate-box">
-              <div class="spray-tag">JESUS NO CENTRO · STREET NA LINGUAGEM</div>
-              <h1>VOCÊ NÃO FOI CHAMADO PARA VIVER UMA FÉ DE VEZ EM QUANDO.</h1>
-              <div class="street-title">Uma geração que <span class="hi">permanece.</span></div>
-              <p class="quote">“Deus deseja muito mais do que visitas ocasionais. Ele deseja relacionamento, intimidade e uma vida que permaneça nEle.”</p>
-              <button type="button" class="btn" onclick="s.gate=s.onboarded?'app':'pick';save()">EU QUERO VIVER ESSA JORNADA.</button>
-            </div>
-          </section>`;
-        return;
-      }
-
-      if (s.gate === "pick") {
-        root.innerHTML = `
-          <main>
-            <div class="spray-tag">PRIMEIRO ACESSO</div>
-            <div class="card poster-inicio">
-              <h2>Como você se chama?</h2>
-              <input id="userNameInput" placeholder="Digite seu nome..." value="${esc(s.userName)}">
-            </div>
-            <div class="grid-2">
-              <div class="card poster-biblia">
-                <div class="spray-tag">365 DIAS</div>
-                <p class="muted">Construção diária com constância.</p>
-                <button type="button" class="btn ghost" onclick="choosePlan(365)">Escolher 365d</button>
-              </div>
-              <div class="card poster-missoes">
-                <div class="spray-tag">180 DIAS</div>
-                <p class="muted">Imersão acelerada na Palavra.</p>
-                <button type="button" class="btn" onclick="choosePlan(180)">Escolher 180d</button>
-              </div>
-              <div class="card poster-prayer" style="grid-column:1/-1">
-                <div class="spray-tag">90 DIAS · 3 MESES</div>
-                <p class="muted">Ritmo intenso (~13–14 capítulos/dia).</p>
-                <button type="button" class="btn" onclick="choosePlan(90)">Escolher 90d</button>
-              </div>
-            </div>
-          </main>`;
-        return;
-      }
-
-      const weekKey = getWeekKey();
-      const calendarDay = getCalendarDayNumber();
-      const dayCaps = sliceForDay(s.day, s.plan);
-      const doneInDay = dayCaps.filter(c => s.checkedCaps.includes(c)).length;
-      const allCapsChecked = doneInDay === dayCaps.length;
-      const dayPct = dayCaps.length ? Math.round((doneInDay / dayCaps.length) * 100) : 0;
-      const totalRead = getTotalBibleReadCount();
-      const totalPct = ((totalRead / TOTAL) * 100).toFixed(1);
-      const nextUpgrade = getNextUpgradePlan(s.plan);
-      const extraCaps = getExtraCapsForDay(s.day, s.plan);
-
-      const wordDone = !!s.readingDoneDays[s.day];
-      const prayerDone = !!s.prayerDoneDays[s.day];
-      const missionDone = !!s.missionDoneDays[s.day];
-      const fastDone = !!s.fastWeeks[weekKey];
-      const completedCount = [wordDone, prayerDone, missionDone, fastDone].filter(Boolean).length;
-
-      const pendingItems = [
-        !wordDone && { label: "Falta concluir sua leitura bíblica de hoje.", tab: "BÍBLIA", cta: "Ir para Bíblia" },
-        !prayerDone && { label: "Falta concluir sua oração de hoje.", tab: "CONSAGRAÇÃO", cta: "Ir para Oração" },
-        !missionDone && { label: "Sua missão diária ainda está esperando por você.", tab: "MISSÕES", cta: "Ir para Missão" },
-        !fastDone && { label: "Seu jejum semanal ainda está pendente nesta semana (seg–dom).", tab: "CONSAGRAÇÃO", cta: "Ir para Jejum" }
-      ].filter(Boolean);
-
-      const dailyWord = DAILY_WORDS[(calendarDay - 1) % DAILY_WORDS.length];
-      const mission = getMissionForDay(s.day, s.plan);
-      const accepted = !!s.missionAccepted[s.day];
-      const savedExp = (s.missionHistory.find(h => h.day === s.day) || {}).text || "";
-      const currentDir = PRAYER_DIRECTIONS[s.prayerStepIndex];
-      const perStepMin = Math.max(1, Math.round(s.prayerMinutes / PRAYER_DIRECTIONS.length));
-      const tabs = ["INÍCIO", "BÍBLIA", "MISSÕES", "PESSOAS", "CONSAGRAÇÃO"];
-
-      let view = "";
-      if (s.tab === "INÍCIO") {
-        view = `
-          <div class="card poster-inicio">
-            <div class="row" style="justify-content:space-between;align-items:flex-start;margin-top:0">
-              <div class="spray-tag">DIA ${String(s.day).padStart(3,"0")} · PLANO ${s.plan}</div>
-              <div class="inicio-actions">
-                <button type="button" class="btn ghost" style="padding:6px 12px" ${s.day >= s.plan ? "disabled" : ""} onclick="skipToNextDay()">Pular para o próximo dia →</button>
-                <button type="button" class="btn ghost" style="padding:6px 12px" ${s.day <= 1 ? "disabled" : ""} onclick="skipToPreviousDay()">← Voltar para o dia anterior</button>
-              </div>
-            </div>
-            <div class="street-title">Olá, <span class="hi">${esc(s.userName || "Jovem")}!</span></div>
-            <p class="muted">Uma geração que não apenas conhece Jesus. Uma geração que permanece.</p>
-            <div class="grid-2">
-              <div class="tile ${wordDone?"done":""}" onclick="s.tab='BÍBLIA';save()"><strong>Leitura Bíblica</strong><span>${wordDone?"CONCLUÍDA ✓":"PENDENTE"}</span></div>
-              <div class="tile ${prayerDone?"done":""}" onclick="s.tab='CONSAGRAÇÃO';save()"><strong>Oração Diária</strong><span>${prayerDone?"CONCLUÍDA ✓":"PENDENTE"}</span></div>
-              <div class="tile ${missionDone?"done":""}" onclick="s.tab='MISSÕES';save()"><strong>Missão Diária</strong><span>${missionDone?"CONCLUÍDA ✓":"PENDENTE"}</span></div>
-              <div class="tile ${fastDone?"done":""}" onclick="s.tab='CONSAGRAÇÃO';save()"><strong>Jejum Semanal</strong><span>${fastDone?"CONCLUÍDO ✓":"PENDENTE"}</span></div>
-            </div>
-            <div class="torn-quote">
-              <div class="kicker">Frase do dia · Dia ${String(calendarDay).padStart(3,"0")}</div>
-              <blockquote>“${dailyWord.text}”</blockquote>
-              <cite>${dailyWord.ref}</cite>
-            </div>
-            <div class="notice">
-              <div style="display:flex;justify-content:space-between;font-size:12px"><strong>SUA CONSTÂNCIA</strong><span>${completedCount}/4 · Bíblia ${totalPct}% (${totalRead}/${TOTAL})</span></div>
-              <div class="bar"><i style="width:${(completedCount/4)*100}%"></i></div>
-              <div class="row" style="justify-content:space-between;margin-top:6px">
-                <span class="muted">${s.points} pts${s.bonusCaps.length ? ` · +${s.bonusCaps.length} extras` : ""}</span>
-                <button type="button" class="btn ghost" style="padding:6px 12px" onclick="s.showConstancy=!s.showConstancy;save()">${s.showConstancy?"Fechar":"Detalhes"}</button>
-              </div>
-              ${s.showConstancy ? `<p class="muted" style="margin:8px 0 0">Dias lidos: ${s.readDays} · Orações: ${s.prayerLogs} · Missões: ${s.missionsDone} · Ciclos de jejum: ${s.fastLogs}</p>` : ""}
-            </div>
-            ${renderDiscipleshipReminder(true)}
-            ${completedCount === 4
-              ? `<div class="complete-banner"><strong>VOCÊ CONCLUIU SUA JORNADA DE HOJE!</strong></div>`
-              : pendingItems.map(item => `<div class="alert-row"><span>${item.label}</span><button type="button" class="btn ghost" style="padding:6px 11px;white-space:nowrap" onclick="s.tab='${item.tab}';save()">${item.cta}</button></div>`).join("")}
-          </div>`;
-      } else if (s.tab === "BÍBLIA") {
-        view = `
-          <div class="card poster-biblia">
-            <div class="spray-tag">DIA ${String(s.day).padStart(3,"0")} — PLANO ${s.plan}</div>
-            <div class="street-title">Sua Leitura <span class="hi">de Hoje</span></div>
-            <p class="muted">${doneInDay} de ${dayCaps.length} capítulos · ${dayPct}% do dia · ${totalPct}% da Bíblia (${totalRead}/${TOTAL})</p>
-            <div class="bar"><i style="width:${dayPct}%"></i></div>
-            <div style="font-size:${s.font}px">
-              ${dayCaps.map(ref => `
-                <label class="cap-item">
-                  <input type="checkbox" ${s.checkedCaps.includes(ref)?"checked":""} onchange="toggleChapter('${esc(ref).replace(/'/g,"&#39;")}')">
-                  <span>${esc(ref)}</span>
-                </label>`).join("")}
-            </div>
-            <div class="row">
-              <button type="button" class="btn ${wordDone?"ok":""}" ${(!allCapsChecked || wordDone)?"disabled":""} onclick="confirmReading()">${wordDone?"CONCLUÍDO ✓":"CONCLUIR LEITURA"}</button>
-              ${nextUpgrade ? `<button type="button" class="btn ghost" onclick="s.showUpgradePanel=!s.showUpgradePanel;save()">Upgrade ${nextUpgrade}d</button>` : ""}
-              <button type="button" class="btn ghost" onclick="s.day=Math.max(1,s.day-1);showPostReadUpgrade=false;save()">← Anterior</button>
-              <button type="button" class="btn ghost" onclick="s.day=Math.min(s.plan,s.day+1);showPostReadUpgrade=false;save()">Próximo →</button>
-              <button type="button" class="btn ghost" onclick="s.font=Math.max(14,s.font-1);save()">A-</button>
-              <button type="button" class="btn ghost" onclick="s.font=Math.min(22,s.font+1);save()">A+</button>
-              <button type="button" class="btn ghost" onclick="s.light=!s.light;save()">${s.light?"Escuro":"Claro"}</button>
-            </div>
-            ${(showPostReadUpgrade || s.showUpgradePanel) && nextUpgrade ? `
-              <div class="upgrade-box">
-                <div class="spray-tag">UPGRADE DE RITMO</div>
-                <p class="muted" style="margin:6px 0 10px">${showPostReadUpgrade ? `Avançamos para o Dia ${s.day}. ` : ""}Suba de <strong>${s.plan}d</strong> para <strong>${nextUpgrade}d</strong> e anote capítulos extras.</p>
-                <div class="row" style="margin-top:0">
-                  <button type="button" class="btn" onclick="upgradePlan(${nextUpgrade})">Upgrade para ${nextUpgrade} dias</button>
-                  ${s.plan === 365 ? `<button type="button" class="btn ghost" onclick="upgradePlan(90)">Ir para 90 dias</button>` : ""}
-                </div>
-              </div>` : ""}
-            ${s.bonusCaps.length || extraCaps.length ? `
-              <div class="guide-box">
-                <div class="spray-tag">LEITURA EXTRA (${s.bonusCaps.length})</div>
-                ${(extraCaps.length ? extraCaps : s.bonusCaps.slice(-6)).map(ref => {
-                  const kRef = esc(ref).replace(/'/g,"&#39;");
-                  return `<label class="cap-item"><input type="checkbox" ${s.bonusCaps.includes(ref)?"checked":""} onchange="toggleBonusChapter('${kRef}')"><span>${esc(ref)}</span></label>
-                  <input style="margin-top:6px" placeholder="Anotação sobre ${esc(ref)}..." value="${esc(s.bonusNotes[ref] || "")}" onchange="saveBonusNote('${kRef}', this.value)">`;
-                }).join("")}
-              </div>` : ""}
-          </div>`;
-      } else if (s.tab === "MISSÕES") {
-        view = `
-          <div class="card poster-missoes">
-            <div class="spray-tag">DIA ${String(s.day).padStart(3,"0")} · ${mission.where}</div>
-            <div class="street-title">Missão <span class="hi">do Dia</span></div>
-            <h3>${mission.title}</h3>
-            <div class="torn-quote">
-              <div class="kicker">Prática</div>
-              <blockquote>“${mission.task}”</blockquote>
-              <cite>${mission.ref}</cite>
-            </div>
-            <p class="muted"><strong>Por que importa:</strong> ${mission.why}</p>
-            <div class="row">
-              <button type="button" class="btn ghost" onclick="s.missionAccepted[s.day]=true;save()">${accepted?"Compromisso assumido ✓":"EU VOU FAZER ISSO HOJE!"}</button>
-              <button type="button" class="btn ${missionDone?"ok":""}" ${missionDone?"disabled":""} onclick="confirmMissionPrompt=true;render()">${missionDone?"CONCLUÍDO ✓":"CONCLUIR MISSÃO"}</button>
-            </div>
-            ${confirmMissionPrompt && !missionDone ? `<div class="confirm-box"><strong>Confirmar missão?</strong><div class="row"><button type="button" class="btn" onclick="applyMissionConfirm()">Confirmar</button><button type="button" class="btn ghost" onclick="confirmMissionPrompt=false;render()">Cancelar</button></div></div>` : ""}
-            <label class="field-label" for="expInput">Como foi viver essa missão? (opcional)</label>
-            <textarea id="expInput" rows="2" onchange="saveMissionExp(s.day, mission, this.value)">${esc(savedExp)}</textarea>
-            ${s.missionHistory.map(h => `<div class="hist-item"><strong>Dia ${h.day} · ${esc(h.where)}</strong> — ${esc(h.title)}${h.text?`<div class="muted">“${esc(h.text)}”</div>`:""}</div>`).join("")}
-          </div>`;
-      } else if (s.tab === "PESSOAS") {
-        view = `
-          <div class="card poster-pessoas">
-            <div class="spray-tag">MURAL DE COMPROMISSO</div>
-            <div class="street-title"><span class="hi">Discipulado</span></div>
-            ${renderDiscipleshipReminder(false)}
-            <label class="field-label" for="pName">1. Qual é o nome da pessoa?</label>
-            <input id="pName" placeholder="Nome da pessoa">
-            <label class="field-label" for="pCat">2. O que ela é?</label>
-            <select id="pCat">${CATEGORIES.map(c=>`<option>${c}</option>`).join("")}</select>
-            <label class="field-label" for="pApproach">3. Como você pretende fazer isso?</label>
-            <select id="pApproach">${APPROACH_METHODS.map(m=>`<option>${m}</option>`).join("")}</select>
-            <label class="field-label" for="pFreq">4. Qual é a frequência que vai fazer isso?</label>
-            <select id="pFreq">${FREQUENCIES.map(f=>`<option>${f}</option>`).join("")}</select>
-            <div class="row"><button type="button" class="btn" onclick="addPerson()">Adicionar pessoa</button></div>
-            ${s.people.map((p,i)=>`
-              <div class="card poster-pessoas" style="margin-top:12px">
-                <div class="row" style="justify-content:space-between;margin-top:0">
-                  <div><strong>${esc(p.name)}</strong> <span class="spray-tag" style="font-size:10px;padding:2px 8px">${esc(p.category)}</span></div>
-                  <button type="button" class="btn ghost" style="padding:6px 10px" onclick="removePerson(${i})">Remover</button>
-                </div>
-                <label class="field-label">2. O que ela é?</label>
-                <select onchange="s.people[${i}].category=this.value;save()">${CATEGORIES.map(c=>`<option ${p.category===c?"selected":""}>${c}</option>`).join("")}</select>
-                <label class="field-label">3. Como você pretende fazer isso?</label>
-                <select onchange="s.people[${i}].approach=this.value;save()">${APPROACH_METHODS.map(m=>`<option ${p.approach===m?"selected":""}>${m}</option>`).join("")}</select>
-                <label class="field-label">4. Qual é a frequência que vai fazer isso?</label>
-                <select onchange="s.people[${i}].frequency=this.value;save()">${FREQUENCIES.map(f=>`<option ${p.frequency===f?"selected":""}>${f}</option>`).join("")}</select>
-              </div>`).join("")}
-          </div>`;
-      } else {
-        view = `
-          <div class="card poster-prayer">
-            <div class="spray-tag">CONSAGRAÇÃO · 7 DIREÇÕES</div>
-            <div class="street-title">Meu Momento <span class="hi">com Deus</span></div>
-            <p class="muted">Reserve um tempo com Deus hoje. Mín. 10 min.</p>
-
-            <div class="timer-top-box">
-              <div class="timer-head">
-                <div class="timer-readout" id="prayerClock">${formatClock(timerRemaining)}</div>
-                <label class="auto-toggle">
-                  <input type="checkbox" ${s.prayerAutoAdvance?"checked":""} onchange="toggleAutoAdvance(this.checked)">
-                  <span>Auto-avançar (~${perStepMin} min/etapa)</span>
-                </label>
-              </div>
-              <div class="row">
-                <button type="button" class="btn" onclick="togglePrayerTimer()">${timerInterval?"Pausar cronômetro":"Iniciar cronômetro"}</button>
-                <button type="button" class="btn ghost" onclick="resetPrayerTimer()">Reiniciar</button>
-                <button type="button" class="btn ghost" onclick="setPrayerMinutes(30)">30 min</button>
-                <button type="button" class="btn ghost" onclick="setPrayerMinutes(60)">1 hora</button>
-                <input type="number" min="10" max="240" step="5" style="max-width:110px" value="${s.prayerMinutes}" onchange="setPrayerMinutes(this.value)">
-              </div>
-            </div>
-
-            <div class="guide-box">
-              <div class="spray-tag" id="dirBadge">DIREÇÃO ${s.prayerStepIndex+1} DE ${PRAYER_DIRECTIONS.length}</div>
-              <h3 id="dirTitle">${currentDir.title}</h3>
-              <span class="verse-ref" id="dirRef">${currentDir.ref}</span>
-              <p class="muted" id="dirGuide" style="margin-top:8px">${currentDir.guide}</p>
-              <div class="row">
-                <button type="button" class="btn ghost" onclick="prevPrayerStep()">← Anterior</button>
-                <button type="button" class="btn" onclick="nextPrayerStep()">Pular / Próxima direção →</button>
-              </div>
-              <ul class="step-list">
-                ${PRAYER_DIRECTIONS.map((d,idx)=>`<li class="step-row ${idx===s.prayerStepIndex?"active":""}" onclick="setPrayerStep(${idx},true)"><span class="step-num">${idx+1}</span><span>${d.title} <small class="muted">(${d.ref})</small></span></li>`).join("")}
-              </ul>
-            </div>
-
-            <textarea rows="3" style="margin-top:10px" placeholder="Reflexão e pedidos pessoais..." onchange="s.prayerNote=this.value;save()">${esc(s.prayerNote)}</textarea>
-            <div class="row"><button type="button" class="btn ${prayerDone?"ok":""}" ${prayerDone?"disabled":""} onclick="confirmPrayer()">${prayerDone?"CONCLUÍDO ✓":"CONCLUIR ORAÇÃO"}</button></div>
-          </div>
-          <div class="card poster-missoes">
-            <div class="spray-tag">JEJUM SEMANAL · ${weekKey}</div>
-            <h2>Consagração da Semana (seg–dom)</h2>
-            <select onchange="s.fastOption=this.value;save()">${["Redes sociais","Jogos","Entretenimento","Outras distrações","Jejum alimentar"].map(f=>`<option ${s.fastOption===f?"selected":""}>${f}</option>`).join("")}</select>
-            <textarea rows="2" style="margin-top:10px" placeholder="Como foi sua consagração..." onchange="s.fastNote=this.value;save()">${esc(s.fastNote)}</textarea>
-            <div class="row"><button type="button" class="btn ${fastDone?"ok":""}" ${fastDone?"disabled":""} onclick="confirmFast()">${fastDone?"CONCLUÍDO ✓":"CONCLUIR JEJUM"}</button></div>
-            <div class="notice"><strong>Aviso para menores de 18 anos:</strong> Converse com seus pais ou responsáveis antes de fazer jejum alimentar.</div>
-          </div>`;
-      }
-
-      const peopleBadge = s.people.length ? `<span class="msg-badge">${s.people.length}</span>` : "";
-      root.innerHTML = `
-        <header>
-          <div class="brand-lockup">
-            <div class="brand-365">365<small>PROJETO</small></div>
-            <div class="sub">${s.userName ? `${esc(s.userName)} · ` : ""}Uma geração que permanece</div>
-          </div>
-          <button type="button" class="btn ghost" style="padding:6px 12px" onclick="s.gate='pick';save()">${s.plan}d</button>
-        </header>
-        <main>${view}</main>
-        <nav>${tabs.map(t=>`<button type="button" class="${s.tab===t?"active":""}" onclick="s.tab='${t}';save()">${t}${t==="PESSOAS"?peopleBadge:""}</button>`).join("")}</nav>`;
-    }
-    render();
-  </script>
-</body>
-</html>
+      approach: APPROACH_METHODS.includes(p.approach || p.care) ? (p.approach || p.care) : "Tomando
