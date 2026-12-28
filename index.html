@@ -1,410 +1,229 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#05070c" />
-  <title>PROJETO 365 — Uma Geração que Permanece</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <title>Missões Diárias</title>
   <style>
     :root {
-      --black: #05070c;
-      --paper: #0c1018;
-      --surface: #111722;
-      --ink: #f8fafc;
-      --offwhite: #d8dee9;
-      --muted: #8b95a5;
-      --electric: #0284c7;
-      --cyan: #22b8ff;
-      --line: rgba(248, 250, 252, 0.16);
-      --line-blue: rgba(34, 184, 255, 0.45);
-      --font-street: "Permanent Marker", cursive, sans-serif;
-      --font-cond: "Oswald", sans-serif;
-      --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --border: #334155;
     }
     * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; }
     body {
-      font-family: var(--font-body);
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 80% 10%, rgba(2, 132, 199, 0.24), transparent 42%),
-        repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0 1px, transparent 1px 3px),
-        linear-gradient(180deg, #0b1019 0%, var(--black) 65%);
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px;
     }
-    body.light-mode {
-      --black: #eef2f6;
-      --paper: #ffffff;
-      --surface: #e6ecf2;
-      --ink: #070d16;
-      --offwhite: #1e293b;
-      --muted: #475569;
-      --line: rgba(7, 13, 22, 0.16);
-    }
-    .hero-gate {
-      min-height: 100vh; display: flex; align-items: flex-end; padding: 34px 20px 48px;
-      position: relative; overflow: hidden;
-      background: linear-gradient(180deg, rgba(5,7,12,0.34) 0%, rgba(5,7,12,0.97) 74%),
-        url("assets/jesus-oracao-street.jpg") center 18% / cover no-repeat,
-        radial-gradient(circle at 70% 20%, rgba(2,132,199,0.45), var(--black) 68%);
-    }
-    .gate-box { max-width: 700px; width: 100%; margin: 0 auto; position: relative; z-index: 2; }
-    header {
-      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px);
-      background: rgba(5, 7, 12, 0.93); border-bottom: 1px solid var(--line);
-      padding: 11px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .brand-lockup { display: flex; align-items: center; gap: 10px; }
-    .brand-365 {
-      font-family: var(--font-street); font-size: 21px; line-height: 0.92; color: var(--ink);
-      transform: rotate(-2.5deg); text-shadow: 0 3px 0 var(--electric);
-    }
-    .brand-365 small { display: block; font-family: var(--font-cond); font-size: 9px; letter-spacing: 0.18em; color: var(--cyan); }
-    header .sub { font-size: 11px; color: var(--muted); max-width: 340px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    main { max-width: 740px; margin: 0 auto; padding: 16px 14px 108px; }
+    .wrap { max-width: 720px; margin: 0 auto; }
     .card {
-      position: relative; overflow: hidden;
-      background: linear-gradient(175deg, rgba(17, 23, 34, 0.95), rgba(5, 7, 12, 0.99));
-      border: 1px solid var(--line); border-left: 4px solid var(--electric);
-      border-radius: 20px; padding: 22px 18px; margin-bottom: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
     }
-    .card::before {
-      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.12;
-      background: radial-gradient(circle at 88% 12%, var(--cyan), transparent 36%),
-        repeating-linear-gradient(-35deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 9px);
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .card > * { position: relative; z-index: 1; }
-    .poster-inicio { border-left-color: var(--cyan); background: linear-gradient(180deg, rgba(5,7,12,0.58) 0%, rgba(5,7,12,0.97) 84%), url("assets/jesus-oracao-street.jpg") center 14% / cover no-repeat, linear-gradient(170deg, rgba(17, 23, 34, 0.96), rgba(5, 7, 12, 0.99)); }
-    .poster-biblia { border-left-color: var(--cyan); background: linear-gradient(180deg, rgba(5,7,12,0.78) 0%, rgba(5,7,12,0.98) 88%), url("assets/jesus-discipulos-gravura.jpg") center 10% / cover no-repeat; }
-    .poster-missoes { border-left-color: #38bdf8; background: linear-gradient(180deg, rgba(5,7,12,0.74) 0%, rgba(5,7,12,0.98) 90%), repeating-linear-gradient(90deg, rgba(34,184,255,0.05) 0 2px, transparent 2px 26px); }
-    .poster-pessoas { border-left-color: var(--cyan); background: linear-gradient(180deg, rgba(5,7,12,0.78) 0%, rgba(5,7,12,0.98) 90%), url("assets/jesus-discipulos-gravura.jpg") center 28% / cover no-repeat; }
-    .poster-prayer { border-left-color: var(--cyan); background: linear-gradient(180deg, rgba(5,7,12,0.58) 0%, rgba(5,7,12,0.97) 86%), url("assets/jesus-oracao-street.jpg") center 16% / cover no-repeat; }
-    .spray-tag {
-      display: inline-block; font-family: var(--font-cond); font-weight: 700; font-size: 12px;
-      letter-spacing: 0.14em; text-transform: uppercase; color: #fff;
-      background: linear-gradient(95deg, var(--electric), var(--cyan));
-      padding: 5px 12px; border-radius: 3px 12px 4px 10px; transform: skewX(-8deg) rotate(-1deg); margin-bottom: 10px;
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--accent);
+      text-transform: uppercase;
     }
-    .street-title { font-family: var(--font-street); font-size: clamp(28px, 7vw, 44px); line-height: 1.04; margin: 4px 0 10px; color: var(--ink); transform: rotate(-1.2deg); }
-    .street-title .hi { color: var(--cyan); }
-    h1 { font-family: var(--font-cond); font-size: clamp(32px, 6.5vw, 52px); line-height: 1.02; text-transform: uppercase; margin: 0 0 10px; }
-    h2 { font-family: var(--font-cond); font-size: clamp(21px, 4.5vw, 27px); letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 6px; }
-    h3 { font-family: var(--font-cond); font-size: 18px; letter-spacing: 0.03em; text-transform: uppercase; margin: 0 0 6px; }
-    p { margin: 0 0 10px; font-size: 14px; line-height: 1.62; color: var(--offwhite); }
-    .muted { color: var(--muted); }
-    .quote { border-left: 3px solid var(--cyan); padding-left: 13px; color: var(--ink); font-size: 14px; }
-    .verse-ref { display: inline-block; margin-top: 6px; font-family: var(--font-cond); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cyan); border-bottom: 1px dashed var(--line-blue); padding-bottom: 2px; }
-    .torn-quote { background: #e9edf2; color: #070d16; border-radius: 14px 4px 16px 6px; padding: 15px 16px; margin: 14px 0; transform: rotate(-0.7deg); box-shadow: 0 8px 20px rgba(0,0,0,0.35); }
-    .torn-quote .kicker { font-family: var(--font-cond); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #0369a1; text-transform: uppercase; }
-    .torn-quote blockquote { margin: 4px 0; font-family: var(--font-street); font-size: 16px; line-height: 1.22; color: #070d16; }
-    .torn-quote cite { font-style: normal; font-family: var(--font-cond); font-size: 12px; font-weight: 700; color: #334155; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin: 12px 0; }
-    @media (max-width: 420px) { .grid-2 { grid-template-columns: 1fr; } }
-    .tile { background: rgba(5, 7, 12, 0.86); border: 1px solid var(--line); border-radius: 16px; padding: 15px 12px; text-align: center; cursor: pointer; }
-    .tile.done { border-color: var(--line-blue); background: rgba(2, 132, 199, 0.16); }
-    .tile strong { display: block; font-family: var(--font-cond); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
-    .tile span { display: block; font-size: 11px; font-weight: 700; color: var(--cyan); margin-top: 4px; }
-    .bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; margin: 8px 0; }
-    .bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--electric), var(--cyan)); transition: width 0.25s ease; }
-    button, input, select, textarea { font: inherit; touch-action: manipulation; }
-    .btn { background: linear-gradient(90deg, var(--electric), var(--cyan)); color: #05070c; border: 0; border-radius: 999px; padding: 11px 18px; font-family: var(--font-cond); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn.ghost { background: rgba(255,255,255,0.06); color: var(--ink); border: 1px solid var(--line); }
-    .btn.ok { background: rgba(34, 184, 255, 0.18); color: var(--cyan); border: 1px solid var(--cyan); }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
-    .inicio-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-    input, select, textarea { width: 100%; background: rgba(5, 7, 12, 0.84); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 11px 13px; }
-    .field-label { display: block; font-size: 12px; font-weight: 700; color: var(--cyan); margin-top: 12px; margin-bottom: 5px; }
-    .cap-item { display: flex; align-items: center; gap: 12px; padding: 13px 15px; border-radius: 15px; border: 1px solid var(--line); background: rgba(5, 7, 12, 0.82); margin-top: 9px; cursor: pointer; }
-    .cap-item input { width: 20px; height: 20px; accent-color: var(--cyan); margin: 0; }
-    .notice, .upgrade-box, .confirm-box, .complete-banner, .reminder-card { border-radius: 16px; padding: 14px 15px; margin-top: 12px; font-size: 13px; border: 1px solid var(--line-blue); background: rgba(2, 132, 199, 0.12); }
-    .alert-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 13px; border: 1px solid var(--line); background: rgba(5, 7, 12, 0.78); margin-top: 8px; font-size: 13px; }
-    .reminder-item { padding: 8px 10px; border-radius: 10px; background: rgba(5,7,12,0.72); border: 1px solid var(--line); margin-top: 7px; font-size: 13px; }
-    .hist-item { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(5,7,12,0.68); margin-top: 8px; font-size: 13px; }
-    .timer-top-box { border: 1px solid var(--line-blue); border-radius: 18px; padding: 16px; background: rgba(5, 7, 12, 0.88); margin-top: 10px; }
-    .timer-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .timer-readout { font-family: var(--font-cond); font-size: 44px; font-weight: 700; letter-spacing: 0.08em; color: var(--cyan); line-height: 1; }
-    .auto-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line-blue); background: rgba(2, 132, 199, 0.16); font-size: 12px; font-weight: 700; color: var(--ink); cursor: pointer; }
-    .auto-toggle input { width: auto; margin: 0; accent-color: var(--cyan); }
-    .guide-box { border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: rgba(5, 7, 12, 0.86); margin-top: 12px; }
-    .step-list { list-style: none; padding: 0; margin: 10px 0 0; }
-    .step-row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); margin-bottom: 6px; font-size: 13px; color: var(--offwhite); cursor: pointer; }
-    .step-row.active { border-color: var(--cyan); color: var(--ink); background: rgba(2, 132, 199, 0.24); font-weight: 700; }
-    .step-num { width: 22px; height: 22px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; border: 1px solid var(--line); }
-    .msg-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--cyan); color: #05070c; font-size: 10px; font-weight: 900; margin-left: 4px; }
-    nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; backdrop-filter: blur(14px); background: rgba(5, 7, 12, 0.96); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding-bottom: env(safe-area-inset-bottom); }
-    nav button { background: none; border: 0; color: var(--muted); padding: 12px 3px; font-family: var(--font-cond); font-size: 11px; letter-spacing: 0.06em; font-weight: 700; cursor: pointer; }
-    nav button.active { color: var(--cyan); box-shadow: inset 0 3px 0 var(--cyan); }
+    h1 { margin: 8px 0; font-size: 22px; }
+    p { margin: 6px 0; color: var(--muted); line-height: 1.5; }
+    .task { color: var(--text); font-weight: 500; }
+    textarea {
+      width: 100%;
+      min-height: 84px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      resize: vertical;
+    }
+    .actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #082f49; }
+    .btn-ok { background: var(--ok); color: #052e16; }
+    .btn-ghost { background: #334155; color: var(--text); }
+    .history-item {
+      border-top: 1px solid var(--border);
+      padding: 10px 0;
+      font-size: 14px;
+    }
+    .history-item:first-child { border-top: 0; }
   </style>
 </head>
 <body>
-  <div id="app"></div>
+  <main class="wrap">
+    <section class="card">
+      <div class="top">
+        <span class="badge" id="mission-where"></span>
+        <span id="mission-day-label"></span>
+      </div>
+      <h1 id="mission-title"></h1>
+      <p class="task" id="mission-task"></p>
+      <p id="mission-why"></p>
+      <p id="mission-ref"></p>
+
+      <textarea id="mission-note" placeholder="Relato opcional do dia..."></textarea>
+
+      <div class="actions">
+        <button class="btn-primary" id="btn-accept" type="button">Aceitar missão</button>
+        <button class="btn-ok" id="btn-done" type="button">Marcar como concluída</button>
+        <button class="btn-ghost" id="btn-prev" type="button">Dia anterior</button>
+        <button class="btn-ghost" id="btn-next" type="button">Próximo dia</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px;font-size:16px;">Histórico de missões</h2>
+      <div id="mission-history"></div>
+    </section>
+  </main>
+
   <script>
-    const KEY = "projeto_365_geracao_v5";
-    const LEGACY_KEYS = ["projeto_365_geracao_v4", "projeto_365_geracao_v3"];
-    const TOTAL = 1189;
-    const VALID_PLANS = [90, 180, 365];
-    const BOOKS = [
-      ["Gênesis",50],["Êxodo",40],["Levítico",27],["Números",36],["Deuteronômio",34],["Josué",24],["Juízes",21],["Rute",4],["1 Samuel",31],["2 Samuel",24],["1 Reis",22],["2 Reis",25],["1 Crônicas",29],["2 Crônicas",36],["Esdras",10],["Neemias",13],["Ester",10],["Jó",42],["Salmos",150],["Provérbios",31],["Eclesiastes",12],["Cantares",8],["Isaías",66],["Jeremias",52],["Lamentações",5],["Ezequiel",48],["Daniel",12],["Oséias",14],["Joel",3],["Amós",9],["Obadias",1],["Jonas",4],["Miquéias",7],["Naum",3],["Habacuque",3],["Sofonias",3],["Ageu",2],["Zacarias",14],["Malaquias",4],["Mateus",28],["Marcos",16],["Lucas",24],["João",21],["Atos",28],["Romanos",16],["1 Coríntios",16],["2 Coríntios",13],["Gálatas",6],["Efésios",6],["Filipenses",4],["Colossenses",4],["1 Tessalonicenses",5],["2 Tessalonicenses",3],["1 Timóteo",6],["2 Timóteo",4],["Tito",3],["Filemom",1],["Hebreus",13],["Tiago",5],["1 Pedro",5],["2 Pedro",3],["1 João",5],["2 João",1],["3 João",1],["Judas",1],["Apocalipse",22]
-    ];
-    const CAPS = [];
-    BOOKS.forEach(([b,n]) => { for(let i=1;i<=n;i++) CAPS.push(`${b} ${i}`); });
-
-    const DAILY_WORDS = [
-      { text: "Porque para Deus nada é impossível.", ref: "Lucas 1:37" },
-      { text: "Permaneçam em mim, e eu permanecerei em vocês.", ref: "João 15:4" },
-      { text: "Lâmpada para os meus pés é a tua palavra e luz, para o meu caminho.", ref: "Salmos 119:105" },
-      { text: "Esforce-se e tenha bom ânimo; não se assuste, nem se apavore.", ref: "Josué 1:9" },
-      { text: "Busquem, pois, em primeiro lugar o Reino de Deus e a sua justiça.", ref: "Mateus 6:33" },
-      { text: "Aquele que começou boa obra em vocês vai completá-la.", ref: "Filipenses 1:6" },
-      { text: "Lancem sobre ele toda a sua ansiedade, porque ele tem cuidado de vocês.", ref: "1 Pedro 5:7" }
-    ];
-
     const MISSIONS = [
-      { where:"FAMÍLIA", title:"ASSUMA UM ERRO SEM CULPAR NINGUÉM.", task:"Se errar em casa hoje — quebrar algo, esquecer um recado ou falar atravessado — admita na hora sem colocar a culpa em irmão, pai ou mãe.", why:"Jesus assumiu a verdade sem rodeios; maturidade no lar começa quando você não terceiriza a própria falha.", ref:"Provérbios 28:13" },
-      { where:"ESCOLA", title:"SENTAR COM QUEM FICOU DE FORA.", task:"Na sala, no intervalo ou na fila, convide para perto alguém que costuma ficar isolado e trate essa pessoa com atenção real.", why:"Jesus quebrava barreiras sociais para incluir quem era ignorado pelo grupo.", ref:"Romanos 15:7" },
-      { where:"TRABALHO", title:"ENTREGUE O COMBINADO ANTES DO PRAZO.", task:"Conclua uma tarefa, atividade ou encomenda com antecedência e revisada, sem esperar cobrança do chefe, cliente ou orientador.", why:"Servir com excelência mostra que a fé afeta o comprometimento profissional, não só o discurso.", ref:"Colossenses 3:23" },
-      { where:"RUA E SOCIEDADE", title:"CEDER ESPAÇO NO TRÂNSITO OU NA FILA.", task:"Dê passagem a alguém com pressa, segure a porta para quem vem atrás ou deixe alguém com poucos itens passar na sua frente.", why:"O amor cristão se percebe na forma como você trata desconhecidos quando não ganha nada em troca.", ref:"Lucas 10:33-35" },
-      { where:"AMIZADES", title:"ESCUTAR SEM OLHAR PARA A TELA.", task:"Quando um amigo vier desabafar ou contar algo importante, guarde o celular no bolso e mantenha contato visual até ele terminar.", why:"Ouvir de verdade é uma forma concreta de amar e valorizar quem caminha com você.", ref:"Tiago 1:19" },
-      { where:"CARÁTER PESSOAL", title:"SEGURAR A LÍNGUA DIANTE DE UM INSULTO.", task:"Se receber uma provocação ou ironia hoje, respire e responda com firmeza calma em vez de devolver no mesmo tom.", why:"Domínio próprio protege o seu testemunho e impede que a raiva do outro dite quem você é.", ref:"Efésios 4:29" },
-      { where:"AMOR AO PRÓXIMO", title:"FACILITAR O DIA DE ALGUÉM NO OCULTO.", task:"Resolva um incômodo prático para alguém — como recarregar uma garrafa, separar material ou levar algo pesado — sem contar a ninguém.", why:"Jesus ensinou a praticar o bem sem transformar o próximo em platéia para a própria vaidade.", ref:"Mateus 6:3-4" },
-      { where:"FAMÍLIA", title:"OUVIR SEUS PAIS ATÉ O FIM SEM CORTAR.", task:"Durante uma conversa com seus pais ou responsáveis, espere concluírem o raciocínio antes de justificar seu ponto de vista.", why:"Honrar em casa inclui dar espaço para a experiência e a voz de quem cuida de você.", ref:"Efésios 6:2" },
-      { where:"ESCOLA", title:"RECUSAR COLA OU ATALHO DESONESTO.", task:"Faça sua prova, trabalho ou atividade por conta própria, mesmo que outros estejam compartilhando respostas fáceis.", why:"Integridade quando ninguém fiscaliza constrói consciência limpa e caráter inegociável.", ref:"Lucas 16:10" },
-      { where:"TRABALHO", title:"DEFENDER UM COLEGA AUSENTE.", task:"Se comentarem mal de alguém da equipe que não está presente, aponte um fato justo ou mude o rumo da conversa com respeito.", why:"Lealdade verdadeira protege a reputação do próximo mesmo quando ele não pode se defender.", ref:"Filipenses 2:3-4" },
-      { where:"RUA E SOCIEDADE", title:"RECOLHER O LIXO QUE NÃO É SEU.", task:"Pegue uma embalagem, copo ou papel jogado no chão da calçada, praça ou ponto de ônibus e descarte corretamente.", why:"Cuidar do espaço comum expressa cidadania e respeito por todas as pessoas que passam por ali.", ref:"Gênesis 2:15" },
-      { where:"AMIZADES", title:"PEDIR DESCULPAS POR UMA PIADA PESADA.", task:"Se soltou um comentário sarcástico ou constrangedor nos últimos dias, procure a pessoa e peça perdão de forma direta.", why:"Humildade para reparar feridas vale mais do que tentar manter o clima leve à custa de alguém.", ref:"Mateus 5:23-24" },
-      { where:"CARÁTER PESSOAL", title:"CUMPRIR O QUE PROMETEU SEM DESCONTOS.", task:"Execute um acordo assumido mesmo que a preguiça ou o cansaço tenham aparecido na hora de cumprir.", why:"A palavra de quem segue Jesus precisa ter peso real, não promessas feitas da boca para fora.", ref:"Mateus 5:37" },
-      { where:"AMOR AO PRÓXIMO", title:"PARTILHAR LANCHE OU RECURSO ESCASSO.", task:"Divida parte do seu lanche, água ou material com alguém que esqueceu o seu hoje, sem fazer cara de sacrifício.", why:"Generosidade de verdade aparece quando você reparte o que também faz falta para você.", ref:"Lucas 3:11" },
-      { where:"FAMÍLIA", title:"CONVERSAR COM CALMA SOBRE UMA REGRA.", task:"Em vez de emburrar ou bater porta por causa de um limite da casa, pergunte o motivo da regra com educação.", why:"Submissão madura busca entendimento e constrói pontes, em vez de alimentar guerra fria.", ref:"Provérbios 15:1" },
-      { where:"ESCOLA", title:"CORRIGIR UM ERRO DE GRUPINHO COM JUSTIÇA.", task:"Se seu grupo errou ou deixou de fazer a parte dele, assuma a falha perante o professor em vez de jogar o peso num colega.", why:"Liderança cristã assume responsabilidade compartilhada e não sacrifica os mais fracos.", ref:"Gálatas 6:2" },
-      { where:"TRABALHO", title:"DOCUMENTAR O QUE FOI FEITO.", task:"Deixe anotações claras, status atualizado ou instruções escritas para que o próximo turno não perca tempo adivinhando.", why:"Clareza e organização são formas práticas de amar quem vai continuar o trabalho.", ref:"1 Coríntios 14:40" },
-      { where:"RUA E SOCIEDADE", title:"AJUDAR COM CARGA NO EMBARQUE.", task:"Ofereça ajuda para subir carrinho, bicicleta ou mala em escadas, ônibus, metrô ou calçadas irregulares.", why:"Jesus enxergava o cansaço físico das multidões e agia com compaixão imediata.", ref:"Marcos 6:34" },
-      { where:"AMIZADES", title:"MANDAR MENSAGEM PARA QUEM SE AFASTOU.", task:"Escreva para um amigo que anda quieto ou distante perguntando como ele está, sem cobrar presença imediata.", why:"Amizade que imita Cristo procura quem está isolado em vez de esperar ser procurada.", ref:"João 15:12" },
-      { where:"CARÁTER PESSOAL", title:"DESLIGAR O RUÍDO ANTES DE JULGAR.", task:"Antes de formar opinião dura sobre alguém hoje, pergunte a si mesmo qual detalhe da história você ainda não conhece.", why:"Juízo apressado produz injustiça; mansidão exige freio na própria certeza.", ref:"João 7:24" },
-      { where:"AMOR AO PRÓXIMO", title:"RESPONDER COM PACIÊNCIA A QUEM DEMORA.", task:"Atenda com educação um atendente, motorista, colega ou familiar que esteja lento ou confuso hoje.", why:"Misericórdia no cotidiano é tratar o ritmo do outro com a mesma paciência que você pede para si.", ref:"Colossenses 3:12" },
-      { where:"FAMÍLIA", title:"FAZER A PARTE INVISÍVEL DA LIMPEZA.", task:"Limpe pia, ralo, mesa ou área de serviço após o uso sem esperar ninguém mandar ou agradecer.", why:"O servo que Jesus exaltou não escolheu apenas os gestos visíveis para obedecer.", ref:"João 13:14-15" },
-      { where:"ESCOLA", title:"ELOGIAR O ESFORÇO DE UM RIVAL.", task:"Reconheça publicamente o bom desempenho de um colega que disputa nota, vaga ou espaço com você.", why:"Quem vive no Evangelho não precisa diminuir o outro para sentir que tem valor.", ref:"Romanos 12:15" },
-      { where:"TRABALHO", title:"NÃO CORTAR CAMINHO DE SEGURANÇA.", task:"Respeite protocolos, EPIs, normas e checagens mesmo quando todos estiverem apressados para encerrar o expediente.", why:"Zelar pela vida e pela integridade do ambiente é expressão concreta de amor ao próximo.", ref:"1 Tessalonicenses 5:21" },
-      { where:"RUA E SOCIEDADE", title:"DAR DIREÇÃO COM CLAREZA E CORTESIA.", task:"Se alguém pedir informação na rua, pare de verdade, explique com calma e confirme se a pessoa entendeu.", why:"Hospitalidade simples transforma um encontro passageiro em sinal de humanidade.", ref:"Hebreus 13:2" },
-      { where:"AMIZADES", title:"GUARDAR UM SEGREDO CONFIADO.", task:"Resista à vontade de usar uma confidência de amigo como assunto de rodinha ou fofoca.", why:"Fidelidade nas confidências sustenta confiança e reflete a lealdade de Deus.", ref:"Provérbios 11:13" },
-      { where:"CARÁTER PESSOAL", title:"ADMITIR QUANDO NÃO SABE ALGO.", task:"Em vez de inventar resposta ou fingir domínio para impressionar, diga com tranquilidade que não sabe e vá buscar.", why:"Humildade intelectual liberta do orgulho e abre espaço para aprendizado real.", ref:"Provérbios 11:2" },
-      { where:"AMOR AO PRÓXIMO", title:"VISITAR OU LIGAR PARA QUEM ESTÁ DOENTE.", task:"Reserve alguns minutos hoje para mandar força, orar ou fazer companhia a alguém que esteja se recuperando.", why:"Jesus colocou o cuidado aos enfermos no centro do que significa servi-lo.", ref:"Mateus 25:36" },
-      { where:"FAMÍLIA", title:"AGRADEÇER POR UMA REFEIÇÃO ESPECÍFICA.", task:"Agradeça nominalmente a quem preparou ou custeou a comida de hoje, apontando um detalhe real.", why:"Gratidão verbalizada fortalece vínculos e combate a ingratidão automática do dia a dia.", ref:"1 Tessalonicenses 5:18" },
-      { where:"ESCOLA", title:"CORTAR FOFOCA SOBRE OUTRA SALA.", task:"Quando trouxerem boatos de outra turma ou aluno, recuse alimentar o assunto e não repasse adiante.", why:"Palavras que destroem reputações não combinam com quem diz seguir o Príncipe da Paz.", ref:"Provérbios 16:28" },
-      { where:"TRABALHO", title:"ACEITAR FEEDBACK DURO SEM DEFENSIVA.", task:"Ouça uma crítica sobre sua entrega anotando o ponto útil, sem interromper nem justificar cada detalhe.", why:"Quem deseja crescer com Cristo acolhe correção como ferramenta de amadurecimento.", ref:"Provérbios 12:1" },
-      { where:"RUA E SOCIEDADE", title:"RESPEITAR VAGAS E ESPAÇOS RESERVADOS.", task:"Não ocupe assento preferencial, vaga de idoso, gestante ou PCD nem bloqueie rampa de acesso, mesmo por poucos minutos.", why:"Justiça prática protege os mais vulneráveis e denuncia egoísmo disfarçado de pressa.", ref:"Isaías 1:17" },
-      { where:"AMIZADES", title:"DAR O PRIMEIRO PASSO APÓS BRIGA.", task:"Se houve ruído recente com um amigo, mande uma mensagem abrindo espaço para conversar sem exigir que ele ceda primeiro.", why:"Pacificação exige iniciativa; quem é filho de Deus constrói reconciliação.", ref:"Mateus 5:9" },
-      { where:"CARÁTER PESSOAL", title:"CONTROLAR O TOM EM MENSAGEM ESCRITA.", task:"Releia suas mensagens antes de enviar hoje para remover ironia cortante, caixa-alta agressiva ou dupla interpretação.", why:"Sabedoria também se manifesta no texto que você deixa registrado.", ref:"Colossenses 4:6" },
-      { where:"AMOR AO PRÓXIMO", title:"DOAR ALGO QUE AINDA TEM VALOR.", task:"Separe uma peça de roupa, livro ou objeto em bom estado que você não usa mais para entregar a quem precisa.", why:"Generosidade não é descartar lixo; é ofertar o que ainda tem dignidade.", ref:"1 João 3:17" },
-      { where:"FAMÍLIA", title:"COBRIR O TURNO DE UM IRMÃO CANSADO.", task:"Assuma uma obrigação doméstica que caberia a um irmão ou parente sobrecarregado hoje, sem cobrar troca.", why:"A família de fé aprende a repartir o peso em vez de disputar quem faz menos.", ref:"Gálatas 5:13" },
-      { where:"ESCOLA", title:"EXPLICAR DE NOVO SEM IMPACIÊNCIA.", task:"Ajude um colega com dúvida numa matéria repetindo o passo a passo com calma, sem ridicularizar a dificuldade.", why:"Paciência ao ensinar reflete a forma como Jesus conduzia discípulos lentos para entender.", ref:"1 Tessalonicenses 5:14" },
-      { where:"TRABALHO", title:"CHEGAR NO HORÁRIO SEM JUSTIFICATIVAS.", task:"Esteja pronto para começar no horário combinado — ou avise com antecedência real se houver imprevisto grave.", why:"Pontualidade demonstra respeito pelo tempo coletivo e confiabilidade cristã.", ref:"Lucas 16:10" },
-      { where:"RUA E SOCIEDADE", title:"TRATAR TRABALHADOR DE SERVIÇO PELO NOME.", task:"Se souber o nome do porteiro, gari, caixa ou entregador, cumprimente-o pelo nome com cordialidade genuína.", why:"Reconhecer a identidade do outro devolve dignidade onde a rotina costuma apagar pessoas.", ref:"1 Pedro 2:17" },
-      { where:"AMIZADES", title:"NÃO RIR DE HUMILHAÇÃO ALHEIA.", task:"Saia de grupo, conversa ou meme que ridicularize alguém por aparência, origem, sotaque ou erro.", why:"Fidelidade a Jesus impede cúmplices de crueldade disfarçada de humor.", ref:"Efésios 5:4" },
-      { where:"CARÁTER PESSOAL", title:"MANTER UM COMPROMISSO FINANCEIRO PEQUENO.", task:"Pague na data um valor combinado, troco devido ou empréstimo pequeno, sem atraso disfarçado.", why:"Honestidade em dinheiro mostra onde está o domínio do seu coração.", ref:"Salmos 37:21" },
-      { where:"AMOR AO PRÓXIMO", title:"ACOMPANHAR ALGUÉM EM FILA OU TRÂMITE.", task:"Ofereça presença para ajudar um familiar idoso ou vizinho com dificuldade em formulário, banco ou consulta.", why:"Amar o próximo muitas vezes significa emprestar tempo e habilidade técnica.", ref:"Gálatas 6:10" },
-      { where:"FAMÍLIA", title:"FAZER UMA PERGUNTA REAL AOS SEUS PAIS.", task:"Pergunte sobre uma memória de juventude ou desafio atual dos seus pais e ouça com curiosidade sincera.", why:"Honra não se resume a obedecer ordens; envolve conhecer a história de quem veio antes.", ref:"Provérbios 23:22" },
-      { where:"ESCOLA", title:"PROTEGER O MATERIAL EMPRESTADO.", task:"Cuide de livro, caneta ou equipamento emprestado como se fosse mais valioso que o seu e devolva limpo.", why:"Zelo pelo que pertence a outro revela caráter confiável e gratidão.", ref:"Lucas 16:12" },
-      { where:"TRABALHO", title:"ASSUMIR FALHA DE PROCESSO SEM ESCONDER.", task:"Se cometer erro em planilha, código, venda ou atendimento, comunique logo para evitar prejuízo maior.", why:"Verdade imediata protege a equipe; omissão costuma multiplicar o dano.", ref:"Efésios 4:25" },
-      { where:"RUA E SOCIEDADE", title:"AJUDAR QUEM CAIU OU DEIXOU CAIR ITENS.", task:"Ajude a juntar compras, chaves ou papéis que caíram no chão, sem piadas ou pressa ostensiva.", why:"Compaixão imediata responde à necessidade real sem calcular retorno.", ref:"Provérbios 3:27" },
-      { where:"AMIZADES", title:"CELEBRAR CONQUISTA SEM INVEJA.", task:"Parabenize de coração um amigo por nota, emprego, conquista ou relacionamento, sem comparar com a sua fase.", why:"Alegria genuína pelo sucesso do outro é sinal de maturidade espiritual.", ref:"1 Coríntios 13:4" },
-      { where:"CARÁTER PESSOAL", title:"ADJAR A PRÓPRIA ROTINA PARA DORMIR A HORAS.", task:"Encerre telas e distrações na hora certa para não chegar amanhã irritado, impaciente e sem foco.", why:"Cuidar do próprio corpo e descanso ajuda você a não descontar cansaço nas pessoas.", ref:"1 Coríntios 6:19-20" },
-      { where:"AMOR AO PRÓXIMO", title:"PREPARAR UM BILHETE DE ENCORAJAMENTO.", task:"Escreva algumas linhas honestas reconhecendo uma qualidade real de alguém que esteja atravessando um dia difícil.", why:"Palavras edificantes dadas na hora certa podem sustentar alguém em silêncio.", ref:"1 Tessalonicenses 5:11" },
-      { where:"FAMÍLIA", title:"MANTER O QUARTO E ESPAÇO EM ORDEM.", task:"Organize suas coisas sem precisar de três avisos, reduzindo atrito dentro de casa.", why:"Ordem no próprio espaço demonstra consideração por quem divide o teto com você.", ref:"1 Coríntios 14:40" },
-      { where:"ESCOLA", title:"DAR CRÉDITO A QUEM TEVE A IDEIA.", task:"Em trabalho em grupo ou apresentação, cite explicitamente quem contribuiu com cada parte boa.", why:"Justiça ao dar crédito combate o egoísmo e fortalece confiança na turma.", ref:"Romanos 12:10" },
-      { where:"TRABALHO", title:"EVITAR FOFOCA DE CORREDOR.", task:"Não participe de especulações sobre salários, demissões ou conflitos internos com colegas.", why:"Discrição ética preserva a paz do ambiente e a sua credibilidade.", ref:"Provérbios 20:19" },
-      { where:"RUA E SOCIEDADE", title:"REDUZIR VELOCIDADE PERTO DE PEDESTRES.", task:"Se estiver dirigindo, pedalando ou andando rápido em área movimentada, desacelere para dar segurança aos outros.", why:"Amor ao próximo também se mede pelo cuidado com a integridade física alheia.", ref:"Romanos 13:10" },
-      { where:"AMIZADES", title:"ACEITAR UM NÃO DE AMIGO SEM DRAMA.", task:"Se um amigo recusar convite, ajuda ou ligação hoje, respeite o limite dele sem culpa ou chantagem.", why:"Amizade saudável honra limites e não exige posse sobre o outro.", ref:"Mateus 5:37" },
-      { where:"CARÁTER PESSOAL", title:"RENUNCIAR A UM COMENTÁRIO ÁCIDO.", task:"Quando surgir vontade de dar uma alfinetada disfarçada de brincadeira, engula a frase e fique em silêncio.", why:"Controle da língua evita feridas que demoram anos para cicatrizar.", ref:"Tiago 3:2" },
-      { where:"AMOR AO PRÓXIMO", title:"INCLUIR ALGUÉM NOVO NA CONVERSA.", task:"Se alguém chegar depois à roda, contextualize o assunto para que não fique boiando nem deslocado.", why:"Acolhimento verdadeiro faz o outro sentir que pertence, não que está sobrando.", ref:"Hebreus 13:1-2" },
-      { where:"FAMÍLIA", title:"RESPONDER AO CHAMADO NA PRIMEIRA VEZ.", task:"Quando seus pais chamarem pelo nome, atenda ou responda logo em vez de ignorar fingindo não ouvir.", why:"Prontidão para atender mostra respeito concreto pela autoridade do lar.", ref:"Provérbios 1:8" },
-      { where:"ESCOLA", title:"TRATAR O FUNCIONÁRIO DA LIMPEZA COM RESPEITO.", task:"Deixe carteira, bandeja ou sala menos suja e agradeça a quem recolhe o lixo da escola.", why:"Servos de Cristo não medem pessoas por cargo ou função.", ref:"Tiago 2:1-4" },
-      { where:"TRABALHO", title:"PEDIR AJUDA ANTES QUE O ERRO PIORE.", task:"Se travar em uma tarefa difícil, peça orientação cedo em vez de esconder o atraso até o último minuto.", why:"Transparência e humildade evitam desperdício de tempo e retrabalho.", ref:"Provérbios 15:22" },
-      { where:"RUA E SOCIEDADE", title:"NÃO BLOQUEAR CALÇADA COM OBJETOS.", task:"Estacione bicicleta, moto, caixas ou sacolas sem fechar a passagem de pedestres e carrinhos.", why:"Espaço público compartilhado pede consideração contínua por quem passa.", ref:"Filipenses 2:4" },
-      { where:"AMIZADES", title:"CONFRONTAR COM AMOR EM PRIVADO.", task:"Se um amigo estiver tomando uma atitude destrutiva, fale com ele a sós e com respeito, nunca expondo em grupo.", why:"Correção fiel busca restaurar o amigo, não humilhá-lo diante da plateia.", ref:"Mateus 18:15" },
-      { where:"CARÁTER PESSOAL", title:"EXERCITAR PACIÊNCIA EM FILA OU ESPERA.", task:"Use o tempo de espera hoje sem reclamar alto nem descontar frustração em quem está ao lado.", why:"Paciência provada sob demora revela confiança de que você não é o centro do mundo.", ref:"Tiago 5:7-8" },
-      { where:"AMOR AO PRÓXIMO", title:"COMPRAR UM ITEM BÁSICO PARA DOAÇÃO.", task:"Inclua um item simples de higiene ou alimento não perecível na compra de hoje e entregue a uma iniciativa séria.", why:"Compaixão que se organiza em gestos concretos alimenta quem tem menos.", ref:"Lucas 10:34-35" },
-      { where:"FAMÍLIA", title:"ACOLHER O MAU HUMOR DE UM PARENTE.", task:"Se alguém da casa chegar estressado, não entre na pilha; ofereça água ou silêncio respeitoso.", why:"Mansidão desarma tensões domésticas que cresceriam com revide.", ref:"Provérbios 15:18" },
-      { where:"ESCOLA", title:"APOIAR QUEM SOFREU ZOMBARIA.", task:"Fale depois com o colega que foi alvo de chacota e diga que aquilo não foi justo.", why:"Coragem moral aparece quando você fica ao lado de quem perdeu a voz.", ref:"Provérbios 31:8-9" },
-      { where:"TRABALHO", title:"CUMPRIR COMBINADOS COM FORNECEDOR OU CLIENTE.", task:"Retorne ligação, e-mail ou orçamento no prazo prometido, mesmo que a resposta seja um não.", why:"Fidelidade na palavra sustenta confiança em qualquer relação profissional.", ref:"Salmos 15:4" },
-      { where:"RUA E SOCIEDADE", title:" sinalizar MANOBRA COM ANTECEDÊNCIA.", task:"Use seta, braço ou aviso claro ao mudar de faixa ou parar, protegendo quem vem atrás.", why:"Atenção preventiva é uma forma silenciosa de amar o próximo na rua.", ref:"Romanos 13:8" },
-      { where:"AMIZADES", title:"PERDOAR SEM COBRAR DÍVIDA EMOCIONAL.", task:"Liberte o perdão por uma falha passada de um amigo sem ficar lembrando o erro em futuras discussões.", why:"Perdão verdadeiro encerra a cobrança e abre espaço para cura.", ref:"Efésios 4:32" },
-      { where:"CARÁTER PESSOAL", title:"REDUZIR EXCESSOS DE CONSUMO HOJE.", task:"Evite comprar por impulso algo supérfluo hoje e avalie se você realmente precisa daquilo.", why:"Autocontrole protege a liberdade do coração diante do consumismo.", ref:"1 Timóteo 6:6-8" },
-      { where:"AMOR AO PRÓXIMO", title:"OFRERECER CARONA OU ACOMPANHAMENTO.", task:"Se tiver condição segura, ajude alguém a voltar para casa à noite ou em chuva forte.", why:"Cuidado prático com a segurança alheia traduz o amor de Jesus.", ref:"Gálatas 6:2" },
-      { where:"FAMÍLIA", title:"EVITAR TRIANGULAÇÃO ENTRE PAIS.", task:"Não leve queixa de um dos pais para o outro tentando conseguir vantagem ou aliança.", why:"Unidade no lar exige honestidade direta e recusa à manipulação.", ref:"Mateus 5:37" },
-      { where:"ESCOLA", title:"PARTILHAR RESUMO OU ANOTAÇÃO LIMPA.", task:"Envie suas anotações de aula para quem faltou por motivo legítimo, sem cobrar favor em troca.", why:"Servir sem calcular retribuição constrói comunidade saudável.", ref:"1 Pedro 4:10" },
-      { where:"TRABALHO", title:"MANTER FOCO SEM DISPERSÃO ARTIFICIAL.", task:"Trabalhe em blocos focados sem checar notificações irrelevantes que atrasam a entrega coletiva.", why:"Diligência honra quem confiou uma função às suas mãos.", ref:"Provérbios 22:29" },
-      { where:"RUA E SOCIEDADE", title:"NÃO JOGAR BITUCA OU PAPEL PELA JANELA.", task:"Guarde qualquer resíduo até encontrar lixeira adequada, mesmo estando em movimento.", why:"Responsabilidade ambiental é parte do cuidado com a criação e com o vizinho.", ref:"Gênesis 2:15" },
-      { where:"AMIZADES", title:"DAR ATENÇÃO TOTAL QUANDO ENCONTRAR.", task:"Nos primeiros minutos de encontro com um amigo, deixe o telefone fora da mesa para estar presente de fato.", why:"Presença inteira comunica valor muito mais forte que palavras apressadas.", ref:"Filipenses 2:4" },
-      { where:"CARÁTER PESSOAL", title:"RECONHECER CIÚME OU INVEJA SEM DISFARCE.", task:"Se sentir inveja de alguém hoje, admita isso diante de Deus e peça um coração grato em vez de atacar a pessoa.", why:"Sinceridade consigo mesmo impede que a amargura vire calúnia.", ref:"Tiago 3:14-16" },
-      { where:"AMOR AO PRÓXIMO", title:"AJUDAR UM VIZINHO COM TAREFA PONTUAL.", task:"Leve uma encomenda, recolha correspondência ou ajude a mover algo pesado para um vizinho.", why:"Boa vizinhança é uma das expressões mais acessíveis do Evangelho.", ref:"Mateus 22:39" },
-      { where:"FAMÍLIA", title:"FAZER AS PAZES ANTES DE DORMIR.", task:"Se houver tensão com alguém da casa hoje, procure resolver ou ao menos pedir paz antes de encerrar o dia.", why:"Não deixar o sol se pôr sobre a ira preserva a saúde do lar.", ref:"Efésios 4:26" },
-      { where:"ESCOLA", title:"RESPEITAR O TEMPO DE FALA DOS COLEGAS.", task:"Levante a mão ou espere sua vez em debate, sem atropelar quem fala devagar ou com timidez.", why:"Escuta justa abre espaço para quem tem medo de errar em público.", ref:"Provérbios 18:13" },
-      { where:"TRABALHO", title:"CORRIGIR PRÓPRIA PLANILHA OU REGISTRO.", task:"Confira números, datas e nomes antes de encaminhar, poupando o gestor de retrabalho.", why:"Atenção aos detalhes honra a confiança depositada em você.", ref:"Colossenses 3:23" },
-      { where:"RUA E SOCIEDADE", title:"NÃO BUZINAR POR IMPACIÊNCIA.", task:"Evite buzinar ou gritar com quem está travado no trânsito; mantenha a calma até o fluxo andar.", why:"Paciência pública mostra que a paz de Cristo governa suas reações.", ref:"Romanos 12:18" },
-      { where:"AMIZADES", title:"CONVIDAR QUEM COSTUMA FICAR DE FORA.", task:"Inclua no lanche ou passeio alguém que normalmente só observa de longe.", why:"Jesus sempre ampliava o círculo para alcançar os marginalizados.", ref:"Lucas 14:12-14" },
-      { where:"CARÁTER PESSOAL", title:"ASSUMIR O CUSTO DE UM ATRASO SEU.", task:"Se atrasou por culpa sua, peça desculpa objetiva sem inventar engarrafamento ou desculpa fantasma.", why:"Verdade simples constrói reputação sólida onde a mentira é comum.", ref:"Efésios 4:25" },
-      { where:"AMOR AO PRÓXIMO", title:"OUVIR ALGUÉM QUE ESTÁ DE LUTO OU TRISTE.", task:"Não dê conselho pronto nem frase feita; apenas ouça e permaneça ao lado de quem sofre.", why:"Chorar com os que choram é parte essencial da compaixão cristã.", ref:"Romanos 12:15" },
-      { where:"FAMÍLIA", title:"CUIDAR DE UM AVÔ OU IDOSO DA FAMÍLIA.", task:"Ligue, visite ou ajude com algo prático um idoso da família, valorizando sua presença.", why:"Honrar os mais velhos combate o descarte e preserva sabedoria.", ref:"Levítico 19:32" },
-      { where:"ESCOLA", title:"NÃO ESCONDER MATERIAL DE COLEGA.", task:"Evite brincadeiras destrutivas como esconder estojo, mochila, caderno ou lanche de alguém.", why:"Respeito ao patrimônio do outro faz parte da justiça cotidiana.", ref:"Êxodo 20:15" },
-      { where:"TRABALHO", title:"ACEITAR TAREFA MENOS GLAMOUROSA.", task:"Faça com capricho o serviço de bastidor que ninguém quer assumir hoje.", why:"Grandeza no Reino de Deus se mede pelo serviço, não pelo holofote.", ref:"Marcos 9:35" },
-      { where:"RUA E SOCIEDADE", title:"CUIDAR DE ANIMAL DE RUA COM PRUDÊNCIA.", task:"Se possível em segurança, deixe água limpa em local adequado ou acione rede de apoio para animal ferido.", why:"Misericórdia estendida às criaturas revela um coração sensível.", ref:"Provérbios 12:10" },
-      { where:"AMIZADES", title:"NÃO EXPOR ERRO DE AMIGO EM REDE.", task:"Nunca poste print, indireta ou foto constrangedora de um amigo para ganhar curtidas.", why:"Lealdade protege a dignidade do outro mesmo quando parece engraçado.", ref:"Provérbios 17:9" },
-      { where:"CARÁTER PESSOAL", title:"PRATICAR SILÊNCIO INTENCIONAL DE 15 MIN.", task:"Passe 15 minutos sem música, vídeo ou conversa para examinar suas atitudes e intenções do dia.", why:"Autoconhecimento sob a luz de Deus corrige rotas antes da queda.", ref:"Salmos 4:4" },
-      { where:"AMOR AO PRÓXIMO", title:"PAGAR UM CAFÉ OU LANCHE SIMPLES.", task:"Se puder, pague algo modesto para alguém que trabalhou bem ou está com fome, sem alarde.", why:"Liberalidade discreta semeia esperança sem humilhar quem recebe.", ref:"Provérbios 19:17" },
-      { where:"FAMÍLIA", title:"ELIMINAR IRONIA NO JANTAR EM FAMÍLIA.", task:"Durante a refeição, evite piadas ácidas sobre hábitos, aparência ou escolhas de parentes.", why:"Mesa compartilhada deve ser lugar de acolhimento, não de tribunal.", ref:"Efésios 4:29" },
-      { where:"ESCOLA", title:"COOPERAR COM QUEM TEM DIFICULDADE MOTORA.", task:"Ajude a carregar mochila, abrir porta ou acomodar cadeira de um colega com limitação física.", why:"Amor prático remove barreiras invisíveis no dia a dia.", ref:"Gálatas 6:2" },
-      { where:"TRABALHO", title:"RESPEITAR HIERARQUIA SEM PUXA-SAQUISMO.", task:"Seja cortês e obediente às diretrizes legítimas sem bajulação falsa nem rebeldia gratuita.", why:"Integridade não depende de bajulação nem de oposição por vaidade.", ref:"1 Pedro 2:13-17" },
-      { where:"RUA E SOCIEDADE", title:"DAR PASSAGEM EM CALÇADA ESTREITA.", task:"Pare levemente ou recuar onde há espaço para que quem vem no sentido oposto passe sem esbarrar.", why:"Cortesia simples reduz atritos urbanos e demonstra respeito.", ref:"Filipenses 2:3" },
-      { where:"AMIZADES", title:"VALIDAR O SENTIMENTO ANTES DE ACONSELHAR.", task:"Quando um amigo errar ou se frustrar, reconheça a dor dele antes de dar sermão ou solução.", why:"Empatia abre o coração para ouvir conselho verdadeiro depois.", ref:"Romanos 12:15" },
-      { where:"CARÁTER PESSOAL", title:"MANTER PALAVRA QUANDO SURGE CONVITE MELHOR.", task:"Se já assumiu um compromisso com alguém, não cancele em cima da hora só porque surgiu algo mais divertido.", why:"Fidelidade ao combinado sustenta caráter cristão.", ref:"Salmos 15:4" },
-      { where:"AMOR AO PRÓXIMO", title:"SEPARAR ITENS PARA CAMPANHA DE INVERNO.", task:"Organize cobertores, agasalhos ou meias em bom estado para entregar a quem passa frio.", why:"A fé viva se prova no socorro concreto às necessidades físicas.", ref:"Tiago 2:15-16" },
-      { where:"FAMÍLIA", title:"ASSUMIR CULPA POR BRIGA DE IRMÃOS.", task:"Em discussão com irmão, identifique o que você fez para inflamar o clima e peça desculpas por isso.", why:"Humildade encerra ciclos de vingança dentro de casa.", ref:"Provérbios 17:14" },
-      { where:"ESCOLA", title:"NÃO PARTICIPAR DE BOICOTE CRUEL.", task:"Recuse participar de exclusão combinada ou campanha para isolar um colega da turma.", why:"Jesus reprovava dureza de coração e defendia os rejeitados.", ref:"Mateus 7:12" },
-      { where:"TRABALHO", title:"ORGANIZAR A ESTAÇÃO DE TRABALHO AO SAIR.", task:"Deixe mesa, arquivos e ferramentas limpos para o próximo dia ou para outra pessoa usar.", why:"Cuidado com o ambiente de trabalho expressa respeito coletivo.", ref:"1 Coríntios 14:40" },
-      { where:"RUA E SOCIEDADE", title:"AJUDAR TURISTA OU PESSOA PERDIDA.", task:"Oriente com paciência quem não conhece o bairro, conferindo o ponto de referência.", why:"Hospitalidade com o estrangeiro é marca bíblica de amor.", ref:"Levítico 19:34" },
-      { where:"AMIZADES", title:"RECONHECER QUANDO FOI AUSENTE.", task:"Se sumiu num momento difícil de um amigo, admita a falha com sinceridade sem se justificar.", why:"Verdade humilde restaura amizades mais do que desculpas elaboradas.", ref:"Tiago 5:16" },
-      { where:"CARÁTER PESSOAL", title:"EVITAR EXCESSO DE GÍRIAS OFENSIVAS.", task:"Substitua xingamentos automáticos por linguagem limpa e respeitosa durante todo o dia.", why:"A boca fala do que está no coração; cultivar pureza verbal transforma.", ref:"Mateus 12:36" },
-      { where:"AMOR AO PRÓXIMO", title:"CUIDAR DE QUEM CUIDA DE OUTROS.", task:"Agradeça e dê um respiro prático a uma mãe, pai, professor ou cuidador sobrecarregado.", why:"Quem sustenta os outros também precisa ser enxergado e fortalecido.", ref:"Gálatas 6:9" },
-      { where:"FAMÍLIA", title:"CONTRIBUIR COM O MERCADO OU COMPRAS.", task:"Ajude a guardar, pesar ou organizar compras da casa com atenção, sem reclamar do trabalho.", why:"Participar do sustento prático do lar é amadurecimento.", ref:"Colossenses 3:23" },
-      { where:"ESCOLA", title:"DEFENDER O PROFESSORES DE RÓTULOS JUSTOS.", task:"Não alimente chacota ou desrespeito gratuito contra professores durante o intervalo.", why:"Honra a quem ensina sustenta uma cultura de respeito na escola.", ref:"1 Tessalonicenses 5:12-13" },
-      { where:"TRABALHO", title:"CONFIRMAR ENTENDIMENTO ANTES DE AGIR.", task:"Repita com suas palavras o que foi pedido numa tarefa para evitar erro por mal-entendido.", why:"Comunicação clara evita conflitos e desperdício de esforço.", ref:"Provérbios 13:16" },
-      { where:"RUA E SOCIEDADE", title:"CUIDAR DE CICLISTA E PEDESTRE NA VIA.", task:"Mantenha distância segura e sinalize ao ultrapassar quem está a pé ou de bicicleta.", why:"Prudência salva vidas e manifesta amor ao próximo.", ref:"Romanos 13:10" },
-      { where:"AMIZADES", title:"NÃO JULGAR QUEM ESTÁ EM PROCESSO.", task:"Evite rotular um amigo por uma queda recente; lembre-se de que você também depende da graça.", why:"Misericórdia reconhece que ninguém é perfeito por mérito próprio.", ref:"Mateus 7:1-2" },
-      { where:"CARÁTER PESSOAL", title:"MANTER FOCO SEM VADIAGEM CULPOSA.", task:"Faça o que precisa ser feito no horário combinado para não viver em correria e ansiedade.", why:"Sabedoria organiza o tempo para servir melhor.", ref:"Efésios 5:15-16" },
-      { where:"AMOR AO PRÓXIMO", title:"ENTREGAR ÁGUA OU FRUTA A TRABALHADOR.", task:"Em dia muito quente, ofereça água gelada ou fruta a alguém trabalhando na rua ou obra.", why:"Um copo de água dado em amor não passa despercebido por Deus.", ref:"Marcos 9:41" },
-      { where:"FAMÍLIA", title:"OUVIR CONSELHO SEM REVESTIR DE SARCASMO.", task:"Quando um parente der orientação, responda com seriedade e respeito, mesmo que já saiba.", why:"Humildade para ouvir evita fechar portas dentro de casa.", ref:"Provérbios 19:20" },
-      { where:"ESCOLA", title:"NÃO EXCLUIR POR CONDIÇÃO ECONÔMICA.", task:"Escolha lugares, lanches ou dinâmicas que não constranjam colegas com menos recursos.", why:"Comunidade cristã não cria castas baseadas em dinheiro.", ref:"Tiago 2:2-4" },
-      { where:"TRABALHO", title:"CUMPRIR SIGILO PROFISSIONAL.", task:"Não comente dados, clientes ou problemas internos da empresa fora do ambiente autorizado.", why:"Confidencialidade é pilar de integridade no trabalho.", ref:"Provérbios 11:13" },
-      { where:"RUA E SOCIEDADE", title:"SINALIZAR BURACO OU PERIGO TEMPORÁRIO.", task:"Se notar fio caído, tampa aberta ou obstáculo perigoso, avise responsáveis ou sinalize com segurança.", why:"Zelar pela segurança coletiva expressa amor concreto.", ref:"Deuteronômio 22:8" },
-      { where:"AMIZADES", title:"PERGUNTAR COMO AJUDAR DE VERDADE.", task:"Em vez de dizer 'qualquer coisa me chama', pergunte o que seria mais útil para o amigo hoje.", why:"Ajuda específica vence promessas vagas.", ref:"1 João 3:18" },
-      { where:"CARÁTER PESSOAL", title:"CONTENÇÃO EM COMPRAS ONLINE.", task:"Coloque o item no carrinho, espere 24 horas e só finalize se realmente fizer sentido.", why:"Domínio próprio vence o impulso imediato.", ref:"Provérbios 25:28" },
-      { where:"AMOR AO PRÓXIMO", title:"ENVIAR MENSAGEM DE GRATIDÃO A MENTOR.", task:"Agradeça a alguém que te orientou na fé, no estudo ou na vida com um exemplo real.", why:"Gratidão honra quem semeou sem esperar retorno.", ref:"1 Tessalonicenses 5:18" },
-      { where:"FAMÍLIA", title:"FAZER UM SERVIÇO DO IRMÃO EM SILÊNCIO.", task:"Ajude a guardar roupa ou arrumar área comum para aliviar a rotina de alguém da casa.", why:"Serviço oculto fortalece o amor familiar.", ref:"Gálatas 5:13" },
-      { where:"ESCOLA", title:"NÃO RIR DE ERRO DE LEITURA.", task:"Quando um colega errar palavra em voz alta, mantenha postura respeitosa e apoie.", why:"Graça protege a dignidade de quem está aprendendo.", ref:"Efésios 4:29" },
-      { where:"TRABALHO", title:"REPORTAR RISCO DE QUALIDADE.", task:"Avise imediatamente se perceber falha em produto, entrega ou atendimento antes que chegue ao cliente.", why:"Honestidade protege a reputação e o consumidor.", ref:"Provérbios 11:1" },
-      { where:"RUA E SOCIEDADE", title:"DEIXAR ASSENTO LIVRE PARA QUEM PRECISA.", task:"No ônibus, metrô ou sala de espera, ceda o lugar antes mesmo de ser pedido.", why:"Sensibilidade antecipa a necessidade do próximo.", ref:"Filipenses 2:4" },
-      { where:"AMIZADES", title:"NÃO ESPALHAR RUÍDO DE TÉRMINO.", task:"Se dois amigos se afastaram ou terminaram, não tome partido venenoso nem conte detalhes.", why:"Pacificadores não alimentam fogueiras alheias.", ref:"Mateus 5:9" },
-      { where:"CARÁTER PESSOAL", title:"ADMITIR IMPACIÊNCIA QUANDO ELA ESTOURAR.", task:"Se perder a paciência hoje, pare, peça desculpa curto e recomece com calma.", why:"Arrependimento rápido impede ressentimento prolongado.", ref:"Provérbios 28:13" },
-      { where:"AMOR AO PRÓXIMO", title:"DOAR LIVROS OU MATERIAIS ESCOLARES.", task:"Separe cadernos novos, lápis ou livros úteis para estudantes com menos condições.", why:"Compartilhar conhecimento abre portas reais.", ref:"Provérbios 3:27" },
-      { where:"FAMÍLIA", title:"MANTER CALMA EM CONVERSA SOBRE DINHEIRO.", task:"Se surgirem limitações financeiras em casa, ouça com maturidade em vez de exigir.", why:"Contentamento fortalece a unidade da família.", ref:"Filipenses 4:11-12" },
-      { where:"ESCOLA", title:"INCLUIR DUPLA SEM PARCEIRO.", task:"Convide para dupla ou trio quem costuma ficar sem grupo nas atividades.", why:"Acolhimento transforma ambientes frios.", ref:"Romanos 15:7" },
-      { where:"TRABALHO", title:"ENTREGAR RELATÓRIO HONESTO.", task:"Apresente números e falhas reais sem maquiagem para esconder problemas.", why:"Verdade sustenta decisões responsáveis.", ref:"Efésios 4:25" },
-      { where:"RUA E SOCIEDADE", title:"RESPEITAR FAIXA DE PEDESTRES.", task:"Pare completamente antes da faixa e aguarde com calma a travessia.", why:"Cuidado com a vida é mandamento prático.", ref:"Mateus 7:12" },
-      { where:"AMIZADES", title:"CELEBRAR O SILÊNCIO COM AMIGO.", task:"Esteja presente sem precisar preencher cada segundo com barulho ou competição.", why:"Amizade madura não depende de espetáculo.", ref:"João 15:15" },
-      { where:"CARÁTER PESSOAL", title:"REDUZIR RECLAMAÇÃO AO LONGO DO DIA.", task:"Sempre que for reclamar, pergunte se aquilo resolve algo; se não resolver, cale.", why:"Gratidão e domínio próprio transformam o clima interno.", ref:"Filipenses 2:14" },
-      { where:"AMOR AO PRÓXIMO", title:"APOSTAR EM QUEM QUER RECOMEÇAR.", task:"Dê uma palavra de incentivo honesta a alguém tentando mudar de hábito.", why:"Esperança cristã acredita em restauração.", ref:"Romanos 15:13" },
-      { where:"FAMÍLIA", title:"CUMPRIR COMBINADO DE HORÁRIO EM CASA.", task:"Chegue no horário acordado com sua família, evitando preocupação desnecessária.", why:"Respeito ao lar se vê na pontualidade.", ref:"Efésios 6:1-2" },
-      { where:"ESCOLA", title:"NÃO COPIAR TRABALHO DE COLEGA.", task:"Construa seu próprio texto e raciocínio, respeitando o esforço alheio.", why:"Honestidade intelectual honra a Deus.", ref:"Colossenses 3:23" },
-      { where:"TRABALHO", title:"MANTER CORTESIA COM EQUIPE DE APOIO.", task:"Cumprimente e agradeça a limpeza, segurança e recepção como parte essencial do time.", why:"Humildade reconhece todo serviço.", ref:"1 Coríntios 12:22-24" },
-      { where:"RUA E SOCIEDADE", title:"EVITAR DESPERDÍCIO DE ÁGUA FORA DE CASA.", task:"Feche torneira mal vedada em banheiro público ou área comum se notar vazamento.", why:"Zelo pelo que é comum reflete mordomia.", ref:"Gênesis 2:15" },
-      { where:"AMIZADES", title:"NÃO FAZER PIADA DE TRAUMA ALHEIO.", task:"Evite brincar com medos, perdas ou episódios difíceis de um amigo.", why:"Compaixão protege feridas abertas.", ref:"1 Pedro 3:8" },
-      { where:"CARÁTER PESSOAL", title:"ASSUMIR RESPONSABILIDADE POR TELA.", task:"Respeite seu próprio limite de tempo em redes e jogos para não negligenciar deveres.", why:"Domínio próprio é fruto do Espírito.", ref:"Gálatas 5:22-23" },
-      { where:"AMOR AO PRÓXIMO", title:"LEVAR CONFORTO A QUEM ESTÁ SOZINHO.", task:"Convide alguém solitário para conversar ou tomar algo simples.", why:"Jesus ia ao encontro dos isolados.", ref:"Lucas 14:21-23" },
-      { where:"FAMÍLIA", title:"NÃO EXPOR CONFLITO FAMILIAR A TERCEIROS.", task:"Resolva questões da casa no lugar certo, sem usar fofoca externa.", why:"Honra protege a intimidade do lar.", ref:"Provérbios 17:9" },
-      { where:"ESCOLA", title:"AJUDAR NA ORGANIZAÇÃO DA SALA.", task:"Apague o quadro, alinhe carteiras ou recolha papéis ao fim da aula.", why:"Serviço simples melhora a convivência.", ref:"Marcos 10:45" },
-      { where:"TRABALHO", title:"RESPONDER COM OBJETIVIDADE E RESPEITO.", task:"Evite e-mails ou mensagens ríspidas; seja direto e educado.", why:"Mansidão fortalece relações profissionais.", ref:"Provérbios 15:1" },
-      { where:"RUA E SOCIEDADE", title:"CUIDAR DA ILUMINAÇÃO OU ACESSO.", task:"Avise condomínio ou responsável se houver lâmpada queimada em passagem escura.", why:"Proteção mútua é amor em ação.", ref:"Romanos 13:10" },
-      { where:"AMIZADES", title:"PEDIR PERDÃO SEM EXIGIR RECIPROCIDADE.", task:"Assuma sua parte mesmo que o outro ainda não tenha admitido a dele.", why:"Graça não espera condições perfeitas.", ref:"Colossenses 3:13" },
-      { where:"CARÁTER PESSOAL", title:"MANTER VERDADE QUANDO HÁ PRESSÃO.", task:"Não minta para escapar de bronca ou constrangimento hoje.", why:"Integridade vale mais que alívio rápido.", ref:"Provérbios 12:22" },
-      { where:"AMOR AO PRÓXIMO", title:"PARTILHAR INFORMAÇÃO ÚTIL DE SAÚDE.", task:"Encaminhe orientação confiável a alguém que precisa de apoio ou prevenção.", why:"Cuidado informa e salva.", ref:"Provérbios 3:27" },
-      { where:"FAMÍLIA", title:"FAZER UM Elogio ESPECÍFICO AO CÔNJUGE/PAIS.", task:"Aponte uma atitude real de cuidado que você admira em quem te criou.", why:"Reconhecimento nutre o lar.", ref:"1 Tessalonicenses 5:11" },
-      { where:"ESCOLA", title:"NÃO APROVEITAR FRAQUEZA DE COLEGA.", task:"Não zombe de quem tirou nota baixa ou errou apresentação.", why:"Humildade rejeita superioridade.", ref:"Filipenses 2:3" },
-      { where:"TRABALHO", title:"CUMPRIR ESCALA SEM TROCA DE ÚLTIMA HORA.", task:"Honre seu turno combinado, evitando sobrecarregar colegas.", why:"Confiabilidade sustenta equipes.", ref:"1 Coríntios 4:2" },
-      { where:"RUA E SOCIEDADE", title:"RESPEITAR SILÊNCIO EM ÁREAS RESIDENCIAIS.", task:"Evite barulho excessivo na rua à noite ou em horários de descanso.", why:"Respeito ao descanso do outro é amor.", ref:"Mateus 7:12" },
-      { where:"AMIZADES", title:"OUVIR OPINIÃO DIVERGENTE COM RESPEITO.", task:"Converse com um amigo que pensa diferente sem tentar humilhá-lo.", why:"Amor cristão convive com diferenças.", ref:"Romanos 14:1" },
-      { where:"CARÁTER PESSOAL", title:"EVITAR INVEJA EM CONQUISTAS ALHEIAS.", task:"Troque comparação amarga por gratidão pelo que Deus já te deu.", why:"Contentamento traz paz.", ref:"1 Timóteo 6:6" },
-      { where:"AMOR AO PRÓXIMO", title:"AJUDAR COM CARGA EM FEIRA OU MERCADO.", task:"Ofereça ajuda a quem carrega sacolas pesadas no caminho.", why:"Compaixão se move com facilidade.", ref:"Gálatas 6:2" },
-      { where:"FAMÍLIA", title:"ASSUMIR FALHA NA COMUNICAÇÃO.", task:"Se foi mal interpretado por falta de clareza, explique sem culpar o outro.", why:"Clareza evita mágoas.", ref:"Efésios 4:25" },
-      { where:"ESCOLA", title:"DAR BOAS-VINDAS A ALUNO NOVO.", task:"Apresente-se e ajude quem chegou recentemente a entender a rotina.", why:"Acolhimento combate solidão.", ref:"Mateus 25:35" },
-      { where:"TRABALHO", title:"REVISAR DETALHES ANTES DE ENVIAR.", task:"Faça uma leitura final cuidadosa para evitar erros evitáveis.", why:"Excelência honra o trabalho.", ref:"Colossenses 3:23" },
-      { where:"RUA E SOCIEDADE", title:"NÃO OBSTRUIR ENTRADA DE GARAGEM.", task:"Evite parar ou esperar bloqueando saída de veículos.", why:"Consideração evita transtornos.", ref:"Romanos 13:8" },
-      { where:"AMIZADES", title:"MANTER SEGREDO DE CONVERSA SÉRIA.", task:"Não transforme desabafo de amigo em entretenimento.", why:"Fidelidade preserva vínculos.", ref:"Provérbios 11:13" },
-      { where:"CARÁTER PESSOAL", title:"FREAR IMPULSO DE REVIDAR.", task:"Respire fundo e escolha resposta madura diante de provocação.", why:"Domínio próprio guarda a paz.", ref:"Provérbios 16:32" },
-      { where:"AMOR AO PRÓXIMO", title:"DOAR ALIMENTO BÁSICO COM DIGNIDADE.", task:"Monte ou entregue um item útil com respeito e discrição.", why:"Misericórdia honra quem recebe.", ref:"Lucas 3:11" },
-      { where:"FAMÍLIA", title:"AJUDAR A LIMPAR APÓS VISITA.", task:"Fique para recolher copos, pratos e sobras sem esperar ser chamado.", why:"Serviço revela amor real.", ref:"João 13:15" },
-      { where:"ESCOLA", title:"NÃO ALIMENTAR APELIDO OFENSIVO.", task:"Recuse usar ou repetir apelidos que diminuem colegas.", why:"Palavras constroem ou destroem.", ref:"Efésios 4:29" },
-      { where:"TRABALHO", title:"CUMPRIR PRAZO DE EQUIPE.", task:"Entregue sua parte antes de travar o andamento dos outros.", why:"Cooperação honra o próximo.", ref:"Filipenses 2:4" },
-      { where:"RUA E SOCIEDADE", title:"AJUDAR IDOSO A ATRAVESSAR COM CALMA.", task:"Acompanhe no ritmo dele até chegar em segurança ao outro lado.", why:"Respeito à idade é mandamento.", ref:"Levítico 19:32" },
-      { where:"AMIZADES", title:"PROCURAR RECONCILIAÇÃO SINCERA.", task:"Dê o primeiro passo para restaurar amizade rompida por orgulho.", why:"O Evangelho é ministério de paz.", ref:"2 Coríntios 5:18" },
-      { where:"CARÁTER PESSOAL", title:"SER HONESTO NO TROCO OU COBRANÇA.", task:"Devolva qualquer sobra ou cobrança indevida a seu favor.", why:"Justiça começa no detalhe.", ref:"Lucas 16:10" },
-      { where:"AMOR AO PRÓXIMO", title:"RESERVAR TEMPO PARA VISITAR QUEM ESTÁ SÓ.", task:"Faça companhia real a alguém que passa os dias isolado.", why:"Presença cura abandono.", ref:"Mateus 25:36" },
-      { where:"FAMÍLIA", title:"CONVERSAR COM RESPEITO SOBRE LIMITES.", task:"Dialogue sobre saídas e horários sem agressividade.", why:"Diálogo maduro fortalece confiança.", ref:"Provérbios 15:1" },
-      { where:"ESCOLA", title:"PROTEGER MATERIAL COLETIVO.", task:"Cuide de livros da biblioteca, projetor ou laboratório.", why:"Zelo evita desperdício.", ref:"1 Coríntios 14:40" },
-      { where:"TRABALHO", title:"ASSUMIR ERRO DE ESTIMATIVA.", task:"Avise cedo se um prazo ficou curto em vez de mentir progresso.", why:"Transparência gera credibilidade.", ref:"Efésios 4:25" },
-      { where:"RUA E SOCIEDADE", title:"NÃO JOGAR RESÍDUO EM BUEIRO.", task:"Descarte embalagens no lixo certo para evitar alagamentos.", why:"Cuidado público é amor ao bairro.", ref:"Jeremias 29:7" },
-      { where:"AMIZADES", title:"ENCORAJAR AMIGO EM PROVA DIFÍCIL.", task:"Mande apoio sincero antes de entrevista, prova ou decisão.", why:"Amizade sustenta na pressão.", ref:"1 Tessalonicenses 5:11" },
-      { where:"CARÁTER PESSOAL", title:"PRATICAR MODERAÇÃO EM DOCES E TELAS.", task:"Escolha o suficiente e pare antes do excesso.", why:"Temperança protege saúde e foco.", ref:"1 Coríntios 9:25" },
-      { where:"AMOR AO PRÓXIMO", title:"FACILITAR ACESSO DE QUEM TEM MOBILIDADE REDUZIDA.", task:"Abra espaço, segure porta ou ajude com rampa.", why:"Inclusão prática reflete Cristo.", ref:"Lucas 14:13" },
-      { where:"FAMÍLIA", title:"AGRADECER ESFORÇO DOMÉSTICO DIÁRIO.", task:"Reconheça quem lava roupa, cozinha e mantém a casa viva.", why:"Gratidão quebra a rotina fria.", ref:"1 Tessalonicenses 5:18" },
-      { where:"ESCOLA", title:"NÃO PARTICIPAR DE COLA COLETIVA.", task:"Recuse grupo de respostas prontas em avaliações.", why:"Integridade não se negocia.", ref:"Provérbios 10:9" },
-      { where:"TRABALHO", title:"TREINAR NOVATO COM PACIÊNCIA.", task:"Explique processos sem pressa ou ironia para quem está chegando.", why:"Discipulado também acontece no ofício.", ref:"1 Tessalonicenses 5:14" },
-      { where:"RUA E SOCIEDADE", title:"RESPEITAR SINALIZAÇÃO DE OBRA.", task:"Siga desvios e limites indicados com atenção.", why:"Ordem protege vidas.", ref:"Romanos 13:1" },
-      { where:"AMIZADES", title:"DAR OUVIDO SEM JULGAR DE CIMA.", task:"Ouça a queda de um amigo com humildade, não com superioridade.", why:"Graça restaura quem tropeça.", ref:"Gálatas 6:1" },
-      { where:"CARÁTER PESSOAL", title:"MANTER PALAVRA EM PEQUENO FAVOR.", task:"Faça o favor combinado mesmo que já não dê vontade.", why:"Fidelidade constrói nome limpo.", ref:"Mateus 5:37" },
-      { where:"AMOR AO PRÓXIMO", title:"REPARTIR TEMPO COM QUEM PRECISA DE APOIO.", task:"Ajude um conhecido com mudança, organização ou recado.", why:"Amor se prova em ação.", ref:"1 João 3:18" },
-      { where:"FAMÍLIA", title:"PEDIR BÊNÇÃO OU PERDÃO NO LAR.", task:"Pratique reconciliação simples com pais ou irmãos hoje.", why:"Paz no lar é tesouro.", ref:"Romanos 12:18" },
-      { where:"ESCOLA", title:"VALORIZAR ESFORÇO DE COLEGAS TÍMIDOS.", task:"Dê espaço para que participem sem constrangimento.", why:"Acolhimento revela maturidade.", ref:"Filipenses 2:4" },
-      { where:"TRABALHO", title:"DOCUMENTAR DECISÕES IMPORTANTES.", task:"Registre combinados por escrito para evitar ruído futuro.", why:"Clareza protege relações.", ref:"Provérbios 15:22" },
-      { where:"RUA E SOCIEDADE", title:"EVITAR FAROL ALTO OU BUZINA INDEVIDA.", task:"Dirija ou pedale com atenção ao conforto dos outros.", why:"Pequenos cuidados somam paz.", ref:"Mateus 7:12" },
-      { where:"AMIZADES", title:"NÃO EXPOR FRAGILIDADE DE AMIGO.", task:"Guarde o que foi dito em confiança, sem comentários paralelos.", why:"Lealdade sustenta confiança.", ref:"Provérbios 20:19" },
-      { where:"CARÁTER PESSOAL", title:"REVISAR PRÓPRIA LINGUAGEM EM GRUPO.", task:"Evite sarcasmo, apelidos duros e deboche hoje.", why:"Fala limpa edifica.", ref:"Efésios 4:29" },
-      { where:"AMOR AO PRÓXIMO", title:"SOCORRER QUEM ESTÁ EM APERTO PRÁTICO.", task:"Ajude com transporte, recado ou item essencial.", why:"Misericórdia é imediata.", ref:"Lucas 10:37" },
-      { where:"FAMÍLIA", title:"PARTICIPAR DO CUIDADO DE UM PET OU PLANTA.", task:"Assuma sem cobrança o cuidado diário combinado em casa.", why:"Responsabilidade se treina no simples.", ref:"Gênesis 2:15" },
-      { where:"ESCOLA", title:"CORRIGIR RUMORES NA TURMA.", task:"Desminta boatos injustos sobre colegas com serenidade.", why:"Verdade protege inocentes.", ref:"Provérbios 12:17" },
-      { where:"TRABALHO", title:"CUMPRIR PROTOCOLO MESMO SOB PRESSA.", task:"Não pule conferência final de qualidade ou segurança.", why:"Excelência resiste à pressa.", ref:"Colossenses 3:23" },
-      { where:"RUA E SOCIEDADE", title:"DAR ESPAÇO PARA QUEM MANOBRA.", task:"Aguarde com paciência veículo ou bicicleta estacionando.", why:"Paciência evita acidentes.", ref:"Romanos 12:10" },
-      { where:"AMIZADES", title:"CELEBRAR AMIGO SEM COMPARAÇÃO.", task:"Alegre-se de verdade com a vitória do outro.", why:"Amor não é invejoso.", ref:"1 Coríntios 13:4" },
-      { where:"CARÁTER PESSOAL", title:"ASSUMIR ATRASO SEM CULPAR OUTROS.", task:"Diga 'eu me atrasei' e ajuste o próximo passo.", why:"Honestidade encerra desculpas.", ref:"Provérbios 28:13" },
-      { where:"AMOR AO PRÓXIMO", title:"OUVIR ALGUÉM SOBRECARREGADO HOJE.", task:"Reserve atenção real para quem está exausto.", why:"Compaixão alivia fardos.", ref:"Gálatas 6:2" },
-      { where:"FAMÍLIA", title:"EVITAR TOM DE COBRANÇA NO LAR.", task:"Peça ajuda com gentileza em vez de ordem seca.", why:"Respeito transforma o clima.", ref:"Provérbios 15:1" },
-      { where:"ESCOLA", title:"PARTILHAR RECURSOS DE ESTUDO.", task:"Divida material extra com quem precisa na hora da aula.", why:"Generosidade fortalece a turma.", ref:"1 Pedro 4:10" },
-      { where:"TRABALHO", title:"DEVOLVER RETORNO NO MESMO DIA.", task:"Responda pendências pendentes para não travar o fluxo.", why:"Diligência honra a equipe.", ref:"Provérbios 22:29" },
-      { where:"RUA E SOCIEDADE", title:"MANTER CALMA EM FILA DEMORADA.", task:"Evite destratar atendente ou caixa por demora do sistema.", why:"Paciência honra o próximo.", ref:"Colossenses 3:12" },
-      { where:"AMIZADES", title:"PERDOAR FALHA ANTIGA DE AMIGO.", task:"Deixe ir mágoa guardada e trate com lealdade.", why:"Perdão liberta os dois.", ref:"Efésios 4:32" },
-      { where:"CARÁTER PESSOAL", title:"LIMITAR CONSUMO DE NOTÍCIAS TÓXICAS.", task:"Evite passar horas alimentando indignação sem ação.", why:"Mente serena gera paz.", ref:"Filipenses 4:8" },
-      { where:"AMOR AO PRÓXIMO", title:"CONTRIBUIR COM CESTAS OU DOAÇÕES.", task:"Ajude a entregar ou separar mantimentos úteis.", why:"Fé ativa se vê no cuidado.", ref:"Tiago 2:16" },
-      { where:"FAMÍLIA", title:"FAZER A CAMA E ORGANIZAR O CANTINHO.", task:"Cuide do seu espaço sem precisar de lembrete.", why:"Ordem começa em você.", ref:"1 Coríntios 14:40" },
-      { where:"ESCOLA", title:"INCLUIR QUEM ERROU A APRESENTAÇÃO.", task:"Apoie o colega que travou na frente da sala.", why:"Misericórdia vence o deboche.", ref:"Romanos 15:7" },
-      { where:"TRABALHO", title:"RESPEITAR ORÇAMENTO E RECURSOS.", task:"Evite desperdício de insumos, impressões ou materiais.", why:"Mordomia fiel importa.", ref:"Lucas 16:10" },
-      { where:"RUA E SOCIEDADE", title:"AJUDAR COM CARRINHO OU PORTA.", task:"Segure a porta para quem está com mãos ocupadas.", why:"Gentileza é linguagem universal.", ref:"Hebreus 13:2" },
-      { where:"AMIZADES", title:"CONFIRMAR PRESENÇA COM ANTECEDÊNCIA.", task:"Avise se não puder ir, respeitando o planejado.", why:"Palavra firme gera confiança.", ref:"Mateus 5:37" },
-      { where:"CARÁTER PESSOAL", title:"RECONHECER ORGULHO ANTES DE FALAR.", task:"Baixe a guarda quando perceber vontade de humilhar.", why:"Humildade antecede a honra.", ref:"Provérbios 15:33" },
-      { where:"AMOR AO PRÓXIMO", title:"DAR ATENÇÃO A QUEM PEDIU AJUDA.", task:"Responda com presença quem buscou socorro hoje.", why:"Amor não ignora o clamor.", ref:"1 João 3:17" },
-      { where:"FAMÍLIA", title:"OUVIR HISTÓRIA DOS PAIS SEM PRESSA.", task:"Dedique minutos reais para ouvir quem te gerou.", why:"Honra cria memória viva.", ref:"Efésios 6:2" },
-      { where:"ESCOLA", title:"RECUSE PARTICIPAR DE FOFOCA EM GRUPO.", task:"Não curta nem encaminhe mensagem que expõe alguém.", why:"Lealdade rejeita covardia.", ref:"Provérbios 16:28" },
-      { where:"TRABALHO", title:"ENTREGAR COM ACABAMENTO LIMPO.", task:"Revise formatação, nomes e valores antes de fechar.", why:"Cuidado honra quem recebe.", ref:"Colossenses 3:23" },
-      { where:"RUA E SOCIEDADE", title:"CEDER ESPAÇO EM CRUZAMENTO.", task:"Facilite a passagem segura em vias movimentadas.", why:"Prudência é amor prático.", ref:"Romanos 13:10" },
-      { where:"AMIZADES", title:"PROCURAR QUEM ESTÁ EM FASE DURA.", task:"Mande apoio concreto sem esperar retorno.", why:"Amizade fiel aparece na dor.", ref:"Provérbios 17:17" },
-      { where:"CARÁTER PESSOAL", title:"GUARDAR SILÊNCIO QUANDO IRRITADO.", task:"Evite escrever ou falar no calor da raiva hoje.", why:"Domínio próprio evita ruínas.", ref:"Tiago 1:19-20" },
-      { where:"AMOR AO PRÓXIMO", title:"DOAR ROUPA LIMPA E EM BOM ESTADO.", task:"Separe peça que serve bem a quem precisa.", why:"Generosidade dá dignidade.", ref:"Lucas 3:11" },
-      { where:"FAMÍLIA", title:"ASSUMIR TAREFA QUE SOBROU EM CASA.", task:"Finalize o que ficou pendente no fim do dia.", why:"Serviço sustenta o lar.", ref:"João 13:14" },
-      { where:"ESCOLA", title:"ELENCO JUSTO EM TRABALHO DE EQUIPE.", task:"Distribua tarefas de forma equilibrada entre todos.", why:"Justiça constrói confiança.", ref:"Filipenses 2:3-4" },
-      { where:"TRABALHO", title:"MANTER SIGILO SOBRE DADOS SENSÍVEIS.", task:"Proteja informações confidenciais de clientes e colegas.", why:"Integridade é inegociável.", ref:"Provérbios 11:13" },
-      { where:"RUA E SOCIEDADE", title:"RECOLHER EMBALAGEM VOANDO NA VIA.", task:"Jogue no lixo adequado para manter o bairro limpo.", why:"Zelo público é testemunho.", ref:"Gênesis 2:15" },
-      { where:"AMIZADES", title:"PEDIR DESCULPAS POR IMPACIÊNCIA.", task:"Reconheça tom ríspido com amigo sem rodeios.", why:"Humildade cura relações.", ref:"Mateus 5:24" },
-      { where:"CARÁTER PESSOAL", title:"RESPEITAR LIMITE DE TEMPO EM TELAS.", task:"Desconecte no horário combinado com você mesmo.", why:"Autocontrole traz liberdade.", ref:"1 Coríntios 6:12" },
-      { where:"AMOR AO PRÓXIMO", title:"ACOMPANHAR ALGUÉM COM DIFICULDADE.", task:"Esteja presente em consulta, fila ou decisão difícil.", why:"Compaixão caminha junto.", ref:"Gálatas 6:2" },
-      { where:"FAMÍLIA", title:"ENCERRAR O DIA COM GRATIDÃO NO LAR.", task:"Diga obrigado por algo específico vivido hoje em casa.", why:"Gratidão encerra tensões.", ref:"1 Tessalonicenses 5:18" },
-      { where:"ESCOLA", title:"NÃO APROVEITAR ERRO DE COLEGA.", task:"Evite zombaria quando alguém tropeçar na resposta.", why:"Respeito mantém união.", ref:"Romanos 12:10" },
-      { where:"TRABALHO", title:"COMUNICAR ATRASO COM ANTECEDÊNCIA.", task:"Avise assim que perceber risco de atraso real.", why:"Honestidade evita surpresas.", ref:"Efésios 4:25" },
-      { where:"RUA E SOCIEDADE", title:"DAR PASSAGEM A VEÍCULO DE EMERGÊNCIA.", task:"Facilite ao máximo o caminho em vias públicas.", why:"Amor ao próximo salva vidas.", ref:"Romanos 13:10" },
-      { where:"AMIZADES", title:"NÃO JULGAR QUEM ESTÁ RECOMEÇANDO.", task:"Apoie quem tenta mudar de rota com paciência.", why:"Graça dá segunda chance.", ref:"Colossenses 3:13" },
-      { where:"CARÁTER PESSOAL", title:"PRATICAR VERDADE SEM MEIA-PALAVRA.", task:"Seja claro e sincero em cada resposta do dia.", why:"Integridade firma o caráter.", ref:"Mateus 5:37" },
-      { where:"AMOR AO PRÓXIMO", title:"SERVIR SEM BUSCAR RECONHECIMENTO.", task:"Faça um bem discreto e não comente com ninguém.", why:"O Pai vê no oculto.", ref:"Mateus 6:4" },
-      { where:"FAMÍLIA", title:"OUVIR OPINIÃO DOS PAIS COM RESPEITO.", task:"Escute até o fim antes de apresentar seu ponto.", why:"Honra abre caminhos.", ref:"Provérbios 1:8" },
-      { where:"ESCOLA", title:"INCLUIR QUEM FICOU SEM GRUPO.", task:"Abra espaço para quem está sozinho na atividade.", why:"Inclusão reflete Cristo.", ref:"Romanos 15:7" },
-      { where:"TRABALHO", title:"MANTER ORGANIZAÇÃO DE ARQUIVOS.", task:"Nomeie e guarde documentos para facilitar a equipe.", why:"Ordem serve a todos.", ref:"1 Coríntios 14:40" },
-      { where:"RUA E SOCIEDADE", title:"AJUDAR QUEM TEM SACOLAS PESADAS.", task:"Ofereça apoio na subida ou na travessia.", why:"Bondade é prática.", ref:"Lucas 10:33-35" },
-      { where:"AMIZADES", title:"MANTER LEALDADE NA AUSÊNCIA.", task:"Defenda o amigo quando falarem mal dele.", why:"Amizade verdadeira é firme.", ref:"Provérbios 17:17" },
-      { where:"CARÁTER PESSOAL", title:"CONTROLAR RESPOSTA EM DISCUSSÃO.", task:"Mantenha voz firme e serena sem ofender.", why:"Paz vence a contenda.", ref:"Provérbios 15:1" },
-      { where:"AMOR AO PRÓXIMO", title:"DOAR TEMPO PARA QUEM PRECISA.", task:"Dedique escuta real a alguém em aflição.", why:"Amor se doa em tempo.", ref:"1 João 3:18" },
-      { where:"FAMÍLIA", title:"ASSUMIR ERRO SEM CULPAR IRMÃOS.", task:"Reconheça sua parcela no desentendimento de hoje.", why:"Humildade traz paz ao lar.", ref:"Provérbios 28:13" },
-      { where:"ESCOLA", title:"RESPONDER COM ÉTICA EM AVALIAÇÃO.", task:"Faça o que é justo mesmo sem vigilância.", why:"Caráter não depende de fiscal.", ref:"Lucas 16:10" },
-      { where:"TRABALHO", title:"SERVIR COM MESMO ZELO EM TUDO.", task:"Cuide das pequenas tarefas como das grandes.", why:"Fidelidade abre portas.", ref:"Colossenses 3:23" },
-      { where:"RUA E SOCIEDADE", title:"RESPEITAR LIMITE DE VELOCIDADE.", task:"Dirija ou pedale com prudência no bairro.", why:"Amor protege vidas.", ref:"Romanos 13:8" },
-      { where:"AMIZADES", title:"DAR O PRIMEIRO PASSO NO PERDÃO.", task:"Procure resolver ruído antigo com sinceridade.", why:"Reconciliação é evangelho.", ref:"Mateus 5:23-24" },
-      { where:"CARÁTER PESSOAL", title:"PRATICAR SILÊNCIO E EXAME DIÁRIO.", task:"Avalie suas atitudes antes de dormir com honestidade.", why:"Crescimento exige consciência.", ref:"Salmos 4:4" },
-      { where:"AMOR AO PRÓXIMO", title:"PARTILHAR O QUE TEM COM QUEM FALTA.", task:"Apoie com alimento, item ou gesto concreto.", why:"Misericórdia sustenta o próximo.", ref:"Tiago 2:15-16" },
+      {
+        where: "FAMÍLIA",
+        title: "Escuta sem interrupções",
+        task: "Reserve 10 minutos hoje para ouvir alguém da sua casa sem olhar o celular.",
+        why: "Atenção plena constrói confiança e reduz conflitos silenciosos.",
+        ref: "Tiago 1:19"
+      },
+      {
+        where: "AMOR AO PRÓXIMO",
+        title: "Palavra de incentivo",
+        task: "Envie uma mensagem sincera de apoio para alguém que está passando por uma fase difícil.",
+        why: "Encorajamento prático sustenta quem está cansado.",
+        ref: "1 Tessalonicenses 5:11"
+      },
+      {
+        where: "CARÁTER PESSOAL",
+        title: "Honestidade nos detalhes",
+        task: "Corrija um pequeno erro ou atraso seu sem transferir a culpa.",
+        why: "Integridade se prova nas decisões pequenas do cotidiano.",
+        ref: "Lucas 16:10"
+      }
+    ];
+
+    const STORAGE_KEY = "missoes_diarias_state_v1";
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        return {
+          day: Number.isInteger(raw.day) ? raw.day : 1,
+          acceptedDays: Array.isArray(raw.acceptedDays) ? raw.acceptedDays : [],
+          doneDays: Array.isArray(raw.doneDays) ? raw.doneDays : [],
+          notes: raw.notes && typeof raw.notes === "object" ? raw.notes : {}
+        };
+      } catch {
+        return { day: 1, acceptedDays: [], doneDays: [], notes: {} };
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getMissionByDay(day) {
+      const idx = ((day - 1) % MISSIONS.length + MISSIONS.length) % MISSIONS.length;
+      return MISSIONS[idx];
+    }
+
+    function render() {
+      const m = getMissionByDay(state.day);
+      const isAccepted = state.acceptedDays.includes(state.day);
+      const isDone = state.doneDays.includes(state.day);
+
+      document.getElementById("mission-where").textContent = m.where;
+      document.getElementById("mission-day-label").textContent =
+        `Dia ${state.day}${isDone ? " • Concluída" : isAccepted ? " • Aceita" : ""}`;
+      document.getElementById("mission-title").textContent = m.title;
+      document.getElementById("mission-task").textContent = m.task;
+      document.getElementById("mission-why").textContent = `Por que importa: ${m.why}`;
+      document.getElementById("mission-ref").textContent = `Referência: ${m.ref}`;
+      document.getElementById("mission-note").value = state.notes[state.day] || "";
+
+      const historyEl = document.getElementById("mission-history");
+      if (!state.doneDays.length) {
+        historyEl.innerHTML = "<p>Nenhuma missão concluída ainda.</p>";
+      } else {
+        historyEl.innerHTML = [...state.doneDays]
+          .sort((a, b) => b - a)
+          .map((d) => {
+            const item = getMissionByDay(d);
+            const note = state.notes[d] ? `<br><small>Relato: ${escapeHtml(state.notes[d])}</small>` : "";
+            return `<div class="history-item"><strong>Dia ${d}</strong> — ${escapeHtml(item.title)} (${escapeHtml(item.where)})${note}</div>`;
+          })
+          .join("");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    document.getElementById("mission-note").addEventListener("input", (e) => {
+      state.notes[state.day] = e.target.value;
+      saveState();
+    });
+
+    document.getElementById("btn-accept").addEventListener("click", () => {
+      if (!state.acceptedDays.includes(state.day)) state.acceptedDays.push(state.day);
+      saveState();
+      render();
+    });
+
+    document.getElementById("btn-done").addEventListener("click", () => {
+      if (!state.doneDays.includes(state.day)) state.doneDays.push(state.day);
+      saveState();
+      render();
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      state.day = Math.max(1, state.day - 1);
+      saveState();
+      render();
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      state.day += 1;
+      saveState();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
