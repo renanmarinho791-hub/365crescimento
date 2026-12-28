@@ -224,6 +224,7 @@
     .btn.ghost { background: rgba(255,255,255,0.06); color: var(--ink); border: 1px solid var(--line); }
     .btn.ok { background: rgba(34, 184, 255, 0.18); color: var(--cyan); border: 1px solid var(--cyan); }
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+    .inicio-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 
     input, select, textarea {
       width: 100%;
@@ -442,6 +443,14 @@
     function skipToNextDay() {
       if (s.day >= s.plan) return;
       s.day = Math.min(s.plan, s.day + 1);
+      showPostReadUpgrade = false;
+      confirmMissionPrompt = false;
+      save();
+    }
+
+    function skipToPreviousDay() {
+      if (s.day <= 1) return;
+      s.day = Math.max(1, s.day - 1);
       showPostReadUpgrade = false;
       confirmMissionPrompt = false;
       save();
@@ -702,9 +711,12 @@
       if (s.tab === "INÍCIO") {
         view = `
           <div class="card poster-inicio">
-            <div class="row" style="justify-content:space-between;margin-top:0">
+            <div class="row" style="justify-content:space-between;align-items:flex-start;margin-top:0">
               <div class="spray-tag">DIA ${String(s.day).padStart(3,"0")} · PLANO ${s.plan}</div>
-              <button type="button" class="btn ghost" style="padding:6px 12px" ${s.day >= s.plan ? "disabled" : ""} onclick="skipToNextDay()">Pular para o próximo dia →</button>
+              <div class="inicio-actions">
+                <button type="button" class="btn ghost" style="padding:6px 12px" ${s.day >= s.plan ? "disabled" : ""} onclick="skipToNextDay()">Pular para o próximo dia →</button>
+                <button type="button" class="btn ghost" style="padding:6px 12px" ${s.day <= 1 ? "disabled" : ""} onclick="skipToPreviousDay()">← Voltar para o dia anterior</button>
+              </div>
             </div>
             <div class="street-title">Olá, <span class="hi">${esc(s.userName || "Jovem")}!</span></div>
             <p class="muted">Uma geração que não apenas conhece Jesus. Uma geração que permanece.</p>
