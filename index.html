@@ -371,6 +371,11 @@
       d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
       return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
     }
+    function getCalendarDayNumber(date = new Date()) {
+      const start = new Date(date.getFullYear(), 0, 0);
+      const diff = (new Date(date.getFullYear(), date.getMonth(), date.getDate()) - start) / 86400000;
+      return Math.max(1, Math.floor(diff));
+    }
 
     const DEF = {
       userName: "", onboarded: false, gate: "hero", plan: 365, tab: "INÍCIO", day: 1,
@@ -433,6 +438,14 @@
     }
     function persistOnly() { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
     function save() { persistOnly(); render(); }
+
+    function skipToNextDay() {
+      if (s.day >= s.plan) return;
+      s.day = Math.min(s.plan, s.day + 1);
+      showPostReadUpgrade = false;
+      confirmMissionPrompt = false;
+      save();
+    }
 
     function syncPrayerStepDom() {
       const dir = PRAYER_DIRECTIONS[s.prayerStepIndex];
@@ -654,6 +667,7 @@
       }
 
       const weekKey = getWeekKey();
+      const calendarDay = getCalendarDayNumber();
       const dayCaps = sliceForDay(s.day, s.plan);
       const doneInDay = dayCaps.filter(c => s.checkedCaps.includes(c)).length;
       const allCapsChecked = doneInDay === dayCaps.length;
@@ -676,7 +690,7 @@
         !fastDone && { label: "Seu jejum semanal ainda está pendente nesta semana (seg–dom).", tab: "CONSAGRAÇÃO", cta: "Ir para Jejum" }
       ].filter(Boolean);
 
-      const dailyWord = DAILY_WORDS[(s.day - 1) % DAILY_WORDS.length];
+      const dailyWord = DAILY_WORDS[(calendarDay - 1) % DAILY_WORDS.length];
       const mission = MISSIONS[(s.day - 1) % MISSIONS.length];
       const accepted = !!s.missionAccepted[s.day];
       const savedExp = (s.missionHistory.find(h => h.day === s.day) || {}).text || "";
@@ -688,7 +702,10 @@
       if (s.tab === "INÍCIO") {
         view = `
           <div class="card poster-inicio">
-            <div class="spray-tag">DIA ${String(s.day).padStart(3,"0")} · PLANO ${s.plan}</div>
+            <div class="row" style="justify-content:space-between;margin-top:0">
+              <div class="spray-tag">DIA ${String(s.day).padStart(3,"0")} · PLANO ${s.plan}</div>
+              <button type="button" class="btn ghost" style="padding:6px 12px" ${s.day >= s.plan ? "disabled" : ""} onclick="skipToNextDay()">Pular para o próximo dia →</button>
+            </div>
             <div class="street-title">Olá, <span class="hi">${esc(s.userName || "Jovem")}!</span></div>
             <p class="muted">Uma geração que não apenas conhece Jesus. Uma geração que permanece.</p>
             <div class="grid-2">
@@ -698,7 +715,7 @@
               <div class="tile ${fastDone?"done":""}" onclick="s.tab='CONSAGRAÇÃO';save()"><strong>Jejum Semanal</strong><span>${fastDone?"CONCLUÍDO ✓":"PENDENTE"}</span></div>
             </div>
             <div class="torn-quote">
-              <div class="kicker">Frase do dia · Dia ${String(s.day).padStart(2,"0")}</div>
+              <div class="kicker">Frase do dia · Dia ${String(calendarDay).padStart(3,"0")}</div>
               <blockquote>“${dailyWord.text}”</blockquote>
               <cite>${dailyWord.ref}</cite>
             </div>
