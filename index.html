@@ -32,4 +32,145 @@
       background:
         radial-gradient(circle at 80% 10%, rgba(2, 132, 199, 0.24), transparent 42%),
         repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0 1px, transparent 1px 3px),
-        linear-gradient(180deg, #0b1019 0%,
+        linear-gradient(180deg, #0b1019 0%, var(--black) 65%);
+    }
+    body.light-mode {
+      --black: #eef2f6;
+      --paper: #ffffff;
+      --surface: #e6ecf2;
+      --ink: #070d16;
+      --offwhite: #1e293b;
+      --muted: #475569;
+      --line: rgba(7, 13, 22, 0.16);
+    }
+
+    .hero-gate {
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 34px 20px 48px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(5,7,12,0.34) 0%, rgba(5,7,12,0.97) 74%),
+        url("assets/jesus-oracao-street.jpg") center 18% / cover no-repeat,
+        radial-gradient(circle at 70% 20%, rgba(2,132,199,0.45), var(--black) 68%);
+    }
+    .gate-box { max-width: 700px; width: 100%; margin: 0 auto; position: relative; z-index: 2; }
+
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(5, 7, 12, 0.93);
+      border-bottom: 1px solid var(--line);
+      padding: 11px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 10px; }
+    .brand-365 {
+      font-family: var(--font-street);
+      font-size: 21px;
+      line-height: 0.92;
+      color: var(--ink);
+      transform: rotate(-2.5deg);
+      text-shadow: 0 3px 0 var(--electric);
+    }
+    .brand-365 small { display: block; font-family: var(--font-cond); font-size: 9px; letter-spacing: 0.18em; color: var(--cyan); }
+    header .sub { font-size: 11px; color: var(--muted); max-width: 340px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    main { max-width: 740px; margin: 0 auto; padding: 16px 14px 108px; }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(175deg, rgba(17, 23, 34, 0.95), rgba(5, 7, 12, 0.99));
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--electric);
+      border-radius: 20px;
+      padding: 22px 18px;
+      margin-bottom: 16px;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.12;
+      background:
+        radial-gradient(circle at 88% 12%, var(--cyan), transparent 36%),
+        repeating-linear-gradient(-35deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 9px);
+    }
+    .card > * { position: relative; z-index: 1; }
+
+    .poster-inicio {
+      border-left-color: var(--cyan);
+      background:
+        linear-gradient(180deg, rgba(5,7,12,0.58) 0%, rgba(5,7,12,0.97) 84%),
+        url("assets/jesus-oracao-street.jpg") center 14% / cover no-repeat,
+        linear-gradient(170deg, rgba(17, 23, 34, 0.96), rgba(5, 7, 12, 0.99));
+    }
+    .poster-biblia {
+      border-left-color: var(--cyan);
+      background:
+        linear-gradient(180deg, rgba(5,7,12,0.78) 0%, rgba(5,7,12,0.98) 88%),
+        url("assets/jesus-discipulos-gravura.jpg") center 10% / cover no-repeat;
+    }
+    .poster-missoes {
+      border-left-color: #38bdf8;
+      background:
+        linear-gradient(180deg, rgba(5,7,12,0.74) 0%, rgba(5,7,12,0.98) 90%),
+        repeating-linear-gradient(90deg, rgba(34,184,255,0.05) 0 2px, transparent 2px 26px);
+    }
+    .poster-pessoas {
+      border-left-color: var(--cyan);
+      background:
+        linear-gradient(180deg, rgba(5,7,12,0.78) 0%, rgba(5,7,12,0.98) 90%),
+        url("assets/jesus-discipulos-gravura.jpg") center 28% / cover no-repeat;
+    }
+    .poster-prayer {
+      border-left-color: var(--cyan);
+      background:
+        linear-gradient(180deg, rgba(5,7,12,0.58) 0%, rgba(5,7,12,0.97) 86%),
+        url("assets/jesus-oracao-street.jpg") center 16% / cover no-repeat;
+    }
+
+    .spray-tag {
+      display: inline-block;
+      font-family: var(--font-cond);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fff;
+      background: linear-gradient(95deg, var(--electric), var(--cyan));
+      padding: 5px 12px;
+      border-radius: 3px 12px 4px 10px;
+      transform: skewX(-8deg) rotate(-1deg);
+      margin-bottom: 10px;
+    }
+    .street-title {
+      font-family: var(--font-street);
+      font-size: clamp(28px, 7vw, 44px);
+      line-height: 1.04;
+      margin: 4px 0 10px;
+      color: var(--ink);
+      transform: rotate(-1.2deg);
+    }
+    .street-title .hi { color: var(--cyan); }
+    h1 { font-family: var(--font-cond); font-size: clamp(32px, 6.5vw, 52px); line-height: 1.02; text-transform: uppercase; margin: 0 0 10px; }
+    h2 { font-family: var(--font-cond); font-size: clamp(21px, 4.5vw, 27px); letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 6px; }
+    h3 { font-family: var(--font-cond); font-size: 18px; letter-spacing: 0.03em; text-transform: uppercase; margin: 0 0 6px; }
+    p { margin: 0 0 10px; font-size: 14px; line-height: 1.62; color: var(--offwhite); }
+    .muted { color: var(--muted); }
+    .quote { border-left: 3px solid var(--cyan); padding-left: 13px; color: var(--ink); font-size: 14px; }
+    .verse-ref {
+      display: inline-block;
+      margin-top: 6px;
+      font-family: var(--font-cond);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      border-bottom: 1px dashed var(--line-blue);
+      padding-bottom:
