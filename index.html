@@ -336,22 +336,30 @@
       { text: "Lancem sobre ele toda a sua ansiedade, porque ele tem cuidado de vocês.", ref: "1 Pedro 5:7" }
     ];
 
-    // Banco de 365 missões diárias não-cíclicas (7 eixos: Família, Escola, Trabalho, Amizades, Sociedade, Caráter Pessoal, Amor ao Próximo)
-    const MISSION_CATALOG = [
-      { where:"FAMÍLIA", title:"ESCUTA SEM TELA NA MESA", task:"Durante uma refeição ou conversa em casa, deixe o celular fora do alcance e responda com perguntas que mostrem interesse real.", why:"Honrar quem convive com você começa por dar presença integral.", ref:"Tiago 1:19" },
-      { where:"ESCOLA", title:"INCLUA QUEM FICOU DE FORA", task:"Chame para o grupo, fila ou lanche alguém que costuma ficar isolado, sem fazer alarde.", why:"Jesus enxergava quem a multidão ignorava.", ref:"Romanos 15:7" },
-      { where:"TRABALHO", title:"ENTREGA COMO PARA CRISTO", task:"Revise uma tarefa ou atividade pendente com capricho extra mesmo sem cobrança do líder.", why:"Fidelidade nos bastidores revela o senhorio de Jesus.", ref:"Colossenses 3:23" },
-      { where:"AMIZADES", title:"CORTE A FOFOCA NA RAIZ", task:"Quando alguém falar mal de um ausente, mude o assunto ou apresente um fato justo sobre a pessoa.", why:"Lealdade protege reputações quando ninguém está vigiando.", ref:"Provérbios 11:13" },
+    // Banco universal de 365 missões diárias (qualquer pessoa, independente de estudar):
+    // casa, trabalho/ofício, rua, transporte, fila, vizinhança, família, amizades e caráter.
+    const UNIVERSAL_MISSIONS_BASE = [
+      { where:"CASA", title:"ESCUTA SEM TELA NA MESA", task:"Durante uma refeição ou conversa em casa, guarde o celular e responda com perguntas que mostrem atenção real.", why:"Honrar quem convive com você começa por dar presença inteira.", ref:"Tiago 1:19" },
+      { where:"RUA", title:"SOCORRO PRÁTICO NO CAMINHO", task:"Ajude alguém com sacolas pesadas, degrau, troco ou orientação clara sem esperar agradecimento público.", why:"O próximo de Jesus aparece no meio do trajeto comum.", ref:"Lucas 10:33-35" },
+      { where:"TRABALHO", title:"ENTREGA COMO PARA CRISTO", task:"Faça a tarefa ou atendimento de hoje com capricho extra mesmo sem ninguém cobrando ou vigiando.", why:"Fidelidade nos bastidores revela o senhorio de Jesus.", ref:"Colossenses 3:23" },
+      { where:"AMIZADES", title:"CORTE A FOFOCA NA RAIZ", task:"Quando alguém falar mal de quem não está presente, mude o assunto ou traga um fato justo sobre a pessoa.", why:"Lealdade protege reputações quando ninguém está fiscalizando.", ref:"Provérbios 11:13" },
       { where:"SOCIEDADE", title:"CEDER ESPAÇO SEM PRESSA", task:"Abra porta, ceda assento ou aguarde na fila com calma e um cumprimento respeitoso.", why:"Mansidão em público muda o clima de espaços comuns.", ref:"Filipenses 2:4" },
-      { where:"CARÁTER PESSOAL", title:"ASSUMA O ERRO SEM DESCULPA", task:"Peça perdão direto por um atraso, esquecimento ou tom duro, sem culpar o cansaço ou terceiros.", why:"Verdade sem defesa constrói integridade duradoura.", ref:"Provérbios 28:13" },
-      { where:"AMOR AO PRÓXIMO", title:"SOCORRO PRÁTICO NO CAMINHO", task:"Ajude alguém com sacolas, degrau, troco ou informação clara sem esperar agradecimento público.", why:"O próximo de Jesus aparece no meio do trajeto comum.", ref:"Lucas 10:33-35" },
-      { where:"FAMÍLIA", title:"TAREFA INVISÍVEL ASSUMIDA", task:"Faça uma obrigação da casa que normalmente sobra para outro familiar, sem avisar antes.", why:"Servir no lar tira o amor do discurso e coloca na prática.", ref:"Gálatas 5:13" },
-      { where:"ESCOLA", title:"RESPOSTA FIRME SEM DEBOCHE", task:"Diante de provocação ou piada pesada na sala, responda com calma e limite claro, sem revide.", why:"Domínio próprio impede que o ambiente dite seu caráter.", ref:"Provérbios 15:1" },
-      { where:"TRABALHO", title:"PASSAGEM DE BASTÃO LIMPA", task:"Deixe anotações objetivas para quem assume o próximo turno ou etapa, evitando retrabalho.", why:"Organização a serviço do outro é forma concreta de amar.", ref:"1 Coríntios 14:40" },
-      { where:"AMIZADES", title:"PERGUNTAR COMO ESTÁ DE VERDADE", task:"Mande mensagem para um amigo distante sem pedir favor, apenas ouvindo como ele tem lidado com a semana.", why:"Amizade cristã caminha junto mesmo fora do holofote.", ref:"1 Tessalonicenses 5:11" },
+      { where:"CARÁTER PESSOAL", title:"ASSUMA O ERRO SEM DESCULPA", task:"Peça perdão direto por um atraso, esquecimento ou tom duro, sem culpar cansaço ou terceiros.", why:"Verdade sem defesa constrói integridade duradoura.", ref:"Provérbios 28:13" },
+      { where:"AMOR AO PRÓXIMO", title:"PALAVRA QUE SUSTENTA", task:"Mande mensagem ou fale pessoalmente agradecendo o esforço de alguém que costuma ser cobrado.", why:"Encorajamento intencional levanta quem está exausto.", ref:"Efésios 4:29" },
+      { where:"CASA", title:"TAREFA INVISÍVEL ASSUMIDA", task:"Faça uma obrigação da casa que normalmente sobra para outro morador, sem avisar antes.", why:"Servir no lar tira o amor do discurso e coloca na prática.", ref:"Gálatas 5:13" },
+      { where:"RUA", title:"RESPEITO A QUEM SERVE NA RUA", task:"Olhe nos olhos e cumprimente pelo nome ou com gentileza quem limpa, entrega, dirige ou vigia o bairro.", why:"Dignidade humana não depende de cargo nem renda.", ref:"1 Pedro 2:17" },
+      { where:"TRABALHO", title:"PASSAGEM DE BASTÃO LIMPA", task:"Deixe registro objetivo para quem assume o próximo turno ou etapa, evitando retrabalho.", why:"Organização a serviço do outro é forma concreta de amar.", ref:"1 Coríntios 14:40" },
+      { where:"AMIZADES", title:"PERGUNTAR COMO ESTÁ DE VERDADE", task:"Procure alguém afastado sem pedir favor, apenas ouvindo como tem sido a fase dessa pessoa.", why:"Amizade cristã caminha junto mesmo fora do holofote.", ref:"1 Tessalonicenses 5:11" },
       { where:"SOCIEDADE", title:"CUIDADO COM O BEM COMUM", task:"Recolha embalagem, organize cadeira ou sinalize risco deixado fora do lugar em espaço público.", why:"Mordomia inclui respeitar o que é compartilhado por todos.", ref:"Gênesis 2:15" },
-      { where:"CARÁTER PESSOAL", title:"HONESTIDADE SEM FISCAL", task:"Faça sua lição, medição ou registro de forma íntegra mesmo sabendo que ninguém vai conferir.", why:"O que você faz sozinho define quem você é.", ref:"Lucas 16:10" },
-      { where:"AMOR AO PRÓXIMO", title:"PALAVRA QUE SUSTENTA", task:"Escreva um bilhete ou mensagem específica agradecendo o esforço de alguém que costuma ser cobrado.", why:"Encorajamento intencional levanta quem está exausto.", ref:"Efésios 4:29" }
+      { where:"CARÁTER PESSOAL", title:"HONESTIDADE SEM FISCAL", task:"Cumpra regra, medição, horário ou acerto financeiro de forma justa mesmo sem ninguém conferindo.", why:"O que você faz sozinho define quem você é.", ref:"Lucas 16:10" },
+      { where:"AMOR AO PRÓXIMO", title:"PARTILHA DO QUE É ÚTIL", task:"Ofereça água, guarda-chuva, ferramenta, carona curta ou tempo para quem está em aperto.", why:"Generosidade real aparece na necessidade concreta.", ref:"Lucas 3:11" },
+      { where:"CASA", title:"PACIÊNCIA COM O RITMO DO OUTRO", task:"Espere sem impaciência, suspiro ou ironia alguém mais lento ou confuso dentro de casa.", why:"Misericórdia respeita os limites de quem está ao lado.", ref:"Colossenses 3:12" },
+      { where:"RUA", title:"TRAVESSIA E ACESSO SEGUROS", task:"Pare com calma na faixa, dê margem no trânsito ou segure o elevador para quem vem chegando.", why:"Prudência no deslocamento é amor ao próximo.", ref:"Romanos 13:10" },
+      { where:"TRABALHO", title:"CRÉDITO JUSTO NA EQUIPE", task:"Cite explicitamente quem ajudou ou deu ideia no resultado de hoje, sem puxar o mérito só para você.", why:"Justiça ao dar crédito fortalece confiança.", ref:"Romanos 12:10" },
+      { where:"AMIZADES", title:"SIGILO DE CONFIDÊNCIAS", task:"Guarde o que foi contado em particular e recuse repetir segredos ou prints de terceiros.", why:"Fidelidade sustenta confiança nas relações.", ref:"Provérbios 20:19" },
+      { where:"SOCIEDADE", title:"VAGAS E ASSENTOS LIVRES", task:"Não ocupe lugar, fila preferencial ou rampa reservada a idosos, gestantes ou pessoas com deficiência.", why:"Justiça prática protege os mais vulneráveis.", ref:"Isaías 1:17" },
+      { where:"CARÁTER PESSOAL", title:"CONTENÇÃO DE ALFINETADAS", task:"Guarde comentário ácido disfarçado de brincadeira e responda com clareza limpa.", why:"Controle da fala evita feridas duradouras.", ref:"Tiago 3:2" },
+      { where:"AMOR AO PRÓXIMO", title:"APOIO EM TRÂMITE OU FILA", task:"Ajude vizinho, idoso ou desconhecido a entender aviso, formulário, máquina ou direção.", why:"Amor empresta tempo e competência prática.", ref:"Gálatas 6:10" }
     ];
 
     const MISSION_ANGLES = [
@@ -364,7 +372,15 @@
       "em uma conversa curta",
       "quando estiver cansado",
       "em um detalhe que outros ignoram",
-      "sem buscar crédito por isso"
+      "sem buscar crédito por isso",
+      "no ônibus, trem ou fila",
+      "em casa ou no bairro",
+      "no expediente ou numa tarefa prática",
+      "num encontro rápido",
+      "quando tiver pressa",
+      "sem esperar retorno",
+      "ao resolver um imprevisto",
+      "com tom calmo e direto"
     ];
 
     const MISSION_VERSES = [
@@ -373,17 +389,17 @@
     ];
 
     const MISSIONS = Array.from({ length: 365 }, (_, i) => {
-      const base = MISSION_CATALOG[i % MISSION_CATALOG.length];
-      const angle = MISSION_ANGLES[Math.floor(i / MISSION_CATALOG.length) % MISSION_ANGLES.length];
-      const ref = i < MISSION_CATALOG.length ? base.ref : MISSION_VERSES[i % MISSION_VERSES.length];
+      const base = UNIVERSAL_MISSIONS_BASE[i % UNIVERSAL_MISSIONS_BASE.length];
+      const angle = MISSION_ANGLES[Math.floor(i / UNIVERSAL_MISSIONS_BASE.length) % MISSION_ANGLES.length];
+      const ref = i < UNIVERSAL_MISSIONS_BASE.length ? base.ref : MISSION_VERSES[i % MISSION_VERSES.length];
       const dayNum = i + 1;
-      const isBase = i < MISSION_CATALOG.length;
+      const isBase = i < UNIVERSAL_MISSIONS_BASE.length;
       return {
         where: base.where,
         title: isBase ? base.title : `${base.title} · DIA ${dayNum}`,
         task: isBase
           ? base.task
-          : `${base.task} Pratique isso ${angle}, adaptando o gesto ao cenário real de ${base.where.toLowerCase()}.`,
+          : `${base.task} Viva isso ${angle}, no contexto de ${base.where.toLowerCase()}.`,
         why: base.why,
         ref
       };
