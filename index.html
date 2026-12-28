@@ -340,97 +340,129 @@
       "NA RUA",
       "EM CASA",
       "NO TRABALHO",
-      "NA IGREJA",
+      "NA FACULDADE/ESCOLA",
       "NA TELA E GRUPOS",
       "COM DESCONHECIDOS",
       "AMIZADE E ROLÊ",
       "CARÁTER E FALA"
     ];
 
-    const MISSION_ACTIONS = [
-      { mission: "BATERIA PARA QUEM PRECISA", practice: "Empreste seu carregador, power bank ou roteie internet para alguém travado na rua, faculdade ou encontro." },
-      { mission: "CORTE NO MEME HUMILHANTE", practice: "Quando soltarem piada ridicularizando alguém no grupo, mude o papo ou reaja com zero risada." },
-      { mission: "PASSAGEM E FÔLEGO", practice: "Dê espaço, fila ou assento sem pressa para quem tá carregando peso ou visivelmente exausto no trajeto." },
-      { mission: "CHECK-IN SEM COBRANÇA", practice: "Mande um 'como está seu coração?' para um amigo que sumiu — sem cobrar presença nem fazer sermão." },
-      { mission: "REPASSE QUE SALVA O TURNO", practice: "Deixe o briefing, link ou pendência mastigada para quem pega o próximo plantão ou trabalho em grupo." },
-      { mission: "CONVITE QUE INCLUI", practice: "Se for tomar um café, lanche ou jogar depois do rolê, chame quem sempre fica de fora da mesa." },
-      { mission: "ZERO PRINT EXPOSTO", practice: "Apague ou recuse encaminhar conversa privada, áudio vazado ou foto constrangedora de qualquer pessoa." },
-      { mission: "APARELHO NO BOLSO", practice: "Durante 20 minutos de conversa com seus pais, irmãos ou amigos, deixe o celular virado e dê atenção real." },
-      { mission: "RECONHECIMENTO NA CARA", practice: "Reconheça em voz alta ou por mensagem a bondade, o trabalho e o esforço real de alguém que costuma passar batido." },
-      { mission: "ACOLHIMENTO NA RODA", practice: "Chegue perto de quem entrou quieto ou deslocado na sala, mesa, intervalo ou encontro, puxe conversa simples e faça a pessoa se sentir em casa." },
-      { mission: "GORJETA E RESPEITO", practice: "Trate entregador, caixa ou atendente pelo nome, sem pressa nem ar de superioridade, mesmo quando atrasar." },
-      { mission: "RESPOSTA SEM IRONIA", practice: "Numa cobrança atravessada no WhatsApp ou trabalho, responda objetivo e calmo em vez de devolver deboche." },
-      { mission: "RESGATE DE PROVA OU AVISO", practice: "Mande o resumo, horário de sala ou link da aula para quem faltou por cansaço, trabalho ou ansiedade." },
-      { mission: "LIMPEZA DO PRÓPRIO RASTRO", practice: "Tire bandeja, copo, cabo ou embalagem da mesa antes de levantar — no shopping, sala ou encontro." },
-      { mission: "DEFESA DE QUEM NÃO TÁ", practice: "Se começarem a falar mal de um colega ausente, diga uma verdade justa sobre ele ou saia do assunto." },
-      { mission: "CARONA DE SEGURANÇA", practice: "Se tiver vaga no carro ou moto, ofereça trecho até o ponto iluminado para alguém que voltaria sozinho." },
-      { mission: "FAIXA E PACIÊNCIA", practice: "Pare na faixa, dê seta com calma e não buzine para quem tá errando baliza ou aprendendo a dirigir." },
-      { mission: "PERDÃO SECO", practice: "Peça desculpa direto por um tom grosso de hoje — sem 'mas você também' no final da frase." },
-      { mission: "REFORÇO NOS BASTIDORES", practice: "Ajude a enrolar cabo, guardar cadeira ou limpar pia após o evento sem esperar ninguém chamar." },
-      { mission: "PAUSA NA COMPARAÇÃO", practice: "Hoje, ao ver conquistas ou corpos perfeitos no feed, silencie gatilhos e ore pedindo gratidão pelo seu caminho." },
-      { mission: "LANCHE DO CORRE", practice: "Leve água, fruta ou um lanche simples para alguém que tá emendando estudo, treino ou expediente." },
-      { mission: "OUVIDO SEM SERMÃO", practice: "Quando um amigo desabafar sobre crise, família ou fé, ouça até o fim antes de dar fórmula pronta." },
-      { mission: "CONFERÊNCIA DO TROCO", practice: "Avise o caixa ou amigo se vier a mais no Pix, troco ou divisão de conta — honra vale mais que o ganho." },
-      { mission: "TEXTO QUE ENCORAJA", practice: "Mande uma mensagem curta reconhecendo o esforço, a bondade ou um talento real de alguém que anda inseguro." },
-      { mission: "PASSAGEM NO CORREDOR", practice: "Recolha mochila, caixa ou bicicleta que tranca a saída ou rampa antes que alguém tropece." },
-      { mission: "CONFRONTO A SÓS", practice: "Se um irmão ou amigo te magoou, fale com ele no privado com mansidão em vez de jogar indireta em story." },
-      { mission: "ASSUMIR O BUG", practice: "Errou prazo, compra ou configuração? Avise rápido, assuma a parte e já traga o plano de correção." },
-      { mission: "APOIAR O NOVATO", practice: "Na academia, estágio ou equipe, mostre como funciona o equipamento sem fazer cara de deboche." },
-      { mission: "FILTRO DE TRETA", practice: "Não entre em comentário tóxico para ganhar engajamento ou like em cima de briga alheia." },
-      { mission: "CUIDADO COM O QUARTO/CASA", practice: "Arrume uma área comum que ninguém quis mexer hoje — banheiro, pia, sala ou garagem." },
-      { mission: "ORAÇÃO NA HORA", practice: "Se alguém disser 'tá difícil', pergunte se pode orar ali mesmo por 30 segundos ou mande a oração escrita." },
-      { mission: "ESPAÇO PRA QUEM É TÍMIDO", practice: "Na rodinha, faça uma pergunta simples para quem ainda não conseguiu falar e escute de verdade." },
-      { mission: "DESCONTO DO EGO", practice: "Abra mão de ter a última palavra numa discussão boba de família, namoro ou grupo." },
-      { mission: "PONTE ENTRE DOIS", practice: "Se dois amigos romperam por mal-entendido, ajude a esclarecer os fatos sem tomar partido sujo." },
-      { mission: "AJUDA NA FILA DIGITAL/FÍSICA", practice: "Ajude um idoso ou pessoa com dificuldade a ler QR code, senha de caixa ou pegar ônibus certo." },
-      { mission: "RECONHECIMENTO AO LÍDER/TÉCNICO", practice: "Agradeça o trabalho, a bondade e o esforço de quem segurou o som, a limpeza, a cozinha ou a aula hoje." },
-      { mission: "PROMESSA CUMPRIDA", practice: "Cumpra um combinado pequeno que você fez no impulso — mesmo sem estar com vontade." },
-      { mission: "ACOLHIDA PÓS-QUEDA", practice: "Se um amigo errou feio ou falhou num projeto, não humilhe: ajude a levantar e recomeçar." },
-      { mission: "ÁGUA E SOMBRA", practice: "Ofereça água gelada para quem tá trabalhando no sol, na obra, na entrega ou na portaria." },
-      { mission: "VERDADE COM RESPEITO", practice: "Diga 'não' com clareza e educação quando não puder assumir um favor, sem inventar mentira." }
+    const MISSION_SEEDS = [
+      ["BATERIA PARA QUEM PRECISA", "Empreste carregador, power bank ou roteie internet para alguém travado no caminho ou encontro.", "Presença prática resolve gargalos reais antes de qualquer discurso.", "Lucas 10:33-35"],
+      ["CORTE NO MEME HUMILHANTE", "Quando soltarem piada ridicularizando alguém no grupo, mude o assunto ou reaja com zero risada.", "Humor que expõe alguém destrói confiança que leva meses para voltar.", "Efésios 4:29"],
+      ["PASSAGEM E FÔLEGO", "Dê espaço, fila ou assento sem pressa para quem carrega peso ou parece exausto no trajeto.", "Quem anda com Jesus enxerga o cansaço alheio no meio da pressa.", "Filipenses 2:3-4"],
+      ["CHECK-IN SEM COBRANÇA", "Mande um 'como está seu coração?' para um amigo que sumiu — sem cobrar presença nem fazer sermão.", "Cuidado genuíno não exige contrapartida espiritual na hora.", "Gálatas 6:2"],
+      ["REPASSE QUE SALVA O TURNO", "Deixe briefing, link ou pendência mastigada para quem pega o próximo plantão ou trabalho em grupo.", "Fidelidade no repasse evita ruído e protege a equipe inteira.", "Colossenses 3:23"],
+      ["CONVITE QUE INCLUI", "Ao combinar café, lanche ou jogo depois do rolê, chame quem sempre sobra na beirada da mesa.", "A mesa de Jesus sempre teve lugar para quem ninguém lembrava.", "Lucas 14:13-14"],
+      ["ZERO PRINT EXPOSTO", "Apague ou recuse encaminhar conversa privada, áudio vazado ou foto constrangedora de qualquer pessoa.", "Lealdade protege reputações mesmo quando ninguém está olhando.", "Provérbios 11:13"],
+      ["APARELHO NO BOLSO", "Durante 20 minutos de conversa com pais, irmãos ou amigos, deixe o celular virado e dê atenção plena.", "Atenção inteira é uma das formas mais raras de amor hoje.", "Tiago 1:19"],
+      ["RECONHECIMENTO NA CARA", "Reconheça em voz alta ou por mensagem a bondade, o trabalho e o esforço real de alguém discreto.", "Honrar quem sustenta os bastidores cura inveja e orgulho.", "Romanos 12:10"],
+      ["ACOLHIMENTO NA RODA", "Chegue perto de quem entrou quieto na sala, mesa ou encontro, puxe conversa simples e faça a pessoa se sentir em casa.", "Pertencimento começa no primeiro gesto que quebra o gelo.", "Romanos 15:7"],
+      ["RESPEITO AO SERVIÇO", "Chame entregador, caixa ou atendente pelo nome, sem pressa nem tom de superioridade, mesmo com atraso.", "Dignidade não muda conforme o crachá ou o salário de quem atende.", "Tiago 2:1"],
+      ["RESPOSTA SEM IRONIA", "Numa cobrança atravessada no WhatsApp ou trabalho, responda objetivo e calmo em vez de devolver deboche.", "Mansidão não é fraqueza; é domínio próprio sob pressão.", "Provérbios 15:1"],
+      ["RESGATE DE AVISO", "Mande resumo, horário de sala ou link da aula para quem faltou por cansaço, trampo ou ansiedade.", "Companheirismo se mede quando o outro perde o ritmo.", "1 Tessalonicenses 5:11"],
+      ["LIMPEZA DO PRÓPRIO RASTRO", "Tire bandeja, copo, cabo ou embalagem da mesa antes de levantar — em praça, sala ou encontro.", "Limpar o próprio espaço alivia quem trabalha depois de você.", "Filipenses 2:14"],
+      ["DEFESA DE QUEM NÃO TÁ", "Se começarem a falar mal de um ausente, traga um fato justo sobre ele ou retire-se da roda.", "Guardar o nome de quem não pode se defender é marca de caráter.", "Efésios 4:32"],
+      ["TRECHO ILUMINADO", "Se tiver vaga no carro, moto ou app compartilhado, acompanhe ou ofereça rota até um ponto seguro.", "Segurança prática importa tanto quanto oração de longe.", "Mateus 7:12"],
+      ["FAIXA E PACIÊNCIA", "Pare na faixa, dê seta com calma e não buzine para quem erra baliza ou ainda está pegando confiança.", "Paciência no trânsito revela o quanto o ego já foi negociado.", "Gálatas 5:22-23"],
+      ["PERDÃO SECO", "Peça desculpa direto por um tom grosso de hoje — sem 'mas você também' no fim da frase.", "Assumir falha sem defesa encerra ciclos de ressentimento.", "Mateus 5:23-24"],
+      ["REFORÇO NOS BASTIDORES", "Ajude a enrolar cabo, guardar cadeira ou limpar pia após o evento sem esperar ninguém chamar.", "Servir sem aplauso treina o coração para o Reino.", "Marcos 10:45"],
+      ["PAUSA NA COMPARAÇÃO", "Ao ver conquistas ou corpos editados no feed, silencie gatilhos e ore pedindo gratidão pelo seu caminho.", "Comparação rouba alegria; gratidão devolve foco.", "1 Tessalonicenses 5:18"],
+      ["LANCHE DO CORRE", "Leve água, fruta ou um lanche simples para alguém que emenda estudo, treino ou expediente.", "Cuidar do corpo do outro também é linguagem de afeto.", "1 João 3:18"],
+      ["OUVIDO SEM SERMÃO", "Quando um amigo desabafar sobre crise, família ou fé, escute até o fim antes de entregar fórmula pronta.", "Ser ouvido sem julgamento já abre espaço para a graça.", "Romanos 12:15"],
+      ["CONFERÊNCIA DO TROCO", "Avise o caixa ou amigo se vier a mais no Pix, troco ou divisão de conta — honra vale mais que o ganho.", "Integridade financeira se prova nos centavos.", "Lucas 16:10"],
+      ["TEXTO QUE ENCORAJA", "Mande uma mensagem curta apontando um esforço, bondade ou dom real de alguém inseguro.", "Uma frase certa no dia certo pode segurar alguém de pé.", "Provérbios 16:24"],
+      ["PASSAGEM NO CORREDOR", "Recolha mochila, caixa ou bicicleta que trava saída ou rampa antes que alguém tropece.", "Atenção ao caminho dos outros previne quedas.", "Levítico 19:14"],
+      ["CONFRONTO A SÓS", "Se um amigo ou irmão te magoou, fale no privado com mansidão em vez de jogar indireta em story.", "Maturidade resolve no particular o que o ego quer expor.", "Mateus 18:15"],
+      ["ASSUMIR O BUG", "Errou prazo, compra ou configuração? Avise rápido, assuma sua parte e já traga o plano de ajuste.", "Transparência acelera solução e preserva confiança.", "Provérbios 28:13"],
+      ["APOIAR O NOVATO", "Na academia, estágio ou equipe, mostre como funciona o equipamento sem cara de deboche.", "Facilitar o início de quem chega multiplica cultura saudável.", "Atos 20:35"],
+      ["FILTRO DE TRETA", "Evite comentário ácido para ganhar curtida ou alcance em cima de briga alheia.", "Nem toda discussão merece seu tempo nem sua voz.", "2 Timóteo 2:23"],
+      ["CUIDADO COM A CASA", "Cuide de uma área comum que ninguém quis mexer hoje — pia, banheiro, sala ou quintal.", "Zelar pelo teto compartilhado honra quem mora com você.", "1 Timóteo 5:4"],
+      ["ORAÇÃO NA HORA", "Se alguém disser 'tá difícil', pergunte se pode orar ali mesmo por 30 segundos ou envie por escrito.", "Intercessão simples transforma conversa em aliança.", "Tiago 5:16"],
+      ["ESPAÇO PRA QUEM É TÍMIDO", "Na rodinha, faça uma pergunta aberta para quem ainda não falou e segure o silêncio até a resposta vir.", "Liderança madura abre microfone para os mais quietos.", "Filipenses 2:4"],
+      ["DESCONTO DO EGO", "Abra mão de ter a última palavra numa discussão boba de família, namoro ou grupo.", "Vencer discussão muitas vezes faz perder o vínculo.", "Provérbios 17:14"],
+      ["PONTE ENTRE DOIS", "Se dois amigos romperam por mal-entendido, ajude a checar os fatos sem tomar partido sujo.", "Pacificadores constroem paz onde só havia ruído.", "Mateus 5:9"],
+      ["AJUDA NA FILA", "Ajude um idoso ou pessoa com dificuldade a ler QR code, senha de caixa ou linha de ônibus.", "Paciência com ritmos diferentes é expressão de misericórdia.", "Mateus 25:40"],
+      ["HONRA AO TÉCNICO/EQUIPE", "Agradeça o trabalho, a bondade e o esforço de quem segurou som, limpeza, cozinha ou aula hoje.", "Reconhecimento justo mantém viva quem carrega o peso.", "1 Tessalonicenses 5:12-13"],
+      ["PROMESSA CUMPRIDA", "Cumpra um combinado pequeno feito no impulso — mesmo sem estar com vontade na hora.", "Palavra cumprida constrói credibilidade que dinheiro não compra.", "Mateus 5:37"],
+      ["ACOLHIDA PÓS-QUEDA", "Se um amigo errou feio ou falhou num projeto, não humilhe: ajude a levantar e recomeçar.", "Graça restaura; vergonha só esconde o problema.", "Gálatas 6:1"],
+      ["ÁGUA E SOMBRA", "Ofereça água gelada para quem trabalha no sol, na obra, na entrega ou na portaria.", "Gestos básicos de alívio falam do cuidado de Deus.", "Mateus 10:42"],
+      ["VERDADE COM RESPEITO", "Diga 'não' com clareza e educação quando não puder assumir um favor, sem inventar desculpa.", "Limites honestos protegem o amor de virar ressentimento.", "Efésios 4:25"],
+      ["GRATIDÃO POR NOME", "Agradeça especificamente por uma atitude de um familiar hoje, sem deixar virar automático.", "Nomear o bem treina o olhar para enxergar graça.", "Colossenses 3:15"],
+      ["MEMÓRIA QUE EDIFICA", "Conte para alguém uma lembrança boa de quando essa pessoa te ajudou ou te inspirou.", "Recordar o bem fortalece quem está cansado de tentar.", "Filipenses 4:8"],
+      ["FREIO NA FOFOCA", "Quando chegar um 'não espalha, mas...', encerre o ciclo ali mesmo.", "Fofoca morre quando encontra um ouvido fechado.", "Provérbios 20:19"],
+      ["TEMPO DE QUALIDADE", "Convide alguém da casa para fazer uma tarefa simples junto — cozinhar, lavar louça ou caminhar.", "Parceria cotidiana aproxima mais que conversas apressadas.", "Eclesiastes 4:9-10"],
+      ["CORREÇÃO SEM HUMILHAR", "Se precisar apontar um erro de alguém, comece reconhecendo o esforço antes de pedir o ajuste.", "Correção com honra gera mudança real.", "Provérbios 27:6"],
+      ["PONTO DE PAZ NO GRUPO", "Traga uma informação útil, calma ou humor limpo num chat que virou cobrança e irritação.", "Quem leva clareza muda a temperatura do ambiente.", "Colossenses 4:6"],
+      ["PARTILHA DE RECURSO", "Empreste livro, ferramenta, curso ou anotação que pode destravar o estudo de alguém.", "Conhecimento retido vira vaidade; partilhado vira fruto.", "Provérbios 11:24-25"],
+      ["VISITA DE 10 MINUTOS", "Passe rápido na casa ou quarto de alguém que está em recuperação ou isolado — sem pressa de ir embora.", "Presença curta e verdadeira pesa mais que mensagem longa.", "Mateus 25:36"],
+      ["CUIDADO COM O TOM", "Antes de enviar um áudio longo ou cobrança, releia pensando se você gostaria de receber daquele jeito.", "Tom de voz define se a mensagem acolhe ou fere.", "Provérbios 12:18"],
+      ["HONRA AOS MAIS VELHOS", "Peça um conselho real a alguém mais velho da família ou comunidade e anote o que aprendeu.", "Sabedoria acumulada merece escuta ativa.", "Jó 12:12"],
+      ["ALÍVIO NO PRAZO", "Antecipe sua parte de uma entrega coletiva para dar respiro a quem está apertado.", "Antecipar o próprio dever reduz a ansiedade do grupo.", "Gálatas 6:9-10"],
+      ["PERDÃO DE DÍVIDA MIÚDA", "Esqueça um valor pequeno ou favor pendente de um amigo que está apertado financeiramente.", "Generosidade solta amarras que cobrança só aperta.", "Lucas 6:35"],
+      ["OLHAR PARA O INVISÍVEL", "Cumprimente porteiro, faxineiro ou segurança no primeiro encontro do dia com sorriso franco.", "Ser visto importa para quem vive no fundo da cena.", "Gênesis 16:13"],
+      ["FIRMEZA SEM GROSSEIRA", "Sustente um valor cristão numa roda de pressão sem pregar nem atacar ninguém.", "Convicção serena não precisa de volume alto.", "1 Pedro 3:15"],
+      ["RECOMEÇO NO DIÁLOGO", "Puxe conversa com alguém com quem você só troca respostas secas há semanas.", "Pequenas pontes evitam rupturas silenciosas.", "Romanos 12:18"],
+      ["APOIO NA ANSIEDADE", "Ajude um amigo sobrecarregado a listar só as 3 coisas essenciais de hoje em vez de tentar resolver tudo.", "Ordem simples devolve chão para quem está travado.", "1 Pedro 5:7"],
+      ["DISCRIÇÃO NO SERVIÇO", "Resolva um problema doméstico ou de equipe hoje sem cobrar medalha nem mencionar depois.", "Serviço escondido cria raízes profundas.", "Mateus 6:4"],
+      ["CELEBRAÇÃO SINCERA", "Comemore de verdade uma conquista de alguém — mesmo que você ainda esteja esperando a sua.", "Alegria compartilhada vence a inveja.", "Romanos 12:15"],
+      ["POSTURA DE APRENDIZ", "Em vez de debater para provar que sabe tudo, pergunte 'como você chegou nessa conclusão?'", "Humildade intelectual abre portas para crescer.", "Provérbios 18:15"],
+      ["CONFORTO NO LUTO/PERDA", "Envie uma lembrança respeitosa ou abraço firme para quem passa por perda, término ou mudança dura.", "Não tentar explicar a dor já é um consolo.", "João 11:35"],
+      ["ORGANIZAÇÃO QUE SERVE", "Deixe mesa, bancada ou pasta compartilhada mais clara para a próxima pessoa usar.", "Ordem prática é forma silenciosa de amor.", "1 Coríntios 14:40"],
+      ["CORAGEM DE PEDIR AJUDA", "Admita para um mentor, líder ou amigo de confiança que você não está dando conta sozinho hoje.", "Fé madura também sabe pedir socorro.", "Eclesiastes 4:10"],
+      ["RESPEITO AO TEMPO DO OUTRO", "Avise com antecedência se for atrasar ou cancelar — e cumpra o horário combinado.", "Pontualidade comunica consideração.", "Mateus 7:12"],
+      ["PALAVRA DE VIDA NO CHÃO", "Troque reclamação genérica sobre o país, chefe ou turma por uma ação concreta que você pode fazer hoje.", "Reclamar gasta energia; agir muda o metro quadrado.", "Filipenses 2:15"],
+      ["ACOLHIDA AO DIFERENTE", "Converse com naturalidade com alguém de origem, estilo ou opinião diferente da sua sem julgamento.", "Graça amplia o círculo em vez de fechar muralhas.", "Atos 10:34-35"],
+      ["FIDELIDADE NO COMBINADO", "Mantenha sigilo sobre algo que um amigo confiou a você, mesmo quando surgir curiosidade.", "Confiança guardada sustenta amizades reais.", "Provérbios 25:9"],
+      ["CUIDADO COM QUEM CUIDA", "Pergunte como está a rotina e o descanso de quem sempre cuida de todo mundo na família ou grupo.", "Quem cuida de todos também precisa de respiro.", "Êxodo 18:17-18"],
+      ["PACIÊNCIA NA FILA", "Use o tempo de espera para orar em silêncio ou ler um trecho breve em vez de alimentar irritação.", "Esperas viram treino de paz quando mudam de foco.", "Salmos 27:14"],
+      ["JUSTIÇA NA DIVISÃO", "Na hora de rachar conta, trabalho ou tarefa, garanta que ninguém fique no prejuízo calado.", "Equidade protege relações de ressentimento oculto.", "Colossenses 4:1"],
+      ["ENCORAJAR QUEM DUVIDA", "Lembre um amigo de uma prova de fidelidade de Deus que ele já viveu no passado.", "Memória fiel fortalece quem está no escuro.", "Lamentações 3:21-23"],
+      ["GESTÃO DO IMPULSO", "Respire fundo antes de responder um comentário provocativo e escolha o que edifica.", "Autocontrole é fruto, não improviso.", "Provérbios 29:11"],
+      ["HOSPITALIDADE SIMPLES", "Ofereça um copo d'água, café ou assento para quem chega cansado na sua casa ou trabalho.", "Hospitalidade começa no básico bem feito.", "1 Pedro 4:9"],
+      ["RECONCILIAÇÃO DE BASTIDOR", "Dê o primeiro oi leve para alguém com quem o clima ficou estranho, sem cobrar acerto de contas.", "Iniciativa humilde desarma tensões antigas.", "Mateus 5:24"],
+      ["LIMITE NA TELA", "Feche um ciclo de rolagem sem sentido hoje e use esse tempo para descansar ou ligar para alguém.", "Liberdade também é escolher onde mora seu olhar.", "1 Coríntios 6:12"],
+      ["ESFORÇO INVISÍVEL NOTADO", "Agradeça quem manteve a organização, o silêncio ou o cuidado durante um dia puxado.", "Reconhecer o esforço sustenta a vocação do outro.", "Hebreus 6:10"]
     ];
 
-    const MISSION_WHYS = [
-      "Jesus nunca precisou de palco para ser real; o impacto começa no gesto que ninguém filmou.",
-      "No dia a dia de quem vive correria, caráter é o que sustenta a fé quando a emoção do encontro passa.",
-      "Falar de graça na internet pesa pouco se a sua presença na rua, em casa e no grupo não alivia ninguém.",
-      "Quem trata bem quem não pode devolver mostra que o Reino já mandou no seu ego.",
-      "Pequenas escolhas limpas cortam fofoca, ansiedade de grupo e isolamento antes de virar ferida."
+    const MISSION_CONTEXTS = [
+      "No corredor, no ponto ou na fila",
+      "Na rotina de casa",
+      "No expediente, estágio ou equipe",
+      "Na sala, grupo de estudo ou intervalo",
+      "Nos chats, grupos e feed",
+      "Em encontros rápidos do dia",
+      "Com a turma e nas saídas",
+      "Na forma de falar e decidir"
     ];
 
-    const MISSION_VERSES = [
-      "Mateus 5:16", "Mateus 7:12", "Mateus 25:40", "Marcos 10:45", "Lucas 6:31",
-      "Lucas 10:33-35", "João 13:15", "João 15:12", "Romanos 12:10", "Romanos 12:15",
-      "Romanos 15:7", "Gálatas 6:2", "Gálatas 6:10", "Efésios 4:29", "Efésios 4:32",
-      "Filipenses 2:3-4", "Colossenses 3:23", "1 Tessalonicenses 5:11", "Tiago 1:19", "1 João 3:18"
+    const MISSION_CLOSINGS = [
+      "Faça isso com naturalidade, sem transformar o gesto em espetáculo.",
+      "Observe a reação do outro e deixe o espaço mais leve do que você encontrou.",
+      "Se bater receio, dê um passo pequeno e honesto, mas não passe reto.",
+      "Mantenha a mesma postura mesmo que o retorno não seja imediato.",
+      "Deixe que a constância fale mais alto que qualquer explicação."
     ];
 
     const MISSIONS = Array.from({ length: 365 }, (_, i) => {
       const dayNum = i + 1;
-      const where = MISSION_AXES[i % MISSION_AXES.length];
-      const base = MISSION_ACTIONS[i % MISSION_ACTIONS.length];
-      const cycle = Math.floor(i / MISSION_ACTIONS.length);
-      const angles = [
-        "",
-        " Faça isso em silêncio, sem postar nem comentar depois.",
-        " Priorize quem costuma ser ignorado nesse ambiente.",
-        " Mantenha a calma mesmo se a resposta do outro for fria.",
-        " Combine esse gesto com uma oração rápida por essa pessoa.",
-        " Repita o cuidado se perceber que alguém ainda tá sobrecarregado.",
-        " Seja o primeiro a baixar a guarda e puxar paz.",
-        " Faça como quem serve por convicção, não por obrigação.",
-        " Deixe o lugar e o clima melhores do que você encontrou."
-      ];
-      const title = cycle === 0 ? base.mission : `${base.mission} · VARIAÇÃO ${cycle + 1}`;
-      const task = `${base.practice}${angles[cycle % angles.length]}`;
-      const why = MISSION_WHYS[(i * 3 + cycle) % MISSION_WHYS.length];
-      const ref = MISSION_VERSES[(i + cycle * 5) % MISSION_VERSES.length];
+      const seed = MISSION_SEEDS[i % MISSION_SEEDS.length];
+      const round = Math.floor(i / MISSION_SEEDS.length);
+      const where = MISSION_AXES[(i * 3 + round) % MISSION_AXES.length];
+      const ctx = MISSION_CONTEXTS[(i * 5 + round) % MISSION_CONTEXTS.length];
+      const closing = MISSION_CLOSINGS[(i * 7 + round) % MISSION_CLOSINGS.length];
+      const title = round === 0
+        ? `DIA ${String(dayNum).padStart(3, "0")} · ${seed[0]}`
+        : `DIA ${String(dayNum).padStart(3, "0")} · ${seed[0]} (${ctx})`;
+      const task = round === 0
+        ? `${seed[1]} ${closing}`
+        : `${ctx}: ${seed[1].charAt(0).toLowerCase() + seed[1].slice(1)} ${closing}`;
       return {
         where,
-        title: `DIA ${String(dayNum).padStart(3, "0")} · ${title}`,
+        title,
         task,
-        why,
-        ref
+        why: seed[2],
+        ref: seed[3]
       };
     });
 
